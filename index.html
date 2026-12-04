@@ -153,6 +153,11 @@ input::placeholder{color:#c0ae9f}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stats label{display:block;font-weight:600;color:var(--ink);font-size:14px;margin-bottom:6px}
 .stats input{height:44px}
+.anubox{margin-top:14px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1.5px solid #e9b8c8;border-radius:14px;background:#fff4f7;cursor:pointer;font-size:14px;line-height:1.55}
+.anubox[hidden]{display:none}
+.anubox input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--m);cursor:pointer}
+.anubox b{display:block;color:var(--m)}
+.anubox.bad{border-color:var(--err);box-shadow:0 0 0 3px rgba(192,69,47,.15)}
 .need{display:block;font-size:12.5px;margin-top:4px;color:var(--mute)}
 .need.ok{color:var(--ok)}.need.bad{color:var(--err)}
 @media(max-width:420px){.stats{grid-template-columns:1fr}}
@@ -175,6 +180,7 @@ input::placeholder{color:#c0ae9f}
 .q.next .no{background:var(--gold);color:var(--ink)}
 .info{flex:1;min-width:0;word-break:break-word}
 .name{font-weight:600;color:var(--ink)}
+.qstats{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--x);background:#fff4f3;border:1.3px solid #e2a3a3;border-radius:8px;padding:1px 8px}
 .me{display:inline-block;margin-left:8px;background:var(--acc);color:#fff;border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:600;vertical-align:2px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .tag{font-size:12px;padding:1px 9px;border-radius:999px;border:1.3px solid currentColor;white-space:nowrap;background:var(--white)}
@@ -301,12 +307,17 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
 
       <div class="hellbox" id="hellbox" hidden>
         <b data-i="hell_t"></b>
-        <p data-i="hell_p"></p>
+        <p id="hellwhy"></p>
         <div class="stats">
           <div><label for="agg" data-i="agg"></label><input type="number" id="agg" min="0" max="99999" inputmode="numeric"><span class="need" id="aggneed"></span></div>
           <div><label for="def" data-i="def"></label><input type="number" id="def" min="0" max="99999" inputmode="numeric"><span class="need" id="defneed"></span></div>
         </div>
       </div>
+
+      <label class="anubox" id="anubox" hidden>
+        <input type="checkbox" id="anuok">
+        <span><b data-i="anu_t"></b><span data-i="anu_p"></span></span>
+      </label>
 
       <div class="gobar">
         <span class="selc" id="selc"></span>
@@ -339,8 +350,8 @@ const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){r
 const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
 const BN={'อนูบิส':'Anubis'};
 const STR={
-th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',hell_p:'เลือกนรกไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์ลงนรก: ทะลวงแนวรบต้องมากกว่า 720 และกระบวนรับต้องมากกว่า 640',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
-en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',hell_p:'You picked Hell. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low for Hell: Aggressive must be above 720 and Defensive above 640',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
+th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
+en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
@@ -352,17 +363,32 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function setMsg(t,cls){const m=$("msg");m.textContent=t||"";m.className="msg "+(cls||"")}
 
 
-// Hell needs Aggressive > 720 and Defensive > 640 (checked on this page only)
-const HELL_MIN={agg:720,def:640};
-const hasHell=()=>Object.values(picks).includes("hell");
+// Stat requirements (checked on this page only)
+// Hell (any boss): Aggressive > 720, Defensive > 640
+// (Anubis on Nightmare has no stat input, only a warning checkbox: see anuWarn)
+const STAT_RULES=[
+  {when:()=>Object.values(picks).includes("hell"),why:()=>L().hell,agg:{n:720,gt:true},def:{n:640,gt:true}}
+];
+const anuWarn=()=>picks["อนูบิส"]==="nightmare";
+$("anuok").onchange=()=>$("anubox").classList.remove("bad");
+const activeRules=()=>STAT_RULES.filter(x=>x.when());
+const hasHell=()=>activeRules().length>0;
+const passes=(v,q)=>v!=null&&(q.gt?v>q.n:v>=q.n);
+const needTxt=q=>(q.gt?L().need:L().needge).replace("{n}",q.n);
+// strictest requirement per stat (higher number wins; at equal numbers "more than" wins)
+function strictest(rs,k){return rs.map(x=>x[k]).reduce((a,b)=>!a||b.n>a.n||(b.n===a.n&&b.gt)?b:a,null)}
 function statVal(id){const v=$(id).value.trim();if(v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
 function checkHell(){
-  const r={agg:statVal("agg"),def:statVal("def")};
+  const rs=activeRules(),r={agg:statVal("agg"),def:statVal("def")};
+  $("hellwhy").textContent=L().hell_p.replace("{w}",rs.map(x=>x.why()).join(" + "));
+  r.need={};
   ["agg","def"].forEach(k=>{
-    const s=$(k+"need");s.textContent=(r[k]!=null&&r[k]>HELL_MIN[k]?"✓ ":"")+L().need.replace("{n}",HELL_MIN[k]);
-    s.className="need"+(r[k]==null?"":r[k]>HELL_MIN[k]?" ok":" bad");
+    const q=strictest(rs,k);r.need[k]=q;if(!q)return;
+    const ok=rs.every(x=>passes(r[k],x[k]));
+    const s=$(k+"need");s.textContent=(ok?"✓ ":"")+needTxt(q);
+    s.className="need"+(r[k]==null?"":ok?" ok":" bad");
   });
-  r.ok=r.agg!=null&&r.def!=null&&r.agg>HELL_MIN.agg&&r.def>HELL_MIN.def;
+  r.ok=rs.every(x=>passes(r.agg,x.agg)&&passes(r.def,x.def));
   return r;
 }
 $("agg").oninput=checkHell;$("def").oninput=checkHell;
@@ -390,6 +416,8 @@ function renderChips(){
     row.appendChild(seg);bx.appendChild(row);
   });
   $("hellbox").hidden=!hasHell();
+  if(!anuWarn())$("anuok").checked=false;
+  $("anubox").hidden=!anuWarn();$("anubox").classList.remove("bad");
   checkHell();
   const c=Object.keys(picks).length;
   $("selc").innerHTML=c?L().sel.replace("{n}",c).replace("{t}",BOSSES.length):L().sel0;
@@ -430,6 +458,7 @@ async function removeQ(x){
 }
 
 function myName(){try{return (localStorage.getItem("myname")||"").toLowerCase()}catch(e){return ""}}
+const statsOf=x=>x.stats&&Number.isFinite(x.stats.agg)&&Number.isFinite(x.stats.def)?x.stats:null;
 function renderQueue(){
   const box=$("queue");box.replaceChildren();
   const list=queueList();
@@ -452,6 +481,8 @@ function renderQueue(){
     const nm=el("div","name",x.name);
     if(isMine)nm.appendChild(el("span","me",L().you));
     info.appendChild(nm);
+    const sv=statsOf(x);
+    if(sv)info.appendChild(el("div","qstats",L().agg+" "+sv.agg+" · "+L().def+" "+sv.def));
     const tg=el("div","tags");
     BOSSES.forEach(n=>{
       const k=x.picks&&x.picks[n];if(!k)return;
@@ -496,11 +527,12 @@ function renderAll(){renderAuth();renderQueue()}
 
 function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $("dl").onclick=()=>{
-  const rows=[[L().c_q,L().c_name].concat(BOSSES.map(bossName))];
+  const rows=[[L().c_q,L().c_name].concat(BOSSES.map(bossName),[L().agg,L().def])];
   queueList().forEach((x,i)=>{
+    const sv=statsOf(x);
     rows.push([i+1,x.name].concat(BOSSES.map(n=>{
       const k=x.picks&&x.picks[n];const df=DIFFS.find(o=>o.k===k);return df?df.t:"";
-    })));
+    }),[sv?sv.agg:"",sv?sv.def:""]));
   });
   const text="﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
   const a=document.createElement("a");
@@ -516,14 +548,18 @@ $("go").onclick=async()=>{
   if(!Object.keys(picks).length){setMsg(L().e_nopick,"err");return}
   const dup=bookings.some(x=>x.name.toLowerCase()===name.toLowerCase()&&!isDone(x));
   if(dup){setMsg(L().e_dup,"err");return}
+  let stats=null;
   if(hasHell()){
-    const h=checkHell();
+    const h=checkHell();stats={agg:h.agg,def:h.def};
     if(h.agg==null||h.def==null){setMsg(L().e_hellstat,"err");$(h.agg==null?"agg":"def").focus();return}
-    if(!h.ok){setMsg(L().e_hellreq,"err");return}
+    if(!h.ok){setMsg(L().e_hellreq.replace("{a}",needTxt(h.need.agg).replace(/^M/,"m")).replace("{d}",needTxt(h.need.def).replace(/^M/,"m")),"err");return}
   }
+  if(anuWarn()&&!$("anuok").checked){setMsg(L().e_anu,"err");$("anubox").classList.add("bad");$("anuok").focus();return}
   const btn=$("go");btn.disabled=true;setMsg(L().saving);
   try{
-    const ref=await addDoc(collection(fs,"bookings"),{name,picks:{...picks},createdAt:Date.now()});
+    const doc={name,picks:{...picks},createdAt:Date.now()};
+    if(stats)doc.stats=stats;
+    const ref=await addDoc(collection(fs,"bookings"),doc);
     try{localStorage.setItem("myname",name)}catch(e){}
     const list=queueList();
     const i=list.findIndex(x=>x.id===ref.id);
