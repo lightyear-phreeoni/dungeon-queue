@@ -110,6 +110,14 @@ button.tag{cursor:pointer}
 .dl button{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px}
 .dl button:hover{background:var(--soft)}
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:16px}
+.loginbox{margin:14px clamp(10px,3vw,40px) 0;padding:14px 16px;border:1.5px dashed var(--line);border-radius:16px;background:var(--soft);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.loginbox b{color:var(--blue2)}
+.lbrow{display:flex;gap:8px;width:100%;max-width:440px;margin-top:8px}
+.lbrow input{flex:1;min-width:0;height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;outline:none}
+.lbrow input:focus{border-color:var(--blue)}
+.lbor{font-size:13px;color:var(--mute)}
+.loginbox .msg{margin:0;text-align:left;min-height:0}
+.cur{font-size:13px;color:var(--mute);margin-top:6px}
 </style>
 </head>
 <body>
@@ -132,6 +140,13 @@ button.tag{cursor:pointer}
         <button class="circ" id="login" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></button>
         <div class="url"><svg class="ico" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96z"/></svg><span id="who"></span></div>
       </div>
+      <div class="loginbox" id="loginbox" hidden>
+        <b data-i="lb_title"></b>
+        <div class="lbrow" style="margin-top:0"><input type="password" id="hcode" maxlength="64" autocomplete="off"><button class="chip on" id="hgo" type="button" data-i="lb_go"></button></div>
+        <div class="lbor" data-i="lb_or"></div>
+        <button class="chip" id="ggo" type="button" data-i="lb_google"></button>
+        <div class="msg" id="lbmsg" role="status"></div>
+      </div>
 
       <div class="body">
         <section id="book">
@@ -142,7 +157,13 @@ button.tag{cursor:pointer}
               <p data-i="p_book"></p>
             </div>
           </div>
-          <div class="admb" id="adm" data-i="adm" hidden></div>
+          <div class="admb" id="adm" hidden>
+            <div id="admtxt"></div>
+            <div id="codebox" hidden>
+              <div class="lbrow"><input type="text" id="newcode" maxlength="64" autocomplete="off"><button class="chip on" id="savecode" type="button" data-i="savecode"></button></div>
+              <div class="cur" id="curcode"></div>
+            </div>
+          </div>
 
           <label class="t" for="ign" data-i="ign"></label>
           <input type="text" id="ign" maxlength="30" autocomplete="off">
@@ -175,19 +196,19 @@ button.tag{cursor:pointer}
 import { FIREBASE_CONFIG } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){return L().hard},c:"d-h"},{k:"nightmare",get t(){return L().nightmare},c:"d-m"}];
 const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
 const BN={'อนูบิส':'Anubis'};
 const STR={
-th:{sub:'จองคิวลงดันเจี้ยน',tab_book:'จองคิว',tab_queue:'คิวทั้งหมด',site:'lightyear.reserve',h_book:'จองคิวอโพคาลิป',p_book:'ใส่ชื่อ เลือกบอส แล้วกดจองได้เลย',reload:'รีเฟรช',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ให้เลือก “ไม่ลง”)',go:'จองคิว',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบผู้อนุมัติ',logout:'ออกจากระบบ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
-en:{sub:'dungeon queue booking',tab_book:'book',tab_queue:'queue',site:'lightyear.reserve',h_book:'Apocalypse booking',p_book:'Enter your name, pick bosses, and book',reload:'Refresh',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(choose “Skip” for any boss you won’t run)',go:'Book slot',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'queue',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Approver sign-in',logout:'Sign out',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
+th:{sub:'จองคิวลงดันเจี้ยน',tab_book:'จองคิว',tab_queue:'คิวทั้งหมด',site:'lightyear.reserve',h_book:'จองคิวอโพคาลิป',p_book:'ใส่ชื่อ เลือกบอส แล้วกดจองได้เลย',reload:'รีเฟรช',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ให้เลือก “ไม่ลง”)',go:'จองคิว',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
+en:{sub:'dungeon queue booking',tab_book:'book',tab_queue:'queue',site:'lightyear.reserve',h_book:'Apocalypse booking',p_book:'Enter your name, pick bosses, and book',reload:'Refresh',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(choose “Skip” for any boss you won’t run)',go:'Book slot',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'queue',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
 const bossName=n=>lang==='en'?(BN[n]||n):n;
-let picks={}, bookings=[], meta={}, fs=null, auth=null, me=null, canEdit=false;
+let picks={}, bookings=[], meta={}, fs=null, auth=null, me=null, canEdit=false, role=null; // role: "owner" | "helper" | null
 
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -284,15 +305,19 @@ function renderQueue(){
 }
 
 function renderAuth(){
-  $("adm").hidden=!canEdit;
-  $("dl").hidden=!canEdit;
-  $("clrdone").hidden=!canEdit;
-  $("clrall").hidden=!canEdit;
+  const owner=role==="owner";
+  $("adm").hidden=!role;
+  $("admtxt").textContent=owner?L().adm:L().admh;
+  $("codebox").hidden=!owner;
+  $("dl").hidden=!role;
+  $("clrdone").hidden=!owner;
+  $("clrall").hidden=!owner;
+  if(role)$("loginbox").hidden=true;
   const lg=$("login");
   lg.hidden=!auth;
-  lg.classList.toggle("on",!!me);
-  lg.title=me?L().logout:L().login;lg.setAttribute("aria-label",lg.title);
-  $("who").textContent=me?me.email:L().site;
+  lg.classList.toggle("on",!!role);
+  lg.title=role?L().logout:L().login;lg.setAttribute("aria-label",lg.title);
+  $("who").textContent=owner?me.email:role?L().helperName:L().site;
 }
 function renderAll(){renderAuth();renderQueue()}
 
@@ -330,17 +355,66 @@ $("go").onclick=async()=>{
   }finally{btn.disabled=false}
 };
 
+function lbMsg(t,cls){const m=$("lbmsg");m.textContent=t||"";m.className="msg "+(cls||"")}
+// owner = Google account listed in Firestore Rules; helper = anyone who wrote the current helper code
+let roleSeq=0;
+async function checkRole(user){
+  const my=++roleSeq;let r=null;
+  if(user){
+    try{await getDoc(doc(fs,"adminCheck","me"));r="owner"}
+    catch(e){try{await getDoc(doc(fs,"helperCheck","me"));r="helper"}catch(e2){}}
+  }
+  if(my!==roleSeq)return; // a newer check started meanwhile; let it win
+  me=user;role=r;canEdit=!!role;
+  renderAll();
+  if(role==="owner")loadCode();
+}
 $("login").onclick=async()=>{
   if(!auth)return;
-  if(me){await signOut(auth);return}
+  if(role){
+    if(role==="helper"&&me){try{await deleteDoc(doc(fs,"helpers",me.uid))}catch(e){}}
+    await signOut(auth);return;
+  }
+  const box=$("loginbox");box.hidden=!box.hidden;lbMsg("");
+  if(!box.hidden)$("hcode").focus();
+};
+async function helperLogin(){
+  const code=$("hcode").value.trim();
+  if(!code){lbMsg(L().lb_empty,"err");return}
+  $("hgo").disabled=true;lbMsg("");
+  try{
+    if(!auth.currentUser)await signInAnonymously(auth);
+    await setDoc(doc(fs,"helpers",auth.currentUser.uid),{code,at:Date.now()});
+    $("hcode").value="";
+    await checkRole(auth.currentUser);
+    if(role!=="helper"&&role!=="owner")lbMsg(L().lb_wrong,"err");
+  }catch(e){lbMsg(L().lb_wrong,"err")}
+  finally{$("hgo").disabled=false}
+}
+$("hgo").onclick=helperLogin;
+$("hcode").onkeydown=e=>{if(e.key==="Enter")helperLogin()};
+$("ggo").onclick=async()=>{
   try{await signInWithPopup(auth,new GoogleAuthProvider())}
-  catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")setMsg(L().loginfail,"err")}
+  catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")lbMsg(L().loginfail,"err")}
+};
+async function loadCode(){
+  try{
+    const s=await getDoc(doc(fs,"secret","helperCode"));
+    $("curcode").textContent=s.exists()?L().curcode+s.data().code:L().nocode;
+  }catch(e){$("curcode").textContent=""}
+}
+$("savecode").onclick=async()=>{
+  const code=$("newcode").value.trim();
+  if(code.length<6){setMsg(L().code_short,"err");return}
+  if(!confirm(L().code_confirm))return;
+  try{await setDoc(doc(fs,"secret","helperCode"),{code});$("newcode").value="";setMsg(L().code_saved,"ok");loadCode()}
+  catch(e){setMsg(L().code_fail,"err")}
 };
 $("reload").onclick=()=>location.reload();
 
 // approver-only bulk delete; Firestore rules reject it for everyone else
 async function clearQ(list,all){
-  if(!fs||!canEdit)return;
+  if(!fs||role!=="owner")return;
   if(!list.length){setMsg(L().nothing,"err");return}
   if(!confirm((all?L().c_all:L().c_done).replace("{n}",list.length)))return;
   const ids=list.map(x=>x.id);
@@ -365,6 +439,7 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L()[e.dataset.i]});
   $('ign').placeholder=L().ignph;
+  $('hcode').placeholder=L().lb_ph;$('newcode').placeholder=L().code_ph;
   $('reload').title=L().reload;$('reload').setAttribute('aria-label',L().reload);
   $('lth').classList.toggle('on',lang==='th');$('len').classList.toggle('on',lang==='en');
   renderChips();renderAll();
@@ -392,13 +467,8 @@ if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey){
   },()=>{});
 
   onAuthStateChanged(auth,async user=>{
-    me=user;canEdit=false;
-    if(user){
-      // อ่านได้เฉพาะบัญชีที่อยู่ในรายชื่อผู้อนุมัติใน Firestore Rules
-      try{await getDoc(doc(fs,"adminCheck","me"));canEdit=true}
-      catch(e){setMsg(L().notadmin,"err")}
-    }
-    renderAll();
+    await checkRole(user);
+    if(user&&!role&&!user.isAnonymous)setMsg(L().notadmin,"err");
   });
 }
 </script>
