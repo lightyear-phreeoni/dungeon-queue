@@ -104,7 +104,9 @@ button.tag{cursor:pointer}
 .act .x:hover{background:var(--soft)}
 .act .x:disabled{opacity:.3;cursor:default}
 .empty{color:var(--mute);padding:14px;text-align:center;font-size:14px}
-.dl{display:flex;justify-content:center;margin-top:12px}
+.dl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl button.danger{color:var(--err);border-color:#e8b9c9}
+.dl button.danger:hover{background:#fdf2f6}
 .dl button{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px}
 .dl button:hover{background:var(--soft)}
 .foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:16px}
@@ -158,7 +160,10 @@ button.tag{cursor:pointer}
             <div class="qhead">( • ω • )&nbsp; <span data-i="qtitle"></span></div>
             <div id="queue"></div>
           </div>
-          <div class="dl"><button id="dl" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span data-i="dl"></span></button></div>
+          <div class="dl"><button id="dl" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span data-i="dl"></span></button>
+            <button id="clrdone" class="danger" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span data-i="clrdone"></span></button>
+            <button id="clrall" class="danger" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span data-i="clrall"></span></button>
+          </div>
         </section>
       </div>
     </div>
@@ -169,15 +174,15 @@ button.tag{cursor:pointer}
 <script type="module">
 import { FIREBASE_CONFIG } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){return L().hard},c:"d-h"},{k:"nightmare",get t(){return L().nightmare},c:"d-m"}];
 const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
 const BN={'อนูบิส':'Anubis'};
 const STR={
-th:{sub:'จองคิวลงดันเจี้ยน',tab_book:'จองคิว',tab_queue:'คิวทั้งหมด',site:'lightyear.reserve',h_book:'จองคิวอโพคาลิป',p_book:'ใส่ชื่อ เลือกบอส แล้วกดจองได้เลย',reload:'รีเฟรช',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ให้เลือก “ไม่ลง”)',go:'จองคิว',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบผู้อนุมัติ',logout:'ออกจากระบบ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js'},
-en:{sub:'dungeon queue booking',tab_book:'book',tab_queue:'queue',site:'lightyear.reserve',h_book:'Apocalypse booking',p_book:'Enter your name, pick bosses, and book',reload:'Refresh',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(choose “Skip” for any boss you won’t run)',go:'Book slot',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'queue',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Approver sign-in',logout:'Sign out',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js'}};
+th:{sub:'จองคิวลงดันเจี้ยน',tab_book:'จองคิว',tab_queue:'คิวทั้งหมด',site:'lightyear.reserve',h_book:'จองคิวอโพคาลิป',p_book:'ใส่ชื่อ เลือกบอส แล้วกดจองได้เลย',reload:'รีเฟรช',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ให้เลือก “ไม่ลง”)',go:'จองคิว',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบผู้อนุมัติ',logout:'ออกจากระบบ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
+en:{sub:'dungeon queue booking',tab_book:'book',tab_queue:'queue',site:'lightyear.reserve',h_book:'Apocalypse booking',p_book:'Enter your name, pick bosses, and book',reload:'Refresh',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(choose “Skip” for any boss you won’t run)',go:'Book slot',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'queue',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Approver sign-in',logout:'Sign out',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
@@ -281,6 +286,8 @@ function renderQueue(){
 function renderAuth(){
   $("adm").hidden=!canEdit;
   $("dl").hidden=!canEdit;
+  $("clrdone").hidden=!canEdit;
+  $("clrall").hidden=!canEdit;
   const lg=$("login");
   lg.hidden=!auth;
   lg.classList.toggle("on",!!me);
@@ -330,6 +337,25 @@ $("login").onclick=async()=>{
   catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")setMsg(L().loginfail,"err")}
 };
 $("reload").onclick=()=>location.reload();
+
+// approver-only bulk delete; Firestore rules reject it for everyone else
+async function clearQ(list,all){
+  if(!fs||!canEdit)return;
+  if(!list.length){setMsg(L().nothing,"err");return}
+  if(!confirm((all?L().c_all:L().c_done).replace("{n}",list.length)))return;
+  const ids=list.map(x=>x.id);
+  if(all)Object.keys(meta).forEach(id=>{if(!ids.includes(id))ids.push(id)});
+  try{
+    for(let i=0;i<ids.length;i+=200){
+      const b=writeBatch(fs);
+      ids.slice(i,i+200).forEach(id=>{b.delete(doc(fs,"bookings",id));b.delete(metaRef(id))});
+      await b.commit();
+    }
+    setMsg(L().cleared.replace("{n}",list.length),"ok");
+  }catch(e){setMsg(L().clrfail,"err")}
+}
+$("clrdone").onclick=()=>clearQ(bookings.filter(isDone),false);
+$("clrall").onclick=()=>clearQ(bookings.slice(),true);
 
 // tab highlight follows the section in view
 const tabs=[...document.querySelectorAll(".tabs a")];
