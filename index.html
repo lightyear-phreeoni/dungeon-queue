@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIGHTYEAR APOCALYPSE RESERVE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#7394d2;      /* outer frame */
+  --bg:#eef4fd;        /* soft sky */
+  --card:#ffffff;
+  --blue:#6f8fd0;      /* primary */
+  --blue2:#5b7bc0;
+  --ink:#5a76b8;       /* text */
+  --mute:#8fa5d4;
+  --line:#a9bde6;      /* outlines */
+  --soft:#f4f8fe;
+  --n:#4f9c74;--h:#c98a2e;--m:#c4577f;--ok:#4f9c74;--err:#c4577f;
+  --r:22px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:"Poppins","Sarabun",system-ui,sans-serif;color:var(--ink);background:var(--page);min-height:100vh;padding:clamp(10px,2.5vw,28px);line-height:1.55}
+button{font:inherit;color:inherit}
+.sheet{background:var(--bg);border-radius:34px;min-height:calc(100vh - 2*clamp(10px,2.5vw,28px));padding:26px clamp(12px,3vw,40px) 30px;position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;left:clamp(24px,5vw,70px);top:0;width:44px;height:64px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+
+/* title */
+.title{text-align:center;margin:4px 0 22px}
+.title h1{margin:0;font-weight:700;font-size:clamp(22px,4.6vw,38px);letter-spacing:.01em;color:var(--blue);line-height:1.15}
+@media(max-width:600px){.sheet::before{width:30px;height:44px;left:20px}.title{padding-top:38px}}
+.bubble{display:inline-block;position:relative;margin-top:8px;background:var(--blue);color:#fff;font-weight:600;font-size:clamp(13px,2.4vw,17px);padding:7px 22px;border-radius:999px;transform:rotate(-2deg)}
+.bubble::after{content:"";position:absolute;right:28px;bottom:-9px;border:6px solid transparent;border-top:9px solid var(--blue)}
+
+/* outer rounded panel */
+.panel{max-width:980px;margin:0 auto;background:var(--card);border:1.5px solid var(--line);border-radius:30px;padding:clamp(14px,3vw,40px) clamp(10px,3vw,40px) 18px}
+
+/* browser window */
+.win{border:1.5px solid var(--line);border-radius:0 var(--r) var(--r) var(--r);background:var(--card)}
+.tabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs a{display:flex;align-items:center;gap:8px;padding:9px clamp(14px,3vw,34px);border:1.5px solid var(--line);border-bottom:0;margin-right:-1.5px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;white-space:nowrap;background:var(--card)}
+.tabs a:first-child{border-top-left-radius:var(--r)}
+.tabs a:last-child{border-top-right-radius:var(--r)}
+.tabs a.on{background:var(--soft);color:var(--blue2);font-weight:600}
+.tabs a:hover{background:var(--soft)}
+.ico{width:16px;height:16px;flex:none;fill:currentColor}
+.bar{display:flex;align-items:center;gap:10px;padding:12px clamp(10px,3vw,40px);border-bottom:1.5px solid var(--line)}
+.circ{width:36px;height:36px;min-width:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:600;color:var(--ink);padding:0}
+.circ:hover{background:var(--soft)}
+.circ.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.url{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:36px;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;margin-left:6px}
+.url span{margin-left:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* content */
+.body{display:grid;grid-template-columns:1fr 330px;gap:clamp(18px,3vw,40px);padding:clamp(16px,3vw,32px) clamp(12px,3vw,40px)}
+@media(max-width:820px){.body{grid-template-columns:1fr}.bar .hide-sm{display:none}}
+.intro{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.avatar{width:74px;height:74px;min-width:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dbe7fb 70%);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:34px}
+h2{margin:0;font-weight:600;font-size:19px;color:var(--blue2)}
+.intro p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.admb{margin:12px 0 0;font-size:13px;color:var(--blue2);background:var(--soft);border:1.5px dashed var(--line);border-radius:14px;padding:8px 12px}
+
+label.t{display:block;font-weight:600;margin:18px 0 8px;font-size:15px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text]{width:100%;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;outline:none}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(111,143,208,.18)}
+input::placeholder{color:#b3c3e4}
+.qs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pick{color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:500}
+.chip:hover{background:var(--soft)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.bosses{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.brow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 14px;border-top:1.5px solid var(--line)}
+.brow:first-child{border-top:0}
+.bname{font-weight:600;min-width:110px;font-size:14.5px}
+.go{margin-top:20px;width:100%;height:46px;border:1.5px solid var(--blue);border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:hover{background:var(--blue2)}
+.go:disabled{opacity:.55;cursor:wait}
+.msg{margin-top:10px;font-size:14px;min-height:20px;text-align:center}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+
+/* queue box — "thoughts" style */
+.qbox{border:1.5px solid var(--line);background:var(--card);align-self:start}
+.qhead{background:var(--blue);color:#fff;text-align:center;font-weight:600;padding:9px 12px;font-size:15px}
+#queue{max-height:520px;overflow-y:auto}
+.q{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-top:1.5px solid var(--line)}
+.q:first-child{border-top:0}
+.q.done{opacity:.55}
+.q.done .name{text-decoration:line-through}
+.no{font-weight:700;color:var(--blue);font-size:14px;min-width:26px;padding-top:1px}
+.info{flex:1;min-width:0;font-weight:500;word-break:break-word}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.tag{font-size:11.5px;padding:1px 9px;border-radius:999px;border:1.3px solid currentColor;white-space:nowrap;background:var(--card)}
+button.tag{cursor:pointer}
+.tag.bd{text-decoration:line-through;opacity:.6}
+.d-n{color:var(--n)}.d-h{color:var(--h)}.d-m{color:var(--m)}
+.act{display:flex;flex-direction:column;gap:3px}
+.act .x{width:26px;height:26px;border-radius:50%;border:1.3px solid var(--line);background:var(--card);cursor:pointer;font-size:12px;padding:0;color:var(--ink)}
+.act .x:hover{background:var(--soft)}
+.act .x:disabled{opacity:.3;cursor:default}
+.empty{color:var(--mute);padding:14px;text-align:center;font-size:14px}
+.dl{display:flex;justify-content:center;margin-top:12px}
+.dl button{height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+.dl button:hover{background:var(--soft)}
+.foot{text-align:center;color:var(--mute);font-size:12.5px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="title">
+    <h1>Lightyear Apocalypse</h1>
+    <div class="bubble" data-i="sub"></div>
+  </div>
+
+  <div class="panel">
+    <nav class="tabs">
+      <a href="#book" class="on"><svg class="ico" viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg><span data-i="tab_book"></span></a>
+      <a href="#qsec"><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 17h2v2H4zm4 0h12v2H8z"/></svg><span data-i="tab_queue"></span></a>
+    </nav>
+    <div class="win">
+      <div class="bar">
+        <button class="circ" id="lth" type="button">TH</button>
+        <button class="circ" id="len" type="button">EN</button>
+        <button class="circ hide-sm" id="reload" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+        <button class="circ" id="login" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg></button>
+        <div class="url"><svg class="ico" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A6 6 0 0 0 6 20h13a5 5 0 0 0 .35-9.96z"/></svg><span id="who"></span></div>
+      </div>
+
+      <div class="body">
+        <section id="book">
+          <div class="intro">
+            <div class="avatar">⚔️</div>
+            <div>
+              <h2 data-i="h_book"></h2>
+              <p data-i="p_book"></p>
+            </div>
+          </div>
+          <div class="admb" id="adm" data-i="adm" hidden></div>
+
+          <label class="t" for="ign" data-i="ign"></label>
+          <input type="text" id="ign" maxlength="30" autocomplete="off">
+
+          <label class="t"><span data-i="bosslbl"></span> <span class="hint" data-i="bosshint"></span></label>
+          <div class="qs" id="all"></div>
+          <div class="bosses" id="bosses"></div>
+
+          <button class="go" id="go" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM10.6 17.4 7 13.8l1.4-1.4 2.2 2.2 5-5 1.4 1.4z"/></svg><span data-i="go"></span></button>
+          <div class="msg" id="msg" role="status"></div>
+        </section>
+
+        <section id="qsec">
+          <div class="qbox">
+            <div class="qhead">( • ω • )&nbsp; <span data-i="qtitle"></span></div>
+            <div id="queue"></div>
+          </div>
+          <div class="dl"><button id="dl" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span data-i="dl"></span></button></div>
+        </section>
+      </div>
+    </div>
+    <div class="foot">Lightyear Apocalypse Reserve ✦</div>
+  </div>
+</div>
+
+<script type="module">
+import { FIREBASE_CONFIG } from "./firebase-config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){return L().hard},c:"d-h"},{k:"nightmare",get t(){return L().nightmare},c:"d-m"}];
+const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
+const BN={'อนูบิส':'Anubis'};
+const STR={
+th:{sub:'จองคิวลงดันเจี้ยน',tab_book:'จองคิว',tab_queue:'คิวทั้งหมด',site:'lightyear.reserve',h_book:'จองคิวอโพคาลิป',p_book:'ใส่ชื่อ เลือกบอส แล้วกดจองได้เลย',reload:'รีเฟรช',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ให้เลือก “ไม่ลง”)',go:'จองคิว',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบผู้อนุมัติ',logout:'ออกจากระบบ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js'},
+en:{sub:'dungeon queue booking',tab_book:'book',tab_queue:'queue',site:'lightyear.reserve',h_book:'Apocalypse booking',p_book:'Enter your name, pick bosses, and book',reload:'Refresh',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(choose “Skip” for any boss you won’t run)',go:'Book slot',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'queue',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Approver sign-in',logout:'Sign out',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js'}};
+let lang='th';
+try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
+const L=()=>STR[lang];
+const bossName=n=>lang==='en'?(BN[n]||n):n;
+let picks={}, bookings=[], meta={}, fs=null, auth=null, me=null, canEdit=false;
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function setMsg(t,cls){const m=$("msg");m.textContent=t||"";m.className="msg "+(cls||"")}
+
+function renderChips(){
+  const ac=$("all");ac.replaceChildren();
+  ac.appendChild(el("span","pick",L().setall));
+  DIFFS.forEach(o=>{
+    const b=el("button","chip",o.t);b.type="button";
+    b.onclick=()=>{BOSSES.forEach(n=>{picks[n]=o.k});renderChips()};
+    ac.appendChild(b);
+  });
+  const bx=$("bosses");bx.replaceChildren();
+  BOSSES.forEach(n=>{
+    const row=el("div","brow");
+    row.appendChild(el("div","bname",bossName(n)));
+    const ch=el("div","chips");
+    [{k:null,t:L().skip}].concat(DIFFS).forEach(o=>{
+      const on=(picks[n]||null)===o.k;
+      const b=el("button","chip"+(on?" on":""),o.t);b.type="button";
+      b.onclick=()=>{if(o.k)picks[n]=o.k;else delete picks[n];renderChips()};
+      ch.appendChild(b);
+    });
+    row.appendChild(ch);bx.appendChild(row);
+  });
+}
+
+const ordOf=x=>{const m=meta[x.id];return m&&typeof m.ord==="number"?m.ord:Infinity};
+const bossDone=(x,n)=>{const m=meta[x.id];return !!(m&&m.bosses&&m.bosses[n])};
+const pickedOf=x=>BOSSES.filter(n=>x.picks&&x.picks[n]);
+const isDone=x=>{const p=pickedOf(x);return p.length>0&&p.every(n=>bossDone(x,n))};
+const bossesOf=x=>{const o={};pickedOf(x).forEach(n=>{if(bossDone(x,n))o[n]=true});return o};
+function queueList(){
+  return bookings.slice().sort((a,b)=>{
+    const oa=ordOf(a),ob=ordOf(b);
+    if(oa!==ob)return oa<ob?-1:1;
+    return (a.createdAt||0)-(b.createdAt||0);
+  });
+}
+const metaRef=id=>doc(fs,"queueMeta",id);
+async function moveQ(list,i,dir){
+  const j=i+dir;
+  if(j<0||j>=list.length)return;
+  const arr=list.slice();const t=arr[i];arr[i]=arr[j];arr[j]=t;
+  try{await Promise.all(arr.map((x,k)=>setDoc(metaRef(x.id),{bosses:bossesOf(x),ord:k})))}
+  catch(e){setMsg(L().movefail,"err")}
+}
+async function saveBosses(x,b){
+  const m=meta[x.id]||{};
+  const d={bosses:b};
+  if(typeof m.ord==="number")d.ord=m.ord;
+  try{await setDoc(metaRef(x.id),d)}catch(e){setMsg(L().movefail,"err")}
+}
+function toggleBoss(x,n){const b=bossesOf(x);if(b[n])delete b[n];else b[n]=true;return saveBosses(x,b)}
+function toggleDone(x){const b={};if(!isDone(x))pickedOf(x).forEach(n=>{b[n]=true});return saveBosses(x,b)}
+async function removeQ(x){
+  if(!confirm(L().delc+x.name+" ?"))return;
+  try{await deleteDoc(doc(fs,"bookings",x.id))}catch(e){setMsg(L().delfail,"err");return}
+  try{await deleteDoc(metaRef(x.id))}catch(e){}
+}
+
+function renderQueue(){
+  const box=$("queue");box.replaceChildren();
+  const list=queueList();
+  if(!list.length){box.appendChild(el("div","empty",L().noone));return}
+  list.forEach((x,i)=>{
+    const row=el("div","q"+(isDone(x)?" done":""));
+    row.appendChild(el("span","no","#"+(i+1)));
+    const info=el("div","info");
+    info.appendChild(el("div","name",x.name));
+    const tg=el("div","tags");
+    BOSSES.forEach(n=>{
+      const k=x.picks&&x.picks[n];if(!k)return;
+      const df=DIFFS.find(o=>o.k===k);if(!df)return;
+      const dn=bossDone(x,n);
+      const tag=el(canEdit?"button":"span","tag "+df.c+(dn?" bd":""),(dn?"✓ ":"")+bossName(n)+" · "+df.t);
+      if(canEdit){tag.type="button";tag.title=dn?L().t_undo:L().t_done;tag.onclick=()=>toggleBoss(x,n)}
+      tg.appendChild(tag);
+    });
+    if(isDone(x))tg.appendChild(el("span","tag d-n",L().doneTag));
+    info.appendChild(tg);row.appendChild(info);
+    if(canEdit){
+      const act=el("div","act");
+      const mk=(txt,title,fn,dis)=>{const b=el("button","x",txt);b.type="button";b.title=title;b.setAttribute("aria-label",title);b.disabled=!!dis;b.onclick=fn;act.appendChild(b)};
+      mk("↑",L().t_up,()=>moveQ(list,i,-1),i===0);
+      mk("↓",L().t_down,()=>moveQ(list,i,1),i===list.length-1);
+      mk(isDone(x)?"↩":"✓",isDone(x)?L().t_noall:L().t_all,()=>toggleDone(x));
+      mk("✕",L().delq,()=>removeQ(x));
+      row.appendChild(act);
+    }
+    box.appendChild(row);
+  });
+}
+
+function renderAuth(){
+  $("adm").hidden=!canEdit;
+  $("dl").hidden=!canEdit;
+  const lg=$("login");
+  lg.hidden=!auth;
+  lg.classList.toggle("on",!!me);
+  lg.title=me?L().logout:L().login;lg.setAttribute("aria-label",lg.title);
+  $("who").textContent=me?me.email:L().site;
+}
+function renderAll(){renderAuth();renderQueue()}
+
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$("dl").onclick=()=>{
+  const rows=[[L().c_q,L().c_name].concat(BOSSES.map(bossName))];
+  queueList().forEach((x,i)=>{
+    rows.push([i+1,x.name].concat(BOSSES.map(n=>{
+      const k=x.picks&&x.picks[n];const df=DIFFS.find(o=>o.k===k);return df?df.t:"";
+    })));
+  });
+  const text="﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
+  a.download="apocalypse-bookings.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+$("go").onclick=async()=>{
+  const name=$("ign").value.trim();
+  if(!fs){setMsg(L().e_nodb,"err");return}
+  if(!name){setMsg(L().e_noname,"err");return}
+  if(!Object.keys(picks).length){setMsg(L().e_nopick,"err");return}
+  const dup=bookings.some(x=>x.name.toLowerCase()===name.toLowerCase()&&!isDone(x));
+  if(dup){setMsg(L().e_dup,"err");return}
+  const btn=$("go");btn.disabled=true;setMsg(L().saving);
+  try{
+    const ref=await addDoc(collection(fs,"bookings"),{name,picks:{...picks},createdAt:Date.now()});
+    const list=queueList();
+    const i=list.findIndex(x=>x.id===ref.id);
+    setMsg(L().ok1+(i>=0?i+1:list.length+1),"ok");
+    $("ign").value="";picks={};renderChips();
+  }catch(e){
+    setMsg(L().fail,"err");
+  }finally{btn.disabled=false}
+};
+
+$("login").onclick=async()=>{
+  if(!auth)return;
+  if(me){await signOut(auth);return}
+  try{await signInWithPopup(auth,new GoogleAuthProvider())}
+  catch(e){if(e&&e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")setMsg(L().loginfail,"err")}
+};
+$("reload").onclick=()=>location.reload();
+
+// tab highlight follows the section in view
+const tabs=[...document.querySelectorAll(".tabs a")];
+tabs.forEach(a=>a.addEventListener("click",()=>{tabs.forEach(t=>t.classList.toggle("on",t===a))}));
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L()[e.dataset.i]});
+  $('ign').placeholder=L().ignph;
+  $('reload').title=L().reload;$('reload').setAttribute('aria-label',L().reload);
+  $('lth').classList.toggle('on',lang==='th');$('len').classList.toggle('on',lang==='en');
+  renderChips();renderAll();
+}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}applyLang()}
+$('lth').onclick=()=>setLang('th');$('len').onclick=()=>setLang('en');
+applyLang();
+
+if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey){
+  setMsg(L().nocfg,"err");
+}else{
+  const app=initializeApp(FIREBASE_CONFIG);
+  fs=getFirestore(app);
+  auth=getAuth(app);
+  renderAuth();
+
+  const t=setTimeout(()=>setMsg(L().slow,"err"),10000);
+  onSnapshot(collection(fs,"bookings"),snap=>{
+    clearTimeout(t);
+    bookings=snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderQueue();
+  },()=>{clearTimeout(t);setMsg(L().loadfail,"err")});
+  onSnapshot(collection(fs,"queueMeta"),snap=>{
+    meta={};snap.docs.forEach(d=>{meta[d.id]=d.data()});renderQueue();
+  },()=>{});
+
+  onAuthStateChanged(auth,async user=>{
+    me=user;canEdit=false;
+    if(user){
+      // อ่านได้เฉพาะบัญชีที่อยู่ในรายชื่อผู้อนุมัติใน Firestore Rules
+      try{await getDoc(doc(fs,"adminCheck","me"));canEdit=true}
+      catch(e){setMsg(L().notadmin,"err")}
+    }
+    renderAll();
+  });
+}
+</script>
+</body>
+</html>
