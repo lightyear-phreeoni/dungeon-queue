@@ -197,6 +197,116 @@ button.tag{cursor:pointer}
 .dl .btn.danger{color:var(--err);border-color:#efc2b6}
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 34px}
 
+/* thank-you wall: notes fall and pile up at the bottom */
+.thx{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,26px) clamp(18px,3vw,26px) 0;margin-bottom:28px;overflow:hidden}
+.thx .chead{margin-bottom:16px}
+.thx .ic{background:#fdeef2;color:var(--m)}
+.thform{display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
+.thform input{height:44px;font-size:14.5px}
+.thform .btn{height:44px}
+@media(max-width:760px){.thform{grid-template-columns:1fr}}
+/* emoji picker on the message box */
+.emw{position:relative}
+.emw input{padding-right:48px}
+.embtn{position:absolute;right:5px;top:5px;width:34px;height:34px;border:0;border-radius:9px;background:var(--bg);cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;transition:background .15s,transform .1s}
+.embtn:hover,.embtn[aria-expanded=true]{background:#fde4ec}
+.embtn:active{transform:scale(.92)}
+.empop{position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:min(316px,calc(100vw - 40px));background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 18px 36px -14px rgba(60,30,10,.4)}
+.emtabs{display:flex;gap:3px;margin-bottom:8px;background:var(--bg);border-radius:10px;padding:3px}
+.emtabs button{flex:1;border:0;background:none;border-radius:8px;padding:4px 0;font-size:17px;cursor:pointer;line-height:1.2}
+.emtabs button.on{background:var(--white);box-shadow:0 1px 3px rgba(60,30,10,.12)}
+.emgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:180px;overflow-y:auto}
+.emgrid button{border:0;background:none;border-radius:8px;font-size:21px;line-height:1;aspect-ratio:1;cursor:pointer;padding:0;transition:transform .1s,background .1s}
+.emgrid button:hover,.emgrid button:focus-visible{background:#fdf0e3;transform:scale(1.18);outline:none}
+#thmsgbox{margin:6px 0 0;min-height:22px}
+.pile{position:relative;overflow:hidden;height:220px;margin:6px calc(-1*clamp(18px,3vw,26px)) 0;background:linear-gradient(to bottom,transparent,rgba(233,180,60,.10));border-top:1.5px dashed var(--line);transition:height .4s}
+.pile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--line)}
+.note2{position:absolute;max-width:min(250px,70%);padding:7px 12px 8px;border-radius:12px;font-size:13px;line-height:1.35;color:var(--ink);box-shadow:0 4px 10px -4px rgba(60,30,10,.35);border:1.3px solid rgba(0,0,0,.06);word-break:break-word;cursor:default;user-select:none;will-change:transform}
+.note2 b{display:block;font-size:12px;color:var(--acc2)}
+.note2 small{display:block;font-size:11.5px;color:var(--mute);text-align:right;margin-top:1px}
+.note2.c0{background:#fff6d8}.note2.c1{background:#e3eefa}.note2.c2{background:#fde4ec}.note2.c3{background:#e2f3e8}.note2.c4{background:#f0e6fb}
+.note2.fall{animation:fall var(--dur,1s) cubic-bezier(.3,.05,.6,1) both}
+@keyframes fall{0%{transform:translateY(var(--from)) rotate(calc(var(--r) * -3))}78%{transform:translateY(0) rotate(var(--r))}88%{transform:translateY(-10px) rotate(var(--r))}100%{transform:translateY(0) rotate(var(--r))}}
+.pile.edit .note2{cursor:pointer}
+.pile.edit .note2:hover{outline:2px solid var(--err)}
+.pempty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:0 20px}
+@media(prefers-reduced-motion:reduce){.note2.fall{animation:none}}
+@media(max-width:560px){.note2{max-width:54%;font-size:12px;padding:5px 9px 6px;border-radius:10px}.note2 b{font-size:11px}.note2 small{font-size:10.5px}}
+
+/* first-visit chooser */
+#pick{border:0;padding:0;background:none;max-width:calc(100vw - 32px);width:600px;color:var(--ink2)}
+#pick::backdrop{background:rgba(35,27,22,.55);backdrop-filter:blur(3px)}
+#pick[open]{animation:pkin .22s ease-out}
+@keyframes pkin{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#pick[open]{animation:none}}
+.pkbox{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:26px clamp(18px,4vw,30px) 28px;text-align:center;box-shadow:0 30px 60px -20px rgba(60,30,10,.45)}
+.pkbox .plogo{height:64px;width:auto;display:block;margin:0 auto 8px}
+.pkbox h2{font-size:clamp(22px,3.4vw,28px)}
+.pkbox>p{margin:8px 0 20px;color:var(--mute);font-size:13.5px;line-height:1.5}
+.pken{font-size:15px;font-weight:600;color:var(--acc);margin-top:2px}
+.pkx{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);cursor:pointer;font-size:15px;color:var(--mute)}
+.pkx:hover{color:var(--ink);border-color:var(--acc)}
+.pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pkopt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px 18px;border:1.5px solid var(--line);border-radius:18px;background:var(--white);cursor:pointer;text-align:center;transition:border-color .15s,transform .1s,box-shadow .15s}
+.pkopt:hover,.pkopt:focus-visible{border-color:var(--acc);box-shadow:0 0 0 4px rgba(47,90,168,.14);outline:none}
+.pkopt:active{transform:translateY(1px)}
+.pkopt .pi{width:56px;height:56px;border-radius:16px;background:var(--soft);color:var(--acc);display:grid;place-items:center}
+.pkopt .pi .ico{width:28px;height:28px}
+.pkopt div{display:flex;flex-direction:column;gap:4px}
+.pkopt b{font-size:17px;color:var(--ink);line-height:1.3}
+.pkopt i{font-style:normal;font-size:14px;font-weight:600;color:var(--acc);margin-top:-4px}
+.pkopt .pi{width:64px;height:64px;border-radius:18px}.pkopt .pi .ico{width:36px;height:36px}
+.pkopt span{font-size:13px;color:var(--mute);line-height:1.45}
+@media(max-width:460px){.pkgrid{grid-template-columns:1fr}.pkopt{flex-direction:row;text-align:left;padding:14px}.pkopt .pi{flex:none}}
+
+/* tabs: dungeon queue / guild auction items */
+.tabs{display:flex;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:5px;margin:30px 0 0;width:max-content;max-width:100%}
+.tabs button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:9px 18px;border-radius:12px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.tabs button:hover{color:var(--ink);background:var(--white)}
+.tabs button.on{background:var(--acc);color:#fff;box-shadow:0 2px 0 var(--acc2)}
+body.t-items .how{display:none}
+body.t-items #itemsmain{margin-top:24px}
+
+/* auction items */
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.icard{position:relative;display:flex;align-items:center;gap:10px;padding:7px 34px 7px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.3;transition:border-color .15s,background .15s}
+.icard:hover{border-color:#a9c4ea}
+.icard input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.icard:focus-within{box-shadow:0 0 0 3px rgba(47,90,168,.2)}
+.icard.on{border-color:var(--acc);background:#f4f8fe}
+.icard::after{content:"";position:absolute;right:10px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:6px;border:1.5px solid var(--line);background:var(--white)}
+.icard.on::after{background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--acc)}
+.ipic{width:42px;height:42px;flex:none;border-radius:10px;background:radial-gradient(circle at 50% 40%,#8a3434,#3b1717);display:grid;place-items:center;overflow:hidden}
+.ipic img{width:38px;height:38px;object-fit:contain}
+.ipic.pu{background:radial-gradient(circle at 50% 40%,#7b55b8,#33204f)}
+.igh{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.03em;margin:8px 2px 0}
+.igh:first-child{margin-top:0}
+.ipic.sm{width:30px;height:30px;border-radius:8px}.ipic.sm img{width:27px;height:27px}
+textarea{width:100%;min-height:76px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);outline:none;font:inherit;font-size:15px;resize:vertical}
+textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,90,168,.15)}
+#igo{flex:1;min-width:200px;height:52px;font-size:16px}
+.note{margin-top:6px;font-size:13px;color:var(--ink2);background:var(--bg);border-radius:10px;padding:4px 10px;white-space:pre-wrap}
+.tag.it{color:var(--acc2)}
+.tag.got{color:var(--ok);text-decoration:line-through}
+.vsw{display:flex;gap:3px;background:var(--bg);border-radius:10px;padding:3px;margin:4px 0 4px}
+.vsw button{flex:1;border:0;background:none;padding:5px 10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
+.vsw button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(60,30,10,.12)}
+#ilist{max-height:640px;overflow-y:auto;margin:0 -6px;padding:0 6px 4px}
+.ig{padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);margin-top:8px}
+.ighead{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink)}
+.ighead .count{margin-left:auto}
+.who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.who .tag{color:var(--ink2)}
+.who .tag.got{color:var(--ok)}
+.iedit{margin-top:22px;padding:16px;border:1.5px dashed #a9c4ea;border-radius:16px;background:#f7faff}
+.iedit b{color:var(--ink)}
+.iedit p{margin:2px 0 10px;font-size:13px;color:var(--mute)}
+.ierow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+.ierow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ieadd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ieadd input{height:40px;font-size:14px;flex:1;min-width:150px}
+.ieadd .btn{flex:none}
+
 @media(max-width:920px){
   .hero,.main{grid-template-columns:1fr}
   .how{grid-template-columns:1fr 1fr}
@@ -237,8 +347,8 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
     <a class="logo" href="#"><img src="img/logo.png" alt="Lightyear"></a>
     <div class="links">
       <a href="#how" data-i="nav_how"></a>
-      <a href="#book" data-i="nav_book"></a>
-      <a href="#qsec" data-i="nav_queue"></a>
+      <a href="#book" id="nbook" data-i="nav_book"></a>
+      <a href="#qsec" id="nqueue" data-i="nav_queue"></a>
     </div>
     <div class="navr">
       <div class="lang"><button id="lth" type="button">TH</button><button id="len" type="button">EN</button></div>
@@ -259,8 +369,8 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
       <span class="badge" data-i="sub"></span>
       <h1 class="serif">Ro The New World<span>Apocalypse</span></h1>
       <div class="ctas">
-        <a class="btn" href="#book"><span data-i="cta_book"></span> →</a>
-        <a class="btn ghost" href="#qsec"><span data-i="cta_queue"></span><span class="count" id="qn">0</span></a>
+        <a class="btn" href="#book" id="ctabook"><span id="ctabooktxt"></span> →</a>
+        <a class="btn ghost" href="#qsec" id="ctaqueue"><span data-i="cta_queue"></span><span class="count" id="qn">0</span></a>
       </div>
     </div>
     <div class="art" aria-hidden="true">
@@ -271,9 +381,14 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
       <div class="dots" style="right:6%;top:18%"></div>
       <div class="dots" style="left:6%;bottom:6%"></div>
       <img class="hlogo" src="img/logo.png" alt="">
-      <div class="nextcard"><small data-i="next"></small><b id="nextname"></b><span id="nextwait"></span></div>
+      <div class="nextcard" id="nextcard"><small data-i="next"></small><b id="nextname"></b><span id="nextwait"></span></div>
     </div>
   </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabq"><svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.4 8.6 3.2 3.4l4.6 3.1A8.3 8.3 0 0 1 12 5.4c1.5 0 2.9.4 4.2 1.1l4.6-3.1-2.2 5.2c.9 1.3 1.4 2.8 1.4 4.4V20a1 1 0 0 1-1.9.4l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6A1 1 0 0 1 4 20v-7c0-1.6.5-3.1 1.4-4.4zM9 10.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm-5.6 4.8h5.2c-.5 1.1-1.5 1.8-2.6 1.8s-2.1-.7-2.6-1.8z"/></svg><span data-i="tab_q"></span></button>
+    <button type="button" role="tab" id="tabi"><svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.6a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 2.1a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zM9 5.1 10.3 2h3.4L15 5.1l-3 3.3z"/></svg><span data-i="tab_i"></span></button>
+  </div>
 
   <section class="how" id="how">
     <div><h2 class="serif" data-i="how_t"></h2><p data-i="how_p"></p></div>
@@ -337,7 +452,87 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
     </section>
   </main>
 
+  <main class="main" id="itemsmain" hidden>
+    <section class="card" id="ibook">
+      <div class="chead">
+        <div class="ic"><svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.6a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 2.1a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zM9 5.1 10.3 2h3.4L15 5.1l-3 3.3z"/></svg></div>
+        <div><h2 class="serif" data-i="h_ibook"></h2><p data-i="p_ibook"></p></div>
+      </div>
+
+      <label class="t" for="iign"><span class="num">1</span><span data-i="ign"></span></label>
+      <input type="text" id="iign" maxlength="30" autocomplete="off">
+
+      <label class="t"><span class="num">2</span><span data-i="ilbl"></span> <span class="hint" data-i="ihint"></span></label>
+      <div class="igrid" id="igrid"></div>
+
+      <label class="t" for="iother"><span class="num">3</span><span data-i="iother"></span> <span class="hint" data-i="opt"></span></label>
+      <textarea id="iother" maxlength="200"></textarea>
+
+      <div class="gobar">
+        <span class="selc" id="iselc"></span>
+        <button class="btn" id="igo" type="button"><span data-i="igo"></span> →</button>
+      </div>
+      <div class="msg" id="imsg" role="status"></div>
+
+      <div class="iedit" id="iedit" hidden>
+        <b data-i="ie_t"></b>
+        <p data-i="ie_p"></p>
+        <div id="ielist"></div>
+        <div class="ieadd">
+          <input type="text" id="ienew" maxlength="60" autocomplete="off">
+          <input type="text" id="ieimg" maxlength="300" autocomplete="off">
+          <button class="btn sm" id="ieadd" type="button" data-i="ie_add"></button>
+        </div>
+        <div class="dl" style="justify-content:flex-start"><button class="btn ghost sm" id="iereset" type="button" data-i="ie_reset"></button></div>
+      </div>
+    </section>
+
+    <section class="card" id="isec">
+      <div class="qhead"><h2 class="serif" data-i="ititle"></h2><span id="icount"></span></div>
+      <div class="vsw" role="group"><button type="button" id="vpeople" data-i="v_people"></button><button type="button" id="vitems" data-i="v_items"></button></div>
+      <div id="ilist"></div>
+      <div class="dl">
+        <button class="btn ghost sm" id="idl" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span data-i="dl"></span></button>
+        <button class="btn ghost sm danger" id="iclr" type="button" hidden><svg class="ico" viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span data-i="clrall"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <section class="thx" id="thx">
+    <div class="chead">
+      <div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5L12 21.4z"/></svg></div>
+      <div><h2 class="serif" data-i="th_t"></h2><p data-i="th_p"></p></div>
+    </div>
+    <div class="thform">
+      <div class="emw"><input type="text" id="thmsg" maxlength="80" autocomplete="off"><button type="button" class="embtn" id="embtn" aria-haspopup="true" aria-expanded="false">😊</button><div class="empop" id="empop" hidden><div class="emtabs" id="emtabs"></div><div class="emgrid" id="emgrid"></div></div></div>
+      <input type="text" id="thfrom" maxlength="30" autocomplete="off">
+      <button class="btn" id="thgo" type="button"><span data-i="th_go"></span></button>
+    </div>
+    <div class="msg" id="thmsgbox" role="status"></div>
+    <div class="pile" id="pile" aria-live="polite"></div>
+  </section>
+
   <div class="foot">Created by Lightyear Guild of Phreeoni Server ✦</div>
+
+  <dialog id="pick" aria-labelledby="pkt">
+    <div class="pkbox">
+      <button type="button" class="pkx" id="pkx">✕</button>
+      <img class="plogo" src="img/logo.png" alt="Lightyear">
+      <h2 class="serif" id="pkt">โปรดเลือกหัวข้อที่ต้องการจอง</h2>
+      <div class="pken">Please choose what you would like to book</div>
+      <p>เลือกได้เลย สลับทีหลังได้จากแท็บด้านบน<br><span lang="en">Pick one. You can switch later with the tabs at the top</span></p>
+      <div class="pkgrid">
+        <button type="button" class="pkopt" id="pkq" autofocus>
+          <span class="pi"><svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5.4 8.6 3.2 3.4l4.6 3.1A8.3 8.3 0 0 1 12 5.4c1.5 0 2.9.4 4.2 1.1l4.6-3.1-2.2 5.2c.9 1.3 1.4 2.8 1.4 4.4V20a1 1 0 0 1-1.9.4l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6a1 1 0 0 1-1.8 0l-.9-1.6-.9 1.6A1 1 0 0 1 4 20v-7c0-1.6.5-3.1 1.4-4.4zM9 10.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm-5.6 4.8h5.2c-.5 1.1-1.5 1.8-2.6 1.8s-2.1-.7-2.6-1.8z"/></svg></span>
+          <div><b>จองคิวดันเจี้ยน</b><i lang="en">Dungeon queue</i><span>ต่อคิวลงดัน Apocalypse<br><span lang="en">Join the Apocalypse queue</span></span></div>
+        </button>
+        <button type="button" class="pkopt" id="pki">
+          <span class="pi"><svg class="ico" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.6a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 2.1a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zM9 5.1 10.3 2h3.4L15 5.1l-3 3.3z"/></svg></span>
+          <div><b>จองไอเทมประมูล</b><i lang="en">Auction items</i><span>จองไอเทมและการ์ดประมูลกิลด์<br><span lang="en">Reserve guild auction items &amp; cards</span></span></div>
+        </button>
+      </div>
+    </div>
+  </dialog>
 </div>
 
 <script type="module">
@@ -350,8 +545,8 @@ const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){r
 const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
 const BN={'อนูบิส':'Anubis'};
 const STR={
-th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง'},
-en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.'}};
+th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง',tab_q:'จองคิวดันเจี้ยน',adm_i:'โหมดทีมงาน: กดที่ชื่อไอเทมเพื่อมาร์กว่าได้แล้ว และแก้รายการไอเทมได้ใต้ฟอร์มจอง',tab_i:'จองไอเทมประมูล',pk_x:'ปิด',sub_i:'จองไอเทมประมูลกิลด์ · อัปเดตสด',nav_ibook:'จองไอเทม',nav_ilist:'รายการจอง',cta_ibook:'จองไอเทมเลย',h_ibook:'จองไอเทมประมูล',p_ibook:'ติ๊กไอเทมที่อยากได้ แล้วกดจองได้เลย',ilbl:'เลือกไอเทมที่อยากได้',ihint:'(เลือกได้หลายชิ้น)',iother:'ไอเทมอื่น หรือหมายเหตุ',opt:'(ไม่บังคับ)',iother_ph:'ไอเทมที่ไม่มีในรายการ หรือข้อความถึงทีมงาน',igo:'จองไอเทม',isel:'เลือกแล้ว <b>{n}</b> ชิ้น',isel0:'ยังไม่ได้เลือกไอเทม',e_inopick:'กรุณาติ๊กไอเทมอย่างน้อย 1 ชิ้น หรือพิมพ์ไอเทมที่อยากได้',e_idup:'ชื่อนี้จองไอเทมไว้แล้ว ถ้าจะแก้ ให้ทีมงานลบรายการเดิมก่อน',iok:'จองไอเทมสำเร็จ!',ititle:'รายการจองไอเทม',icount:'{a} คน · {b} รายการ',v_people:'ตามคน',v_items:'ตามไอเทม',inone:'ยังไม่มีคนจองไอเทม',others:'ไอเทมอื่น / หมายเหตุ',t_got:'มาร์กว่าได้ไอเทมแล้ว',t_ungot:'ยกเลิกว่าได้ไอเทมแล้ว',got:'ได้ครบแล้ว',c_item:'ไอเทม',c_got:'ได้แล้ว',c_want:'จอง',delib:'ลบรายการจองของ ',ie_t:'จัดการรายการไอเทม (ทีมงาน)',ie_p:'เพิ่มหรือลบไอเทมที่เปิดให้จอง ทุกคนจะเห็นรายการใหม่ทันที',ie_name:'ชื่อไอเทมใหม่',ie_img:'ลิงก์รูป (ไม่บังคับ)',ie_add:'เพิ่ม',ie_reset:'คืนค่ารายการเริ่มต้น',ie_del:'เอาไอเทมนี้ออก',ie_dup:'มีไอเทมชื่อนี้อยู่แล้ว',ie_rc:'คืนรายการไอเทมเป็นค่าเริ่มต้น (Royal Lv.90 14 ชิ้น + การ์ด MVP สีม่วง 8 ใบ)?',g_acc:'อุปกรณ์ Accessory · Lv.90',g_card:'การ์ด MVP · สีม่วง',g_other:'ไอเทมอื่นๆ',ie_dc:'เอา {n} ออกจากรายการ?\nรายการจองเดิมที่เลือกไอเทมนี้ยังอยู่',ie_fail:'บันทึกรายการไอเทมไม่สำเร็จ',th_t:'ขอบคุณที่รักกัน 💛',th_p:'เขียนขอบคุณคนที่ช่วยแบกดัน แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้',th_msg:'ข้อความขอบคุณ',th_from:'จาก (ไม่บังคับ)',th_go:'ส่งคำขอบคุณ',em_btn:'ใส่อีโมจิ',th_thanks:'ขอบคุณ {n}',th_empty:'ยังไม่มีคำขอบคุณ มาเป็นคนแรกกันเถอะ',e_thmsg:'กรุณาพิมพ์ข้อความขอบคุณ',e_thwait:'ส่งถี่ไปนิด รออีก {n} วินาทีนะ',th_ok:'ส่งแล้ว! ดูข้อความหล่นลงมาเลย',th_del:'ลบคำขอบคุณนี้?',c_iall:'ลบรายการจองไอเทมทั้งหมด {n} รายการ?\nลบแล้วกู้คืนไม่ได้'},
+en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.',tab_q:'Dungeon queue',adm_i:'Staff mode: tap an item to mark it received, and edit the item list below the form',tab_i:'Auction items',pk_x:'Close',sub_i:'Guild auction items · live',nav_ibook:'Reserve items',nav_ilist:'Reservations',cta_ibook:'Reserve items',h_ibook:'Reserve auction items',p_ibook:'Tick the items you want, then reserve',ilbl:'Pick the items you want',ihint:'(pick as many as you like)',iother:'Other items or a note',opt:'(optional)',iother_ph:'Items not on the list, or a note for the staff',igo:'Reserve items',isel:'<b>{n}</b> items picked',isel0:'No item picked yet',e_inopick:'Please tick at least one item, or type the item you want',e_idup:'This name already has a reservation. Ask the staff to remove it first to change it.',iok:'Items reserved!',ititle:'Item reservations',icount:'{a} people · {b} reservations',v_people:'By person',v_items:'By item',inone:'No item reservations yet',others:'Other items / notes',t_got:'Mark item as received',t_ungot:'Undo received',got:'All received',c_item:'Item',c_got:'Received',c_want:'Reserved',delib:'Remove reservation of ',ie_t:'Manage the item list (staff)',ie_p:'Add or remove items open for reservation. Everyone sees the new list right away.',ie_name:'New item name',ie_img:'Image link (optional)',ie_add:'Add',ie_reset:'Reset to default list',ie_del:'Remove this item',ie_dup:'An item with this name already exists',ie_rc:'Reset the item list to the default (14 Royal Lv.90 items + 8 purple MVP cards)?',g_acc:'Accessories · Lv.90',g_card:'MVP cards · purple',g_other:'Other items',ie_dc:'Remove {n} from the list?\nExisting reservations for it stay.',ie_fail:'Could not save the item list',th_t:'Thanks for the love 💛',th_p:'Write a thank-you to whoever carried you through the dungeon. Your note drops down and piles up here.',th_msg:'Your thank-you note',th_from:'From (optional)',th_go:'Send thanks',em_btn:'Add emoji',th_thanks:'Thanks {n}',th_empty:'No thank-you notes yet. Be the first!',e_thmsg:'Please write a thank-you note',e_thwait:'Slow down a little. Try again in {n} sec',th_ok:'Sent! Watch it drop',th_del:'Remove this note?',c_iall:'Remove all {n} item reservations?\nThis cannot be undone.'}};
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
@@ -465,7 +660,7 @@ function renderQueue(){
   const doneN=list.filter(isDone).length, waitN=list.length-doneN;
   const nx=list.find(x=>!isDone(x));
   $("qcount").textContent=L().qcount.replace("{a}",waitN).replace("{b}",doneN);
-  $("qn").textContent=list.length;
+  if(tab==="q")$("qn").textContent=list.length;
   $("nextname").textContent=nx?nx.name:L().nonext;
   $("nextwait").textContent=L().waiting.replace("{n}",waitN);
   if(!list.length){
@@ -510,11 +705,13 @@ function renderQueue(){
 function renderAuth(){
   const owner=role==="owner";
   $("adm").hidden=!role;
-  $("admtxt").textContent=owner?L().adm:L().admh;
+  $("admtxt").textContent=tab==="i"?L().adm_i:owner?L().adm:L().admh;
   $("codebox").hidden=!owner;
   $("dl").hidden=!role;
   $("clrdone").hidden=!owner;
   $("clrall").hidden=!owner;
+  $("idl").hidden=!role;
+  $("iclr").hidden=!owner;
   if(role)$("loginbox").hidden=true;
   const lg=$("login");
   lg.hidden=!auth;
@@ -523,7 +720,7 @@ function renderAuth(){
   $("logintxt").textContent=role?L().logout:L().staff;
   $("who").textContent=owner?me.email:role?L().helperName:L().site;
 }
-function renderAll(){renderAuth();renderQueue()}
+function renderAll(){renderAuth();renderQueue();renderIList();renderIEdit();layoutPile()}
 
 function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 $("dl").onclick=()=>{
@@ -646,13 +843,367 @@ async function clearQ(list,all){
 $("clrdone").onclick=()=>clearQ(bookings.filter(isDone),false);
 $("clrall").onclick=()=>clearQ(bookings.slice(),true);
 
+// ---------- Guild auction item reservations ----------
+// Item list lives in auctionConfig/items ({items:[{n,img}]}); until staff edit it, DEF_ITEMS is used.
+// Reservations: itemBookings/{id} {name, items:[item names], other?, createdAt}
+// Staff marks: itemMeta/{bookingId} {got:[item names], done:bool}
+const IMG_BASE="https://roworlddb.com/media/images/";
+const DEF_ITEMS=[
+  ["Royal - Orleans's Glove III","icon_equip_jewelry_102.webp"],["Royal - Orleans's Necklace III","icon_equip_jewelry_101.webp"],
+  ["Royal - Rogue's Treasure III","icon_equip_jewelry_21.webp"],["Royal - Cold Heart III","icon_equip_jewelry_63.webp"],
+  ["Royal - Morrigane's Pendant III","icon_equip_jewelry_36.webp"],["Royal - Morrigane's Belt III","icon_equip_jewelry_35.webp"],
+  ["Royal - Scream Ring III","icon_equip_jewelry_62.webp"],["Royal - Golden Bell III","icon_equip_jewelry_81.webp"],
+  ["Royal - Bradium Brooch III","icon_equip_jewelry_74.webp"],["Royal - Nile Rose III","icon_equip_jewelry_32.webp"],
+  ["Royal - Kind Heart III","icon_equip_jewelry_76.webp"],["Royal - Flower Ring III","icon_equip_jewelry_13.webp"],
+  ["Royal - Safety Ring III","icon_equip_jewelry_16.webp"],["Royal - Eye of Dullahan III","icon_equip_jewelry_15.webp"]
+].map(([n,img])=>({n,img:"equip/"+img,g:"acc"})).concat([
+  ["มายา·Mistress Card","icon_item_card_fh_01.webp"],["มายา·Orc Hero Card","icon_item_card_sryx_01.webp"],
+  ["มายา·Angeling Card","icon_item_card_tsbl_01.webp"],["มายา·Orc Lord Card","icon_item_card_srqz_01.webp"],
+  ["มายา·Osiris Card","icon_item_card_esls_01.webp"],["มายา·Phreeoni Card","icon_item_card_pln_01.webp"],
+  ["มายา·Dracula Card","icon_item_card_dglnj_01.webp"],["มายา·Goblin Leader Card","icon_item_card_gblsl_01.webp"]
+].map(([n,img])=>({n,img:"item/"+img,g:"card"})));
+let itemCfg=null, ibookings=[], imeta={}, ipicks=new Set(), iview="people", tab="q";
+const itemList=()=>Array.isArray(itemCfg)?itemCfg:DEF_ITEMS;
+const imgSrc=it=>!it||!it.img?"":/^https:\/\//.test(it.img)?it.img:IMG_BASE+it.img;
+const findItem=n=>itemList().find(i=>i.n===n)||DEF_ITEMS.find(i=>i.n===n);
+function setIMsg(t,cls){const m=$("imsg");m.textContent=t||"";m.className="msg "+(cls||"")}
+function pic(it,sm){
+  const w=el("span","ipic"+(sm?" sm":"")+(it&&it.g==="card"?" pu":""));const s=imgSrc(it);
+  if(s){const im=el("img");im.src=s;im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";im.onerror=()=>im.remove();w.appendChild(im)}
+  return w;
+}
+
+function renderIGrid(){
+  const g=$("igrid");g.replaceChildren();
+  const names=new Set(itemList().map(i=>i.n));
+  [...ipicks].forEach(n=>{if(!names.has(n))ipicks.delete(n)});
+  let grp;
+  itemList().forEach((it,i)=>{
+    const gk=it.g==="acc"||it.g==="card"?it.g:"other";
+    if(gk!==grp&&(i>0||gk!=="other"))g.appendChild(el("div","igh",L()["g_"+gk]));
+    grp=gk;
+    const on=ipicks.has(it.n);
+    const lb=el("label","icard"+(on?" on":""));
+    const cb=el("input");cb.type="checkbox";cb.checked=on;
+    cb.onchange=()=>{if(cb.checked)ipicks.add(it.n);else ipicks.delete(it.n);lb.classList.toggle("on",cb.checked);renderISel()};
+    lb.appendChild(cb);lb.appendChild(pic(it));lb.appendChild(el("span",null,it.n));
+    g.appendChild(lb);
+  });
+  renderISel();
+}
+function renderISel(){$("iselc").innerHTML=ipicks.size?L().isel.replace("{n}",ipicks.size):L().isel0}
+
+const iList=()=>ibookings.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+const gotOf=x=>{const m=imeta[x.id];return m&&Array.isArray(m.got)?m.got:[]};
+const itemsOf=x=>Array.isArray(x.items)?x.items:[];
+const iDone=x=>{const m=imeta[x.id];if(m&&m.done)return true;const it=itemsOf(x);return it.length>0&&it.every(n=>gotOf(x).includes(n))};
+const imetaRef=id=>doc(fs,"itemMeta",id);
+async function saveIMeta(x,got,done){
+  const d={got};if(done)d.done=true;
+  try{await setDoc(imetaRef(x.id),d)}catch(e){setIMsg(L().movefail,"err")}
+}
+function toggleGot(x,n){const g=gotOf(x).slice();const i=g.indexOf(n);if(i>=0)g.splice(i,1);else g.push(n);return saveIMeta(x,g,false)}
+function toggleIDone(x){return iDone(x)?saveIMeta(x,[],false):saveIMeta(x,itemsOf(x).slice(),true)}
+async function removeIB(x){
+  if(!confirm(L().delib+x.name+" ?"))return;
+  try{await deleteDoc(doc(fs,"itemBookings",x.id))}catch(e){setIMsg(L().delfail,"err");return}
+  try{await deleteDoc(imetaRef(x.id))}catch(e){}
+}
+
+function itemTag(x,n){
+  const g=gotOf(x).includes(n);
+  const t=el(canEdit?"button":"span","tag it"+(g?" got":""),(g?"✓ ":"")+n);
+  if(canEdit){t.type="button";t.title=g?L().t_ungot:L().t_got;t.onclick=()=>toggleGot(x,n)}
+  return t;
+}
+function renderIList(){
+  const box=$("ilist");box.replaceChildren();
+  const list=iList();
+  $("icount").textContent=L().icount.replace("{a}",new Set(list.map(x=>x.name.toLowerCase())).size).replace("{b}",list.length);
+  if(tab==="i")$("qn").textContent=list.length;
+  $("vpeople").classList.toggle("on",iview==="people");$("vitems").classList.toggle("on",iview==="items");
+  if(!list.length){
+    const e=el("div","empty");const m=el("img","elogo");m.src="img/logo.png";m.alt="";
+    e.appendChild(m);e.appendChild(el("div",null,L().inone));box.appendChild(e);return;
+  }
+  const mine=myName();
+  if(iview==="people"){
+    list.forEach((x,i)=>{
+      const isMine=!!mine&&x.name.toLowerCase()===mine;
+      const row=el("div","q"+(iDone(x)?" done":"")+(isMine?" mine":""));
+      row.appendChild(el("span","no",String(i+1)));
+      const info=el("div","info");
+      const nm=el("div","name",x.name);if(isMine)nm.appendChild(el("span","me",L().you));
+      info.appendChild(nm);
+      const tg=el("div","tags");itemsOf(x).forEach(n=>tg.appendChild(itemTag(x,n)));
+      if(iDone(x))tg.appendChild(el("span","tag d-n",L().got));
+      info.appendChild(tg);
+      if(x.other)info.appendChild(el("div","note",x.other));
+      row.appendChild(info);
+      if(canEdit){
+        const act=el("div","act");
+        const mk=(txt,title,fn)=>{const b=el("button","x",txt);b.type="button";b.title=title;b.setAttribute("aria-label",title);b.onclick=fn;act.appendChild(b)};
+        mk(iDone(x)?"↩":"✓",iDone(x)?L().t_ungot:L().t_got,()=>toggleIDone(x));
+        mk("✕",L().delq,()=>removeIB(x));
+        row.appendChild(act);
+      }
+      box.appendChild(row);
+    });
+    return;
+  }
+  // by item: who reserved each item, in reservation order
+  const order=itemList().map(i=>i.n);
+  list.forEach(x=>itemsOf(x).forEach(n=>{if(!order.includes(n))order.push(n)}));
+  order.forEach(n=>{
+    const who=list.filter(x=>itemsOf(x).includes(n));if(!who.length)return;
+    const g=el("div","ig");
+    const h=el("div","ighead");h.appendChild(pic(findItem(n),true));h.appendChild(el("span",null,n));h.appendChild(el("span","count",String(who.length)));
+    g.appendChild(h);
+    const w=el("div","who");
+    who.forEach((x,i)=>{
+      const got=gotOf(x).includes(n);
+      const t=el(canEdit?"button":"span","tag"+(got?" got":""),(got?"✓ ":"")+(i+1)+". "+x.name);
+      if(canEdit){t.type="button";t.title=got?L().t_ungot:L().t_got;t.onclick=()=>toggleGot(x,n)}
+      w.appendChild(t);
+    });
+    g.appendChild(w);box.appendChild(g);
+  });
+  const notes=list.filter(x=>x.other);
+  if(notes.length){
+    const g=el("div","ig");g.appendChild(el("div","ighead",L().others));
+    notes.forEach(x=>{const d=el("div","note");d.appendChild(el("b",null,x.name+": "));d.appendChild(document.createTextNode(x.other));g.appendChild(d)});
+    box.appendChild(g);
+  }
+}
+$("vpeople").onclick=()=>{iview="people";renderIList()};
+$("vitems").onclick=()=>{iview="items";renderIList()};
+
+$("igo").onclick=async()=>{
+  const name=$("iign").value.trim(), other=$("iother").value.trim().slice(0,200);
+  if(!fs){setIMsg(L().e_nodb,"err");return}
+  if(!name){setIMsg(L().e_noname,"err");$("iign").focus();return}
+  if(!ipicks.size&&!other){setIMsg(L().e_inopick,"err");return}
+  if(ibookings.some(x=>x.name.toLowerCase()===name.toLowerCase()&&!iDone(x))){setIMsg(L().e_idup,"err");return}
+  const btn=$("igo");btn.disabled=true;setIMsg(L().saving);
+  try{
+    const d={name,items:itemList().map(i=>i.n).filter(n=>ipicks.has(n)),createdAt:Date.now()};
+    if(other)d.other=other;
+    await addDoc(collection(fs,"itemBookings"),d);
+    try{localStorage.setItem("myname",name)}catch(e){}
+    setIMsg(L().iok,"ok");
+    $("iign").value="";$("iother").value="";ipicks.clear();renderIGrid();
+  }catch(e){setIMsg(L().fail,"err")}
+  finally{btn.disabled=false}
+};
+
+// staff: edit the item list
+const cfgRef=()=>doc(fs,"auctionConfig","items");
+async function saveItems(arr){try{await setDoc(cfgRef(),{items:arr})}catch(e){setIMsg(L().ie_fail,"err")}}
+function renderIEdit(){
+  $("iedit").hidden=!canEdit;if(!canEdit)return;
+  const box=$("ielist");box.replaceChildren();
+  itemList().forEach((it,i)=>{
+    const r=el("div","ierow");r.appendChild(pic(it,true));r.appendChild(el("span",null,it.n));
+    const b=el("button","x",  "✕");b.type="button";b.className="btn ghost sm danger";b.style.height="30px";b.title=L().ie_del;b.setAttribute("aria-label",L().ie_del);
+    b.onclick=()=>{if(!confirm(L().ie_dc.replace("{n}",it.n)))return;const a=itemList().slice();a.splice(i,1);saveItems(a)};
+    r.appendChild(b);box.appendChild(r);
+  });
+}
+$("ieadd").onclick=()=>{
+  const n=$("ienew").value.trim().slice(0,60), img=$("ieimg").value.trim();
+  if(!n){$("ienew").focus();return}
+  if(itemList().some(i=>i.n.toLowerCase()===n.toLowerCase())){setIMsg(L().ie_dup,"err");return}
+  const it={n};if(/^https:\/\//.test(img))it.img=img.slice(0,300);
+  saveItems(itemList().concat([it]));$("ienew").value="";$("ieimg").value="";
+};
+$("iereset").onclick=()=>{if(confirm(L().ie_rc))saveItems(DEF_ITEMS.map(i=>({...i})))};
+
+$("idl").onclick=()=>{
+  const list=iList(), names=itemList().map(i=>i.n);
+  list.forEach(x=>itemsOf(x).forEach(n=>{if(!names.includes(n))names.push(n)}));
+  const rows=[[L().c_q,L().c_name].concat(names,[L().others])];
+  list.forEach((x,i)=>{
+    rows.push([i+1,x.name].concat(names.map(n=>itemsOf(x).includes(n)?(gotOf(x).includes(n)?L().c_got:L().c_want):""),[x.other||""]));
+  });
+  const text="﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"}));
+  a.download="auction-item-reservations.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("iclr").onclick=async()=>{
+  if(!fs||role!=="owner")return;
+  const ids=ibookings.map(x=>x.id);
+  if(!ids.length){setIMsg(L().nothing,"err");return}
+  if(!confirm(L().c_iall.replace("{n}",ids.length)))return;
+  Object.keys(imeta).forEach(id=>{if(!ids.includes(id))ids.push(id)});
+  try{
+    for(let i=0;i<ids.length;i+=200){
+      const b=writeBatch(fs);
+      ids.slice(i,i+200).forEach(id=>{b.delete(doc(fs,"itemBookings",id));b.delete(imetaRef(id))});
+      await b.commit();
+    }
+    setIMsg(L().cleared.replace("{n}",ibookings.length),"ok");
+  }catch(e){setIMsg(L().clrfail,"err")}
+};
+
+// tabs (#items / #ibook / #isec open the item tab)
+const ITEM_HASH=["#items","#ibook","#isec"];
+function applyTab(){
+  const it=tab==="i";
+  document.body.classList.toggle("t-items",it);
+  $("tabq").classList.toggle("on",!it);$("tabi").classList.toggle("on",it);
+  $("tabq").setAttribute("aria-selected",String(!it));$("tabi").setAttribute("aria-selected",String(it));
+  document.querySelector("main.main:not(#itemsmain)").hidden=it;
+  $("itemsmain").hidden=!it;
+  $("nextcard").hidden=it;
+  document.querySelector(".badge").textContent=it?L().sub_i:L().sub;
+  $("ctabooktxt").textContent=it?L().cta_ibook:L().cta_book;
+  $("ctabook").href=it?"#ibook":"#book";$("ctaqueue").href=it?"#isec":"#qsec";
+  $("nbook").href=it?"#ibook":"#book";$("nqueue").href=it?"#isec":"#qsec";
+  $("nbook").textContent=it?L().nav_ibook:L().nav_book;$("nqueue").textContent=it?L().nav_ilist:L().nav_queue;
+  $("qn").textContent=it?ibookings.length:bookings.length;
+  renderAuth();
+}
+function setTab(t,push){tab=t;if(push)history.replaceState(null,"",t==="i"?"#items":location.pathname+location.search);applyTab()}
+$("tabq").onclick=()=>setTab("q",true);
+$("tabi").onclick=()=>setTab("i",true);
+addEventListener("hashchange",()=>{const h=location.hash;if(ITEM_HASH.includes(h))setTab("i");else if(["#book","#qsec","#how"].includes(h))setTab("q")});
+if(ITEM_HASH.includes(location.hash))tab="i";
+
+// ---------- Thank-you wall ----------
+// thanks/{id} {to?, msg, from?, createdAt}. Notes drop into the pile and stack on whatever is below them.
+// Position and tilt come from the doc id, so everyone sees the same pile.
+let thanks=[], thSeen=new Set(), thLive=false, thShown=false;
+const TH_MAX=80, PILE_MIN=220;
+function hashOf(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return (h>>>0)/4294967296}
+function setThMsg(t,cls){const m=$("thmsgbox");m.textContent=t||"";m.className="msg "+(cls||"")}
+function layoutPile(){
+  const pile=$("pile");
+  const list=thanks.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0)).slice(-(pile.clientWidth<560?40:TH_MAX));
+  const keep=new Set(list.map(x=>x.id));
+  pile.querySelectorAll(".note2").forEach(n=>{if(!keep.has(n.dataset.id))n.remove()});
+  pile.querySelector(".pempty")?.remove();
+  pile.classList.toggle("edit",canEdit);
+  if(!list.length){pile.style.height=PILE_MIN+"px";pile.appendChild(el("div","pempty",L().th_empty));return}
+  const W=pile.clientWidth, STEP=4, cols=new Array(Math.ceil(W/STEP)+1).fill(0);
+  const placed=[];
+  list.forEach(x=>{
+    let n=pile.querySelector('.note2[data-id="'+x.id+'"]');
+    if(!n){
+      n=el("div","note2 c"+Math.floor(hashOf(x.id+"c")*5));n.dataset.id=x.id;
+      if(x.to)n.appendChild(el("b",null,L().th_thanks.replace("{n}",x.to)));
+      n.appendChild(document.createTextNode(x.msg));
+      if(x.from)n.appendChild(el("small",null,"– "+x.from));
+      n.onclick=()=>delThanks(x);
+      pile.appendChild(n);
+    }
+    const w=n.offsetWidth, h=n.offsetHeight;
+    // try a few spots and settle in the lowest one, like a note sliding into a gap
+    const span=Math.max(0,W-w-8);let left=4,base=Infinity,a=0,b=0;
+    for(let t=0;t<6;t++){
+      const l=Math.round(hashOf(x.id+"x"+t)*span)+4, la=Math.floor(l/STEP), lb=Math.min(cols.length-1,Math.ceil((l+w)/STEP));
+      let s=0;for(let i=la;i<=lb;i++)s=Math.max(s,cols[i]);
+      if(s<base){base=s;left=l;a=la;b=lb}
+    }
+    const y=Math.max(0,base-4); // small overlap so notes look piled, not shelved
+    for(let i=a;i<=b;i++)cols[i]=y+h;
+    n.style.left=left+"px";n.style.bottom=(y+6)+"px";
+    n.style.setProperty("--r",((hashOf(x.id+"r")-.5)*14).toFixed(1)+"deg");
+    n.style.transform="rotate(var(--r))";
+    placed.push({n,x,y,h});
+  });
+  const top=Math.max(...cols);
+  const H=Math.max(PILE_MIN,top+70);pile.style.height=H+"px";
+  // drop the notes nobody has seen yet (all of them the first time the pile scrolls into view)
+  if(!thShown)return;
+  let k=0;
+  placed.forEach(({n,x,y})=>{
+    if(thSeen.has(x.id))return;thSeen.add(x.id);
+    n.style.setProperty("--from",-(H-y+60)+"px");
+    n.style.setProperty("--dur",(0.9+hashOf(x.id+"d")*0.4).toFixed(2)+"s");
+    n.style.animationDelay=(thLive?0:Math.min(k++*0.07,2.5))+"s";
+    n.classList.remove("fall");void n.offsetWidth;n.classList.add("fall");
+  });
+  thLive=true;
+}
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){thShown=true;o.disconnect();layoutPile()}},{threshold:.15}).observe($("pile"));
+let thRT;addEventListener("resize",()=>{clearTimeout(thRT);thRT=setTimeout(layoutPile,150)});
+async function delThanks(x){
+  if(!canEdit||!confirm(L().th_del+"\n\n"+x.msg))return;
+  try{await deleteDoc(doc(fs,"thanks",x.id))}catch(e){setThMsg(L().delfail,"err")}
+}
+$("thgo").onclick=async()=>{
+  const msg=$("thmsg").value.trim().slice(0,80), from=$("thfrom").value.trim().slice(0,30);
+  if(!fs){setThMsg(L().e_nodb,"err");return}
+  if(!msg){setThMsg(L().e_thmsg,"err");$("thmsg").focus();return}
+  let last=0;try{last=+localStorage.getItem("thlast")||0}catch(e){}
+  const wait=Math.ceil((last+20000-Date.now())/1000);
+  if(wait>0){setThMsg(L().e_thwait.replace("{n}",wait),"err");return}
+  const btn=$("thgo");btn.disabled=true;
+  try{
+    const d={msg,createdAt:Date.now()};if(from)d.from=from;
+    await addDoc(collection(fs,"thanks"),d);
+    try{localStorage.setItem("thlast",String(Date.now()))}catch(e){}
+    $("thmsg").value="";setThMsg(L().th_ok,"ok");
+  }catch(e){setThMsg(L().fail,"err")}
+  finally{btn.disabled=false}
+};
+$("thmsg").onkeydown=e=>{if(e.key==="Enter")$("thgo").click()};
+
+// emoji picker: common, cute emoji that show on every phone and PC
+const EMOJI=[
+  ["💖","💖 💕 💗 💓 💞 💝 💘 ❤️ 🧡 💛 💚 💙 💜 🤍 🤎 🖤 💌 😍 🥰 😘 😻 🫶 🤗 💐"],
+  ["😊","😊 😄 😆 😂 🤣 😁 😉 😋 😎 🤩 🥳 😇 🙏 👍 👏 🙌 💪 ✌️ 👌 🤝 😭 🥺 😅 🤭 😳 😴 🤤 🫡"],
+  ["🐱","🐱 🐶 🐰 🐻 🐼 🐨 🦊 🐹 🐥 🐧 🐸 🐷 🦄 🐙 🐳 🦋 🐝 🐞 🌸 🌷 🌻 🍀 🌈 ⭐ 🌟 ✨ 🌙 ☀️"],
+  ["🎉","🎉 🎊 🎁 🏆 🥇 👑 💎 💍 🔥 ⚡ 🛡️ ⚔️ 🗡️ 🏹 🪄 🎮 🎯 🍀 💯 ✅ 🆙 🚀 💤 🍻"],
+  ["🍰","🍰 🧁 🍩 🍪 🍫 🍬 🍭 🍮 🍦 🍓 🍑 🍒 🍉 🍕 🍔 🍟 🍜 🍣 🍙 🧋 ☕ 🍵 🥤 🍺"]
+].map(([icon,list])=>({icon,list:list.split(" ")}));
+let emCat=0, emCaret=null;
+function renderEmoji(){
+  const t=$("emtabs");t.replaceChildren();
+  EMOJI.forEach((c,i)=>{const b=el("button",i===emCat?"on":"",c.icon);b.type="button";b.onclick=()=>{emCat=i;renderEmoji()};t.appendChild(b)});
+  const g=$("emgrid");g.replaceChildren();
+  EMOJI[emCat].list.forEach(e=>{const b=el("button",null,e);b.type="button";b.title=e;b.onclick=()=>insertEmoji(e);g.appendChild(b)});
+}
+function insertEmoji(e){
+  const i=$("thmsg"), v=i.value;
+  const s=emCaret?emCaret[0]:v.length, en=emCaret?emCaret[1]:v.length;
+  const nv=v.slice(0,s)+e+v.slice(en);
+  if(nv.length>i.maxLength)return;
+  i.value=nv;emCaret=[s+e.length,s+e.length];
+}
+function emOpen(open){
+  $("empop").hidden=!open;$("embtn").setAttribute("aria-expanded",String(open));
+  if(open)renderEmoji();
+}
+$("thmsg").addEventListener("blur",()=>{const i=$("thmsg");emCaret=[i.selectionStart,i.selectionEnd]});
+$("thmsg").addEventListener("input",()=>{emCaret=null});
+$("embtn").onclick=()=>emOpen($("empop").hidden);
+document.addEventListener("click",e=>{if(!$("empop").hidden&&!e.composedPath().includes(document.querySelector(".emw")))emOpen(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("empop").hidden){emOpen(false);$("embtn").focus()}});
+
+// chooser popup on every visit, unless the link already says where to go (#items, #book, ...)
+const pk=$("pick");
+function pickTab(t){pk.close();setTab(t,true);scrollTo({top:0})}
+$("pkq").onclick=()=>pickTab("q");
+$("pki").onclick=()=>pickTab("i");
+$("pkx").onclick=()=>pk.close();
+pk.addEventListener("click",e=>{if(e.target===pk)pk.close()});
+if(!location.hash&&typeof pk.showModal==="function")pk.showModal();
+
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=L()[e.dataset.i]});
   $('ign').placeholder=L().ignph;
   $('hcode').placeholder=L().lb_ph;$('newcode').placeholder=L().code_ph;
+  $('embtn').title=L().em_btn;$('embtn').setAttribute('aria-label',L().em_btn);
+  $('thmsg').placeholder=L().th_msg;$('thfrom').placeholder=L().th_from;
+  $('pile').querySelectorAll('.note2').forEach(n=>n.remove());
+  $('pkx').setAttribute('aria-label',L().pk_x);$('pkx').title=L().pk_x;
+  $('iign').placeholder=L().ignph;$('iother').placeholder=L().iother_ph;$('ienew').placeholder=L().ie_name;$('ieimg').placeholder=L().ie_img;
   $('lth').classList.toggle('on',lang==='th');$('len').classList.toggle('on',lang==='en');
-  renderChips();renderAll();
+  renderChips();renderIGrid();renderAll();applyTab();
 }
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}applyLang()}
 $('lth').onclick=()=>setLang('th');$('len').onclick=()=>setLang('en');
@@ -674,6 +1225,20 @@ if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey){
   },()=>{clearTimeout(t);setMsg(L().loadfail,"err")});
   onSnapshot(collection(fs,"queueMeta"),snap=>{
     meta={};snap.docs.forEach(d=>{meta[d.id]=d.data()});renderQueue();
+  },()=>{});
+  onSnapshot(collection(fs,"itemBookings"),snap=>{
+    ibookings=snap.docs.map(d=>({id:d.id,...d.data()}));renderIList();if(tab==="i")applyTab();
+  },()=>{});
+  onSnapshot(collection(fs,"itemMeta"),snap=>{
+    imeta={};snap.docs.forEach(d=>{imeta[d.id]=d.data()});renderIList();
+  },()=>{});
+  onSnapshot(collection(fs,"thanks"),snap=>{
+    thanks=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x.msg==="string");layoutPile();
+  },()=>{});
+  onSnapshot(doc(fs,"auctionConfig","items"),s=>{
+    const d=s.exists()?s.data():null;
+    itemCfg=d&&Array.isArray(d.items)?d.items.filter(i=>i&&typeof i.n==="string"):null;
+    renderIGrid();renderIList();renderIEdit();
   },()=>{});
 
   onAuthStateChanged(auth,async user=>{
