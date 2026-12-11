@@ -268,7 +268,37 @@ body.t-items .how{display:none}
 body.t-items #itemsmain{margin-top:24px}
 
 /* auction items */
+.ibar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.igtabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--bg);border-radius:12px;padding:3px;flex:1 1 300px}
+.igtabs[hidden]{display:none}
+.igtabs button{display:flex;justify-content:center;align-items:center;gap:6px;border:0;background:none;padding:7px 6px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--mute);white-space:nowrap}
+.igtabs button:hover{color:var(--ink)}
+.igtabs button.on{background:var(--white);color:var(--acc);box-shadow:0 1px 3px rgba(60,30,10,.15)}
+.igtabs i{font-style:normal;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--acc);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.isrch{position:relative;flex:1;min-width:160px}
+.isrch .ico{position:absolute;left:11px;top:50%;margin-top:-8px;width:16px;height:16px;color:var(--mute)}
+.isrch input{height:40px;padding-left:34px;font-size:14px;border-radius:11px}
+.iempty{grid-column:1/-1;text-align:center;color:var(--mute);font-size:14px;padding:18px 0}
+.itray{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:10px;border-radius:14px;background:#f4f8fe;border:1.5px dashed #a9c4ea}
+.itray[hidden]{display:none}
+.itl{font-size:13px;font-weight:700;color:var(--acc2);margin-right:2px}
+.ichip{display:inline-flex;align-items:center;gap:6px;border:1.3px solid var(--line);background:var(--white);border-radius:999px;padding:2px 10px 2px 3px;font-size:12.5px;font-weight:500;color:var(--ink);cursor:pointer}
+.ichip .ipic.sm{width:24px;height:24px;border-radius:50%}.ichip .ipic.sm img{width:22px;height:22px}
+.ichip b{font-size:10px;color:var(--mute)}
+.ichip:hover{border-color:var(--err)}.ichip:hover b{color:var(--err)}
 .igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.iobox{margin-top:22px;padding:4px 16px 16px;border-radius:16px;background:linear-gradient(135deg,#fff8e6,#fdf0d2);border:1.5px solid #ecc96a;box-shadow:0 6px 16px -10px rgba(180,120,20,.5)}
+.iobox label.t{margin-top:14px}
+.iobox .num{background:#d99a1c}
+.iotip{display:flex;gap:10px;align-items:center;margin:-2px 0 10px}
+.ioi{width:46px;height:46px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff7dc,#f0c860);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 0 0 1.5px #d99a1c,0 3px 8px -3px rgba(150,90,0,.6)}
+.ioi svg{width:38px;height:38px;animation:iobob 2.4s ease-in-out infinite}
+@keyframes iobob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.ioi svg{animation:none}}
+.iotip b{display:block;color:#8a5a00;font-size:14.5px}
+.iotip span{display:block;font-size:13px;color:#8a6a30}
+.iobox textarea{border-color:#ecc96a}
+.iobox textarea:focus{border-color:#d99a1c;box-shadow:0 0 0 3px rgba(217,154,28,.2)}
 .icard{position:relative;display:flex;align-items:center;gap:10px;padding:7px 34px 7px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--white);cursor:pointer;font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.3;transition:border-color .15s,background .15s}
 .icard:hover{border-color:#a9c4ea}
 .icard input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
@@ -463,10 +493,27 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
       <input type="text" id="iign" maxlength="30" autocomplete="off">
 
       <label class="t"><span class="num">2</span><span data-i="ilbl"></span> <span class="hint" data-i="ihint"></span></label>
+      <div class="ibar">
+        <div class="igtabs" id="igtabs" role="tablist"></div>
+        <div class="isrch"><svg class="ico" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><input type="text" id="isearch" autocomplete="off"></div>
+      </div>
       <div class="igrid" id="igrid"></div>
+      <div class="itray" id="itray" hidden></div>
 
-      <label class="t" for="iother"><span class="num">3</span><span data-i="iother"></span> <span class="hint" data-i="opt"></span></label>
-      <textarea id="iother" maxlength="200"></textarea>
+      <div class="iobox">
+        <label class="t" for="iother"><span class="num">3</span><span data-i="iother"></span> <span class="hint" data-i="opt"></span></label>
+        <div class="iotip"><span class="ioi"><svg viewBox="0 0 48 48" aria-hidden="true">
+          <ellipse cx="24" cy="41" rx="15" ry="3" fill="rgba(0,0,0,.3)"/>
+          <path d="M8 22h32v15a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#3f6fc7" stroke="#1d3a78" stroke-width="2"/>
+          <path d="M8 22c0-8 6-12 16-12s16 4 16 12z" fill="#5d8fe0" stroke="#1d3a78" stroke-width="2"/>
+          <path d="M14 11.6V40M34 11.6V40" stroke="#f2c14e" stroke-width="3"/>
+          <path d="M8 22h32" stroke="#f2c14e" stroke-width="3"/>
+          <rect x="19.5" y="19" width="9" height="10" rx="2" fill="#f2c14e" stroke="#9a6a10" stroke-width="1.5"/>
+          <text x="24" y="27.4" text-anchor="middle" font-size="9" font-weight="800" fill="#7a4a00" font-family="system-ui,sans-serif">?</text>
+          <path d="M39 6l1.2 2.8L43 10l-2.8 1.2L39 14l-1.2-2.8L35 10l2.8-1.2z" fill="#fff3b0"/>
+        </svg></span><div><b data-i="io_t"></b><span data-i="io_p"></span></div></div>
+        <textarea id="iother" maxlength="200"></textarea>
+      </div>
 
       <div class="gobar">
         <span class="selc" id="iselc"></span>
@@ -545,8 +592,8 @@ const DIFFS=[{k:"normal",get t(){return L().normal},c:"d-n"},{k:"hard",get t(){r
 const BOSSES=["Amon Ra","Pharaoh","Bloody Knight","Dark Lord","อนูบิส"];
 const BN={'อนูบิส':'Anubis'};
 const STR={
-th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง',tab_q:'จองคิวดันเจี้ยน',adm_i:'โหมดทีมงาน: กดที่ชื่อไอเทมเพื่อมาร์กว่าได้แล้ว และแก้รายการไอเทมได้ใต้ฟอร์มจอง',tab_i:'จองไอเทมประมูล',pk_x:'ปิด',sub_i:'จองไอเทมประมูลกิลด์ · อัปเดตสด',nav_ibook:'จองไอเทม',nav_ilist:'รายการจอง',cta_ibook:'จองไอเทมเลย',h_ibook:'จองไอเทมประมูล',p_ibook:'ติ๊กไอเทมที่อยากได้ แล้วกดจองได้เลย',ilbl:'เลือกไอเทมที่อยากได้',ihint:'(เลือกได้หลายชิ้น)',iother:'ไอเทมอื่น หรือหมายเหตุ',opt:'(ไม่บังคับ)',iother_ph:'ไอเทมที่ไม่มีในรายการ หรือข้อความถึงทีมงาน',igo:'จองไอเทม',isel:'เลือกแล้ว <b>{n}</b> ชิ้น',isel0:'ยังไม่ได้เลือกไอเทม',e_inopick:'กรุณาติ๊กไอเทมอย่างน้อย 1 ชิ้น หรือพิมพ์ไอเทมที่อยากได้',e_idup:'ชื่อนี้จองไอเทมไว้แล้ว ถ้าจะแก้ ให้ทีมงานลบรายการเดิมก่อน',iok:'จองไอเทมสำเร็จ!',ititle:'รายการจองไอเทม',icount:'{a} คน · {b} รายการ',v_people:'ตามคน',v_items:'ตามไอเทม',inone:'ยังไม่มีคนจองไอเทม',others:'ไอเทมอื่น / หมายเหตุ',t_got:'มาร์กว่าได้ไอเทมแล้ว',t_ungot:'ยกเลิกว่าได้ไอเทมแล้ว',got:'ได้ครบแล้ว',c_item:'ไอเทม',c_got:'ได้แล้ว',c_want:'จอง',delib:'ลบรายการจองของ ',ie_t:'จัดการรายการไอเทม (ทีมงาน)',ie_p:'เพิ่มหรือลบไอเทมที่เปิดให้จอง ทุกคนจะเห็นรายการใหม่ทันที',ie_name:'ชื่อไอเทมใหม่',ie_img:'ลิงก์รูป (ไม่บังคับ)',ie_add:'เพิ่ม',ie_reset:'คืนค่ารายการเริ่มต้น',ie_del:'เอาไอเทมนี้ออก',ie_dup:'มีไอเทมชื่อนี้อยู่แล้ว',ie_rc:'คืนรายการไอเทมเป็นค่าเริ่มต้น (Royal Lv.90 14 ชิ้น + การ์ด MVP สีม่วง 8 ใบ)?',g_acc:'อุปกรณ์ Accessory · Lv.90',g_card:'การ์ด MVP · สีม่วง',g_other:'ไอเทมอื่นๆ',ie_dc:'เอา {n} ออกจากรายการ?\nรายการจองเดิมที่เลือกไอเทมนี้ยังอยู่',ie_fail:'บันทึกรายการไอเทมไม่สำเร็จ',th_t:'ขอบคุณที่รักกัน 💛',th_p:'เขียนขอบคุณคนที่ช่วยแบกดัน แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้',th_msg:'ข้อความขอบคุณ',th_from:'จาก (ไม่บังคับ)',th_go:'ส่งคำขอบคุณ',em_btn:'ใส่อีโมจิ',th_thanks:'ขอบคุณ {n}',th_empty:'ยังไม่มีคำขอบคุณ มาเป็นคนแรกกันเถอะ',e_thmsg:'กรุณาพิมพ์ข้อความขอบคุณ',e_thwait:'ส่งถี่ไปนิด รออีก {n} วินาทีนะ',th_ok:'ส่งแล้ว! ดูข้อความหล่นลงมาเลย',th_del:'ลบคำขอบคุณนี้?',c_iall:'ลบรายการจองไอเทมทั้งหมด {n} รายการ?\nลบแล้วกู้คืนไม่ได้'},
-en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.',tab_q:'Dungeon queue',adm_i:'Staff mode: tap an item to mark it received, and edit the item list below the form',tab_i:'Auction items',pk_x:'Close',sub_i:'Guild auction items · live',nav_ibook:'Reserve items',nav_ilist:'Reservations',cta_ibook:'Reserve items',h_ibook:'Reserve auction items',p_ibook:'Tick the items you want, then reserve',ilbl:'Pick the items you want',ihint:'(pick as many as you like)',iother:'Other items or a note',opt:'(optional)',iother_ph:'Items not on the list, or a note for the staff',igo:'Reserve items',isel:'<b>{n}</b> items picked',isel0:'No item picked yet',e_inopick:'Please tick at least one item, or type the item you want',e_idup:'This name already has a reservation. Ask the staff to remove it first to change it.',iok:'Items reserved!',ititle:'Item reservations',icount:'{a} people · {b} reservations',v_people:'By person',v_items:'By item',inone:'No item reservations yet',others:'Other items / notes',t_got:'Mark item as received',t_ungot:'Undo received',got:'All received',c_item:'Item',c_got:'Received',c_want:'Reserved',delib:'Remove reservation of ',ie_t:'Manage the item list (staff)',ie_p:'Add or remove items open for reservation. Everyone sees the new list right away.',ie_name:'New item name',ie_img:'Image link (optional)',ie_add:'Add',ie_reset:'Reset to default list',ie_del:'Remove this item',ie_dup:'An item with this name already exists',ie_rc:'Reset the item list to the default (14 Royal Lv.90 items + 8 purple MVP cards)?',g_acc:'Accessories · Lv.90',g_card:'MVP cards · purple',g_other:'Other items',ie_dc:'Remove {n} from the list?\nExisting reservations for it stay.',ie_fail:'Could not save the item list',th_t:'Thanks for the love 💛',th_p:'Write a thank-you to whoever carried you through the dungeon. Your note drops down and piles up here.',th_msg:'Your thank-you note',th_from:'From (optional)',th_go:'Send thanks',em_btn:'Add emoji',th_thanks:'Thanks {n}',th_empty:'No thank-you notes yet. Be the first!',e_thmsg:'Please write a thank-you note',e_thwait:'Slow down a little. Try again in {n} sec',th_ok:'Sent! Watch it drop',th_del:'Remove this note?',c_iall:'Remove all {n} item reservations?\nThis cannot be undone.'}};
+th:{sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: ลบคิว มาร์กสำเร็จ และสลับคิวได้',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง',tab_q:'จองคิวดันเจี้ยน',adm_i:'โหมดทีมงาน: กดที่ชื่อไอเทมเพื่อมาร์กว่าได้แล้ว และแก้รายการไอเทมได้ใต้ฟอร์มจอง',tab_i:'จองไอเทมประมูล',pk_x:'ปิด',sub_i:'จองไอเทมประมูลกิลด์ · อัปเดตสด',nav_ibook:'จองไอเทม',nav_ilist:'รายการจอง',cta_ibook:'จองไอเทมเลย',h_ibook:'จองไอเทมประมูล',p_ibook:'ติ๊กไอเทมที่อยากได้ แล้วกดจองได้เลย',ilbl:'เลือกไอเทมที่อยากได้',ihint:'(เลือกได้หลายชิ้น)',iother:'ไอเทมอื่น หรือหมายเหตุ',opt:'(ไม่บังคับ)',iother_ph:'พิมพ์ชื่อไอเทม หรือข้อความถึงทีมงานตรงนี้',io_t:'ไม่เจอไอเทมที่อยากได้ใช่มั้ย?',io_p:'พิมพ์ชื่อไอเทมเองได้เลย หรือฝากข้อความถึงทีมงานก็ได้',igo:'จองไอเทม',isel:'เลือกแล้ว <b>{n}</b> ชิ้น',isel0:'ยังไม่ได้เลือกไอเทม',e_inopick:'กรุณาติ๊กไอเทมอย่างน้อย 1 ชิ้น หรือพิมพ์ไอเทมที่อยากได้',e_idup:'ชื่อนี้จองไอเทมไว้แล้ว ถ้าจะแก้ ให้ทีมงานลบรายการเดิมก่อน',iok:'จองไอเทมสำเร็จ!',ititle:'รายการจองไอเทม',icount:'{a} คน · {b} รายการ',v_people:'ตามคน',v_items:'ตามไอเทม',inone:'ยังไม่มีคนจองไอเทม',others:'ไอเทมอื่น / หมายเหตุ',t_got:'มาร์กว่าได้ไอเทมแล้ว',t_ungot:'ยกเลิกว่าได้ไอเทมแล้ว',got:'ได้ครบแล้ว',c_item:'ไอเทม',c_got:'ได้แล้ว',c_want:'จอง',delib:'ลบรายการจองของ ',ie_t:'จัดการรายการไอเทม (ทีมงาน)',ie_p:'เพิ่มหรือลบไอเทมที่เปิดให้จอง ทุกคนจะเห็นรายการใหม่ทันที',ie_name:'ชื่อไอเทมใหม่',ie_img:'ลิงก์รูป (ไม่บังคับ)',ie_add:'เพิ่ม',ie_reset:'คืนค่ารายการเริ่มต้น',ie_del:'เอาไอเทมนี้ออก',ie_dup:'มีไอเทมชื่อนี้อยู่แล้ว',ie_rc:'คืนรายการไอเทมเป็นค่าเริ่มต้น (Royal Lv.90 14 ชิ้น + การ์ด MVP สีม่วง 8 ใบ)?',g_acc:'อุปกรณ์ Accessory · Lv.90',g_acc100:'อุปกรณ์ Accessory · Lv.100',gs_acc:'Lv.90',gs_acc100:'Lv.100',gs_card:'การ์ด MVP',gs_other:'อื่นๆ',isrch:'ค้นหาไอเทม…',isrch0:'ไม่พบไอเทมที่ค้นหา',itray:'ที่เลือกไว้:',g_card:'การ์ด MVP · สีม่วง',g_other:'ไอเทมอื่นๆ',ie_dc:'เอา {n} ออกจากรายการ?\nรายการจองเดิมที่เลือกไอเทมนี้ยังอยู่',ie_fail:'บันทึกรายการไอเทมไม่สำเร็จ',th_t:'ขอบคุณที่รักกัน 💛',th_p:'เขียนขอบคุณคนที่ช่วยแบกดัน แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้',th_msg:'ข้อความขอบคุณ',th_from:'จาก (ไม่บังคับ)',th_go:'ส่งคำขอบคุณ',em_btn:'ใส่อีโมจิ',th_thanks:'ขอบคุณ {n}',th_empty:'ยังไม่มีคำขอบคุณ มาเป็นคนแรกกันเถอะ',e_thmsg:'กรุณาพิมพ์ข้อความขอบคุณ',e_thwait:'ส่งถี่ไปนิด รออีก {n} วินาทีนะ',th_ok:'ส่งแล้ว! ดูข้อความหล่นลงมาเลย',th_del:'ลบคำขอบคุณนี้?',c_iall:'ลบรายการจองไอเทมทั้งหมด {n} รายการ?\nลบแล้วกู้คืนไม่ได้'},
+en:{sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: remove, mark done and reorder bookings',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.',tab_q:'Dungeon queue',adm_i:'Staff mode: tap an item to mark it received, and edit the item list below the form',tab_i:'Auction items',pk_x:'Close',sub_i:'Guild auction items · live',nav_ibook:'Reserve items',nav_ilist:'Reservations',cta_ibook:'Reserve items',h_ibook:'Reserve auction items',p_ibook:'Tick the items you want, then reserve',ilbl:'Pick the items you want',ihint:'(pick as many as you like)',iother:'Other items or a note',opt:'(optional)',iother_ph:'Type an item name or a note for the staff here',io_t:'Can’t find the item you want?',io_p:'Type the item name yourself, or leave a note for the staff',igo:'Reserve items',isel:'<b>{n}</b> items picked',isel0:'No item picked yet',e_inopick:'Please tick at least one item, or type the item you want',e_idup:'This name already has a reservation. Ask the staff to remove it first to change it.',iok:'Items reserved!',ititle:'Item reservations',icount:'{a} people · {b} reservations',v_people:'By person',v_items:'By item',inone:'No item reservations yet',others:'Other items / notes',t_got:'Mark item as received',t_ungot:'Undo received',got:'All received',c_item:'Item',c_got:'Received',c_want:'Reserved',delib:'Remove reservation of ',ie_t:'Manage the item list (staff)',ie_p:'Add or remove items open for reservation. Everyone sees the new list right away.',ie_name:'New item name',ie_img:'Image link (optional)',ie_add:'Add',ie_reset:'Reset to default list',ie_del:'Remove this item',ie_dup:'An item with this name already exists',ie_rc:'Reset the item list to the default (14 Royal Lv.90 items + 8 purple MVP cards)?',g_acc:'Accessories · Lv.90',g_acc100:'Accessories · Lv.100',gs_acc:'Lv.90',gs_acc100:'Lv.100',gs_card:'MVP cards',gs_other:'Other',isrch:'Search items…',isrch0:'No items found',itray:'Picked:',g_card:'MVP cards · purple',g_other:'Other items',ie_dc:'Remove {n} from the list?\nExisting reservations for it stay.',ie_fail:'Could not save the item list',th_t:'Thanks for the love 💛',th_p:'Write a thank-you to whoever carried you through the dungeon. Your note drops down and piles up here.',th_msg:'Your thank-you note',th_from:'From (optional)',th_go:'Send thanks',em_btn:'Add emoji',th_thanks:'Thanks {n}',th_empty:'No thank-you notes yet. Be the first!',e_thmsg:'Please write a thank-you note',e_thwait:'Slow down a little. Try again in {n} sec',th_ok:'Sent! Watch it drop',th_del:'Remove this note?',c_iall:'Remove all {n} item reservations?\nThis cannot be undone.'}};
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
@@ -848,7 +895,7 @@ $("clrall").onclick=()=>clearQ(bookings.slice(),true);
 // Reservations: itemBookings/{id} {name, items:[item names], other?, createdAt}
 // Staff marks: itemMeta/{bookingId} {got:[item names], done:bool}
 const IMG_BASE="https://roworlddb.com/media/images/";
-const DEF_ITEMS=[
+const ACC=[
   ["Royal - Orleans's Glove III","icon_equip_jewelry_102.webp"],["Royal - Orleans's Necklace III","icon_equip_jewelry_101.webp"],
   ["Royal - Rogue's Treasure III","icon_equip_jewelry_21.webp"],["Royal - Cold Heart III","icon_equip_jewelry_63.webp"],
   ["Royal - Morrigane's Pendant III","icon_equip_jewelry_36.webp"],["Royal - Morrigane's Belt III","icon_equip_jewelry_35.webp"],
@@ -856,7 +903,11 @@ const DEF_ITEMS=[
   ["Royal - Bradium Brooch III","icon_equip_jewelry_74.webp"],["Royal - Nile Rose III","icon_equip_jewelry_32.webp"],
   ["Royal - Kind Heart III","icon_equip_jewelry_76.webp"],["Royal - Flower Ring III","icon_equip_jewelry_13.webp"],
   ["Royal - Safety Ring III","icon_equip_jewelry_16.webp"],["Royal - Eye of Dullahan III","icon_equip_jewelry_15.webp"]
-].map(([n,img])=>({n,img:"equip/"+img,g:"acc"})).concat([
+];
+// Lv.100 = the same Royal accessories at tier IV
+const DEF_ITEMS=ACC.map(([n,img])=>({n,img:"equip/"+img,g:"acc"}))
+.concat(ACC.map(([n,img])=>({n:n.replace(/ III$/," IV"),img:"equip/"+img,g:"acc100"})))
+.concat([
   ["มายา·Mistress Card","icon_item_card_fh_01.webp"],["มายา·Orc Hero Card","icon_item_card_sryx_01.webp"],
   ["มายา·Angeling Card","icon_item_card_tsbl_01.webp"],["มายา·Orc Lord Card","icon_item_card_srqz_01.webp"],
   ["มายา·Osiris Card","icon_item_card_esls_01.webp"],["มายา·Phreeoni Card","icon_item_card_pln_01.webp"],
@@ -873,25 +924,59 @@ function pic(it,sm){
   return w;
 }
 
+// One group at a time (chips on top), or search across all groups.
+const GKEYS=["acc","acc100","card","other"];
+const gkOf=it=>GKEYS.includes(it.g)?it.g:"other";
+const shortN=n=>n.replace(/^Royal - /,"");
+let igrp=null, iq="";
 function renderIGrid(){
-  const g=$("igrid");g.replaceChildren();
-  const names=new Set(itemList().map(i=>i.n));
+  const list=itemList();
+  const names=new Set(list.map(i=>i.n));
   [...ipicks].forEach(n=>{if(!names.has(n))ipicks.delete(n)});
+  const groups=GKEYS.filter(k=>list.some(it=>gkOf(it)===k));
+  if(!groups.includes(igrp))igrp=groups[0];
+  // group chips with "picked" counters
+  const t=$("igtabs");t.replaceChildren();
+  t.hidden=groups.length<2||!!iq;
+  groups.forEach(k=>{
+    const b=el("button",k===igrp?"on":"");b.type="button";
+    b.appendChild(el("span",null,L()["gs_"+k]));
+    const c=list.filter(it=>gkOf(it)===k&&ipicks.has(it.n)).length;
+    if(c)b.appendChild(el("i",null,String(c)));
+    b.onclick=()=>{igrp=k;renderIGrid()};
+    t.appendChild(b);
+  });
+  const g=$("igrid");g.replaceChildren();
+  const q=iq.trim().toLowerCase();
+  const shown=q?list.filter(it=>it.n.toLowerCase().includes(q)):list.filter(it=>gkOf(it)===igrp);
+  if(!shown.length)g.appendChild(el("div","iempty",L().isrch0));
   let grp;
-  itemList().forEach((it,i)=>{
-    const gk=it.g==="acc"||it.g==="card"?it.g:"other";
-    if(gk!==grp&&(i>0||gk!=="other"))g.appendChild(el("div","igh",L()["g_"+gk]));
+  shown.forEach(it=>{
+    const gk=gkOf(it);
+    if(q&&gk!==grp)g.appendChild(el("div","igh",L()["g_"+gk]));
     grp=gk;
     const on=ipicks.has(it.n);
-    const lb=el("label","icard"+(on?" on":""));
+    const lb=el("label","icard"+(on?" on":""));lb.title=it.n;
     const cb=el("input");cb.type="checkbox";cb.checked=on;
-    cb.onchange=()=>{if(cb.checked)ipicks.add(it.n);else ipicks.delete(it.n);lb.classList.toggle("on",cb.checked);renderISel()};
-    lb.appendChild(cb);lb.appendChild(pic(it));lb.appendChild(el("span",null,it.n));
+    cb.onchange=()=>{if(cb.checked)ipicks.add(it.n);else ipicks.delete(it.n);renderIGrid()};
+    lb.appendChild(cb);lb.appendChild(pic(it));lb.appendChild(el("span",null,shortN(it.n)));
     g.appendChild(lb);
   });
   renderISel();
 }
-function renderISel(){$("iselc").innerHTML=ipicks.size?L().isel.replace("{n}",ipicks.size):L().isel0}
+function renderISel(){
+  $("iselc").innerHTML=ipicks.size?L().isel.replace("{n}",ipicks.size):L().isel0;
+  // tray of picked items, click to remove
+  const tr=$("itray");tr.replaceChildren();tr.hidden=!ipicks.size;
+  if(!ipicks.size)return;
+  tr.appendChild(el("span","itl",L().itray));
+  [...ipicks].forEach(n=>{
+    const b=el("button","ichip");b.type="button";b.title=L().ie_del;
+    b.appendChild(pic(findItem(n),true));b.appendChild(el("span",null,shortN(n)));b.appendChild(el("b",null,"✕"));
+    b.onclick=()=>{ipicks.delete(n);renderIGrid()};
+    tr.appendChild(b);
+  });
+}
 
 const iList=()=>ibookings.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
 const gotOf=x=>{const m=imeta[x.id];return m&&Array.isArray(m.got)?m.got:[]};
@@ -975,6 +1060,7 @@ function renderIList(){
     box.appendChild(g);
   }
 }
+$("isearch").oninput=e=>{iq=e.target.value;renderIGrid()};
 $("vpeople").onclick=()=>{iview="people";renderIList()};
 $("vitems").onclick=()=>{iview="items";renderIList()};
 
@@ -1202,6 +1288,7 @@ function applyLang(){
   $('pile').querySelectorAll('.note2').forEach(n=>n.remove());
   $('pkx').setAttribute('aria-label',L().pk_x);$('pkx').title=L().pk_x;
   $('iign').placeholder=L().ignph;$('iother').placeholder=L().iother_ph;$('ienew').placeholder=L().ie_name;$('ieimg').placeholder=L().ie_img;
+  $('isearch').placeholder=L().isrch;$('isearch').setAttribute('aria-label',L().isrch);
   $('lth').classList.toggle('on',lang==='th');$('len').classList.toggle('on',lang==='en');
   renderChips();renderIGrid();renderAll();applyTab();
 }
