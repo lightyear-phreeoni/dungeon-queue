@@ -1122,9 +1122,9 @@ const shortN=n=>n.replace(/^Royal - /,"");
 // Items may carry a Thai name (th): shown when the page is in Thai; the stored key stays the English name.
 const tName=n=>{const it=findItem(n);if(!it)return n;const base=lang==="th"&&it.th?it.th:it.n;return base+n.slice(it.n.length)};
 let igrp=null, iq="";
-// New items (Lv.100, Ymir) stay out of the booking picker until the launch time in update-at.js,
+// New items (Lv.100, Ymir, Relic) stay out of the booking picker until the launch time in update-at.js,
 // then appear on their own. Staff lists and saved bookings are not affected. ?preview shows them early.
-const GATED=new Set(["acc100","emp"]);
+const GATED=new Set(["acc100","emp","relic"]);
 const launchAt=()=>new Date(window.UPDATE_AT||0).getTime();
 const launched=()=>Date.now()>=launchAt()||new URLSearchParams(location.search).has("preview");
 const pickList=()=>launched()?itemList():itemList().filter(it=>!GATED.has(it.g));
