@@ -1105,8 +1105,15 @@ const shortN=n=>n.replace(/^Royal - /,"");
 // Items may carry a Thai name (th): shown when the page is in Thai; the stored key stays the English name.
 const tName=n=>{const it=findItem(n);return lang==="th"&&it&&it.th?it.th:n};
 let igrp=null, iq="";
+// New items (Lv.100, Ymir) stay out of the booking picker until the launch time in update-at.js,
+// then appear on their own. Staff lists and saved bookings are not affected. ?preview shows them early.
+const GATED=new Set(["acc100","emp"]);
+const launchAt=()=>new Date(window.UPDATE_AT||0).getTime();
+const launched=()=>Date.now()>=launchAt()||new URLSearchParams(location.search).has("preview");
+const pickList=()=>launched()?itemList():itemList().filter(it=>!GATED.has(it.g));
+{const wait=launchAt()-Date.now();if(wait>0&&wait<2147483647)setTimeout(()=>renderIGrid(),wait+300)}
 function renderIGrid(){
-  const list=itemList();
+  const list=pickList();
   const names=new Set(list.map(i=>i.n));
   [...ipicks].forEach(n=>{if(!names.has(n))ipicks.delete(n)});
   const groups=GKEYS.filter(k=>list.some(it=>gkOf(it)===k));
