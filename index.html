@@ -524,6 +524,9 @@ body.xmas .xfoot{color:#fff;text-shadow:0 2px 0 #b52a2a}
 .pkopt .pi.dk .ico{width:42px;height:42px;filter:drop-shadow(0 1px 0 rgba(20,45,120,.45))}
 .chead .ic.bl .ico{width:32px;height:32px;filter:drop-shadow(0 1px 0 rgba(20,45,120,.45))}
 .tabs button .ico{width:22px;height:22px}
+/* blurred guild-war map behind everything, tinted sky blue so cards stay easy to read */
+body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(90,150,238,.38),rgba(86,148,236,.25) 45%,rgba(110,168,250,.4)),url(img/main-bg.webp) center/cover no-repeat}
 </style>
 </head>
 <body>
