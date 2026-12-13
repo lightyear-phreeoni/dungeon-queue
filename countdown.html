@@ -144,7 +144,7 @@ a{color:inherit}
       <div class="slot"><i class="pin"></i><b id="m">00</b><small>นาที<em>min</em></small></div>
       <div class="slot"><i class="pin"></i><b id="s">00</b><small>วินาที<em>sec</em></small></div>
     </div>
-    <div class="done">🎉 อัปเดตเปิดแล้ว! ไปลองของใหม่กันเลย</div>
+    <div class="done">🎉 เปิดแล้ว! กำลังพาไปหน้าจอง…</div>
 
     <div class="acts">
       <a class="gbtn" href="https://discord.gg/w3daKMdvGb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25 19.74 19.74 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.03 3.06c.46-.63.87-1.3 1.23-1.99a13.1 13.1 0 0 1-1.88-.9l.37-.29c3.93 1.79 8.18 1.79 12.06 0l.37.29c-.6.35-1.22.65-1.87.89.36.7.77 1.36 1.22 1.99a19.84 19.84 0 0 0 6.03-3.06c.5-5.18-.84-9.67-3.55-13.68zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>เข้า Discord รอข่าว</a>
@@ -182,13 +182,19 @@ a{color:inherit}
 <script src="update-at.js"></script>
 <script>
 (()=>{
-  const at=new Date(window.UPDATE_AT||Date.now()).getTime(), $=id=>document.getElementById(id), p=n=>String(n).padStart(2,"0");
+  let at=new Date(window.UPDATE_AT||Date.now()).getTime(), $=id=>document.getElementById(id), p=n=>String(n).padStart(2,"0");
+  // ?test=N previews the ending N seconds from now (for checking only)
+  const q=new URLSearchParams(location.search),test=+q.get("test");
+  if(test>0)at=Date.now()+test*1000;
+  const GO="./#items";
+  // already open when the page loads: go straight to booking
+  if(at-Date.now()<=0&&!test){location.replace(GO);return}
   const dt=new Date(at);
   $("when").textContent=dt.toLocaleDateString("th-TH",{day:"numeric",month:"short",timeZone:"Asia/Bangkok"})+" · "+
     dt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"})+" น.";
   function tick(){
     const ms=at-Date.now();
-    if(ms<=0){document.body.classList.add("open");document.querySelectorAll(".title .l1").forEach(e=>e.textContent="เปิดจองประมูลไอเทมรอบใหม่แล้ว!");document.querySelectorAll(".title .l2").forEach(e=>e.textContent="ไปจองกันเลย!");$("ttl").setAttribute("aria-label","เปิดจองประมูลไอเทมรอบใหม่แล้ว! ไปจองกันเลย!");document.title="LIGHTYEAR · เปิดจองประมูลไอเทมรอบใหม่แล้ว!";return}
+    if(ms<=0){document.body.classList.add("open");document.querySelectorAll(".title .l1").forEach(e=>e.textContent="เปิดจองประมูลไอเทมรอบใหม่แล้ว!");document.querySelectorAll(".title .l2").forEach(e=>e.textContent="ไปจองกันเลย!");$("ttl").setAttribute("aria-label","เปิดจองประมูลไอเทมรอบใหม่แล้ว! ไปจองกันเลย!");document.title="LIGHTYEAR · เปิดจองประมูลไอเทมรอบใหม่แล้ว!";setTimeout(()=>location.replace(GO),3500);return}
     const t=Math.floor(ms/1000);
     $("d").textContent=p(Math.floor(t/86400));$("h").textContent=p(Math.floor(t/3600)%24);$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
     setTimeout(tick,1000-Date.now()%1000);
