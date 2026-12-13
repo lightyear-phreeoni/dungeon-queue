@@ -292,16 +292,15 @@ body.xmas .xpill{border:0;font-family:inherit;cursor:pointer;transition:transfor
 body.xmas .xpill:hover{transform:translateY(-1px) scale(1.03);filter:brightness(1.06)}
 body.xmas .xpill:active{transform:translateY(2px);box-shadow:0 1px 0 #8f1d1d}
 /* tap the pill: a tree pops up and baubles tumble off it */
-.xtree{position:fixed;z-index:60;pointer-events:none;transform-origin:50% 100%;animation:xtin .55s cubic-bezier(.3,1.6,.5,1) both,xtsway 1.6s .55s ease-in-out infinite alternate}
-.xtree.out{animation:xtout .4s ease-in both}
-.xtree svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(20,45,120,.25))}
-.xtree .st{transform-origin:75px 16px;animation:xstar 1s ease-in-out infinite alternate}
-@keyframes xtin{from{transform:scale(0) translateY(20px);opacity:0}to{transform:none;opacity:1}}
-@keyframes xtsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes xtout{to{transform:scale(.2) translateY(30px);opacity:0}}
-@keyframes xstar{from{transform:scale(.9) rotate(-8deg)}to{transform:scale(1.15) rotate(8deg)}}
-.xball{position:fixed;z-index:61;left:0;top:0;border-radius:50%;pointer-events:none;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.45)}
-.xball::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;border-radius:1px;background:#f2c94c}
+.xtree{position:fixed;z-index:60;left:50%;top:50%;width:min(300px,66vw);pointer-events:none;transform:translate(-50%,-50%);animation:xtfade 3s ease-in-out both}
+.xtree svg{display:block;width:100%;height:auto;shape-rendering:crispEdges;filter:drop-shadow(0 6px 0 rgba(20,45,120,.28))}
+.xtree .st{animation:xstar .5s steps(1) infinite}
+.xtree .bl{animation:xblink 3s steps(1) infinite}
+@keyframes xtfade{0%{opacity:0;transform:translate(-50%,-44%) scale(.9)}16%{opacity:1;transform:translate(-50%,-50%) scale(1)}24%{transform:translate(-50%,-52%) scale(1)}32%{transform:translate(-50%,-50%)}82%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes xstar{50%{opacity:.45}}
+@keyframes xblink{0%,40%,46%,100%{opacity:0}42%{opacity:1}}
+.xball{position:fixed;z-index:61;left:0;top:0;pointer-events:none;border-radius:2px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.5)}
+.xball::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;background:#f2c94c}
 @media(prefers-reduced-motion:reduce){.xlogo,.xlights .b,body.xmas .xpill{animation:none}}
 
 /* update countdown */
@@ -1570,31 +1569,48 @@ const UPDATE_AT=new Date(window.UPDATE_AT||0).getTime();
 })();
 </script>
 <script>
-// Christmas pill gimmick: tree pops up, baubles fall, bounce and fade away
+// Christmas pill gimmick: an 8-bit tree fades in at screen centre, pixel baubles tumble off it, then it fades away
 (()=>{
   const pill=document.getElementById("xpill");if(!pill)return;
   const COL=["#e8433d","#f2c94c","#3a76dc","#ff8fc2","#9b6cf0","#3fbf7f","#fff"];
-  const TREE='<svg viewBox="0 0 150 180" aria-hidden="true"><rect x="64" y="150" width="22" height="24" rx="3" fill="#8a5a33"/><path d="M75 22 128 92H22z" fill="#2f9e5b"/><path d="M75 52 138 128H12z" fill="#2a8d51"/><path d="M75 86 146 158H4z" fill="#237f48"/><path d="M40 92q35 16 70 0M30 128q45 18 90 0" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/><circle cx="58" cy="70" r="5" fill="#e8433d"/><circle cx="96" cy="104" r="5" fill="#3a76dc"/><circle cx="50" cy="140" r="5" fill="#ff8fc2"/><circle cx="104" cy="146" r="5" fill="#f2c94c"/><g class="st"><path d="M75 4l4 8.5 9.3 1.2-6.8 6.4 1.7 9.2L75 24.9l-8.2 4.4 1.7-9.2-6.8-6.4 9.3-1.2z" fill="#ffd54a" stroke="#e0a21a" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
+  // build the pixel tree on a 23x30 grid
+  const W=23,H=30,C=11,g=Array.from({length:H},()=>Array(W).fill(""));
+  const put=(x,y,c)=>{if(x>=0&&x<W&&y>=0&&y<H)g[y][x]=c};
+  const tier=(y0,y1,h0,h1)=>{for(let y=y0;y<=y1;y++){const h=Math.round(h0+(h1-h0)*(y-y0)/(y1-y0));
+    for(let x=C-h;x<=C+h;x++){const edge=x===C-h||x===C+h||y===y1;put(x,y,edge?"#1d5a35":x<C-h*.35?"#5fd17f":x>C+h*.45?"#24894a":"#36ad5e")}}};
+  for(let y=25;y<=28;y++)for(let x=9;x<=13;x++)put(x,y,x===9||x===13||y===28?"#4a2c17":x===10?"#b9814f":"#8a5a33");
+  tier(16,25,4,11);tier(10,18,3,8);tier(5,12,1,5);
+  // garland
+  [[4,23],[6,24],[8,24],[10,24],[12,24],[14,24],[16,24],[18,23],[8,15],[10,16],[12,16],[14,15],[16,15]].forEach(([x,y])=>put(x,y,"#ffe27a"));
+  // baubles
+  [[11,8,"#e8433d"],[9,11,"#3a76dc"],[13,10,"#ff8fc2"],[7,14,"#f2c94c"],[15,13,"#9b6cf0"],[5,20,"#3a76dc"],[17,20,"#e8433d"],[7,23,"#ff8fc2"],[15,23,"#f2c94c"]].forEach(([x,y,c])=>put(x,y,c));
+  // cute face
+  [[9,19],[9,20],[13,19],[13,20],[10,21],[11,22],[12,21]].forEach(([x,y])=>put(x,y,"#1b1b2a"));
+  put(9,19,"#ffffff");put(13,19,"#ffffff");put(9,19,"#1b1b2a");put(13,19,"#1b1b2a");
+  put(7,21,"#ff9cb5");put(8,21,"#ff9cb5");put(14,21,"#ff9cb5");put(15,21,"#ff9cb5");
+  let px="";for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(g[y][x])px+='<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+g[y][x]+'"/>';
+  const star='<g class="st">'+[[11,0],[10,1],[11,1],[12,1],[8,2],[9,2],[10,2],[11,2],[12,2],[13,2],[14,2],[9,3],[10,3],[11,3],[12,3],[13,3],[9,4],[10,4],[12,4],[13,4]].map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+(x===11&&y===2?"#fff":x>11?"#f0a81c":"#ffd54a")+'"/>').join("")+"</g>";
+  const blink='<g class="bl" fill="#36ad5e"><rect x="9" y="19" width="1.02" height="1.02"/><rect x="13" y="19" width="1.02" height="1.02"/></g>';
+  const TREE='<svg viewBox="0 0 '+W+" "+H+'" aria-hidden="true">'+px+blink+star+"</svg>";
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let tree=null,timer=0;
   pill.addEventListener("click",()=>{
     if(tree)tree.remove();clearTimeout(timer);
-    const r=pill.getBoundingClientRect(),w=Math.min(150,innerWidth*.4),x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;
-    const t=tree=document.createElement("div");t.className="xtree";t.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px";t.innerHTML=TREE;document.body.appendChild(t);
-    timer=setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),420);if(tree===t)tree=null},2800);
+    const t=tree=document.createElement("div");t.className="xtree";t.innerHTML=TREE;document.body.appendChild(t);
+    timer=setTimeout(()=>{t.remove();if(tree===t)tree=null},3050);
     if(still)return;
-    const n=innerWidth<600?12:18,floor=innerHeight-10;
-    for(let i=0;i<n;i++)setTimeout(()=>drop(x+w*(.2+Math.random()*.6),y+w*(.25+Math.random()*.6),floor),350+i*70);
+    const w=Math.min(300,innerWidth*.66),h=w*H/W,x0=innerWidth/2-w/2,y0=innerHeight/2-h/2,floor=innerHeight-10,n=innerWidth<600?12:18;
+    for(let i=0;i<n;i++)setTimeout(()=>drop(x0+w*(.2+Math.random()*.6),y0+h*(.3+Math.random()*.5),floor),450+i*70);
   });
   function drop(x,y,floor){
-    const b=document.createElement("i");b.className="xball";const sz=12+Math.random()*8;let op=1;
+    const b=document.createElement("i");b.className="xball";const sz=12+Math.random()*6;let op=1;
     b.style.cssText="width:"+sz+"px;height:"+sz+"px;background:"+COL[Math.random()*COL.length|0];document.body.appendChild(b);
-    let vx=(Math.random()-.5)*5,vy=-3-Math.random()*4,rot=0,bounces=0,life=0,last=performance.now();
+    let vx=(Math.random()-.5)*6,vy=-4-Math.random()*4,rot=0,bounces=0,life=0,last=performance.now();
     const step=now=>{const dt=Math.min(32,now-last)/16;last=now;life+=dt;
       vy+=.45*dt;x+=vx*dt;y+=vy*dt;rot+=vx*4*dt;
       if(y>floor-sz&&vy>0){y=floor-sz;vy*=-.45;vx*=.8;bounces++}
       if(bounces>=2||life>160)op-=.05*dt;
-      b.style.opacity=op;b.style.transform="translate("+x+"px,"+y+"px) rotate("+rot+"deg)";
+      b.style.opacity=op;b.style.transform="translate("+x+"px,"+y+"px) rotate("+(Math.round(rot/90)*90)+"deg)";
       if(op<=0)return b.remove();requestAnimationFrame(step)};
     requestAnimationFrame(step);
   }
