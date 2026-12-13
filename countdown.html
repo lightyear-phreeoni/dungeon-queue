@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIGHTYEAR · อัปเดตใหม่กำลังมา!</title>
+<link rel="icon" href="img/logo.png">
+<meta property="og:title" content="LIGHTYEAR · อัปเดตใหม่กำลังมา!">
+<meta property="og:image" content="img/countdown-bg.webp">
+<style>
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSansTH_W_Rg.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSansTH_W_Bd.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSansTH_W_XBd.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0E00-0E7F}
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSans_W_Rg.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSans_W_Bd.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSans_W_XBd.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--sky:#4f8fea;--sky2:#7fb6ff;--navy:#1f3b86;--gold:#f6c64f;--gold2:#e09a1c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"LINE Seed",system-ui,sans-serif;color:var(--navy);background:var(--sky);overflow-x:hidden}
+a{color:inherit}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.hero .bg{position:absolute;inset:-2%;background:url(img/countdown-bg.webp) center 28%/cover no-repeat;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08) translate(-1%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom,rgba(79,143,234,0) 38%,rgba(79,143,234,.55) 62%,var(--sky) 88%),
+  radial-gradient(90% 60% at 50% 0%,rgba(255,255,255,.18),transparent 60%)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:60px;z-index:2;pointer-events:none}
+.top{position:relative;z-index:3;display:flex;align-items:center;padding:18px clamp(14px,3vw,34px)}
+.top img{height:clamp(46px,7vw,74px);filter:drop-shadow(0 4px 10px rgba(20,40,110,.45))}
+.hbody{position:relative;z-index:3;margin-top:auto;padding:0 16px clamp(70px,9vh,100px);text-align:center}
+
+/* big outlined title, like a game key visual */
+.title{position:relative;display:inline-block;margin:0;font-size:clamp(34px,7.4vw,84px);line-height:1.05;font-weight:800;font-style:italic;letter-spacing:-.01em;transform:skewX(-6deg)}
+.title span{display:block}
+.title .o{position:absolute;inset:0;color:transparent;-webkit-text-stroke:clamp(6px,1vw,11px) var(--navy);filter:drop-shadow(0 6px 0 rgba(15,30,80,.45))}
+.title .f{position:relative;background:linear-gradient(#ffffff 30%,#fff3c2 60%,#ffd76a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ribbon{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;padding:6px 26px;color:#fff;font-weight:700;font-size:clamp(14px,2vw,19px);font-style:italic;
+  background:linear-gradient(90deg,transparent,#1c2f6e 14%,#243c86 50%,#1c2f6e 86%,transparent);border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);
+  clip-path:polygon(0 50%,4% 0,96% 0,100% 50%,96% 100%,4% 100%)}
+.ribbon b{color:var(--gold)}
+.ribbon::before,.ribbon::after{content:"✦";color:var(--gold);font-style:normal}
+
+/* countdown cards: glossy, thick white rim */
+.clock{display:flex;justify-content:center;gap:clamp(8px,1.8vw,18px);margin:clamp(18px,3vh,28px) 0 clamp(18px,3vh,26px)}
+.slot{position:relative;width:clamp(74px,14vw,128px);padding:clamp(10px,1.6vw,16px) 4px clamp(8px,1.2vw,12px);border-radius:20px;
+  background:linear-gradient(#ffffff,#e3f0ff 55%,#cfe3ff);border:3px solid #fff;
+  box-shadow:0 0 0 2px #8ab9f5,0 8px 0 #2f62c4,0 16px 26px -10px rgba(15,35,100,.55),inset 0 -6px 12px rgba(80,140,230,.18)}
+.slot::before{content:"";position:absolute;left:10%;right:10%;top:5px;height:36%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0))}
+.slot b{position:relative;display:block;font-size:clamp(36px,7vw,66px);line-height:1;font-weight:800;font-style:italic;font-variant-numeric:tabular-nums;
+  background:linear-gradient(#5b9bf5,#2348a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slot small{position:relative;display:block;margin-top:5px;font-size:clamp(11px,1.5vw,14px);font-weight:700;color:#4a69a8}
+.slot small em{font-style:normal;font-weight:400;opacity:.7;margin-left:3px}
+.slot .pin{position:absolute;top:-9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c9,var(--gold) 45%,var(--gold2));box-shadow:0 2px 0 #b5760f}
+
+/* gold banner button + glossy pills */
+.acts{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.gbtn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:12px 34px 12px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:clamp(16px,2.2vw,21px);color:#2a3f8a;
+  background:linear-gradient(#fffbe6,#ffe9a6 45%,#f9cf62);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold2),0 6px 0 #b9790f,0 14px 24px -8px rgba(90,60,0,.55);transition:transform .15s,filter .15s}
+.gbtn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.gbtn:active{transform:translateY(3px);box-shadow:0 0 0 2px var(--gold2),0 2px 0 #b9790f}
+.gbtn svg{width:30px;height:30px}
+.gbtn::before,.gbtn::after{content:"";position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;background:#fff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);box-shadow:0 0 0 2px var(--gold2)}
+.gbtn::before{left:-9px}.gbtn::after{right:-9px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:150px;height:44px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;
+  background:linear-gradient(#8cc4ff,#4d8ef0 55%,#3a76dc);border:2px solid #e8f3ff;box-shadow:0 4px 0 #2a59b6,0 10px 18px -8px rgba(15,35,100,.6);text-shadow:0 1px 0 rgba(20,40,110,.45);transition:transform .15s}
+.pill:hover{transform:translateY(-2px)}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #2a59b6}
+.pill.on{color:#7a4a00;text-shadow:none;background:linear-gradient(#fff4cc,#ffd977 55%,#f5bd45);border-color:#fff;box-shadow:0 4px 0 #c98a17}
+
+/* floating side menu */
+.side{position:fixed;right:clamp(8px,1.6vw,22px);top:50%;z-index:20;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:16px 10px;border-radius:999px;background:linear-gradient(#a9d2ff,#5e9cf2);border:3px solid #eaf4ff;box-shadow:0 10px 24px -10px rgba(15,35,100,.7)}
+.side .lab{font-size:12px;font-weight:800;color:#fff;text-align:center;line-height:1.2;text-shadow:0 1px 0 rgba(20,40,110,.5)}
+.side a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 3px 0 #2f62c4;transition:transform .15s}
+.side a:hover{transform:scale(1.08)}
+.side a svg{width:26px;height:26px}
+
+/* ---------- what's new ---------- */
+.news{position:relative;padding:clamp(40px,7vw,80px) clamp(14px,4vw,40px) 70px;background:linear-gradient(var(--sky),#78b3ff 60%,#9fcbff);overflow:hidden}
+.news::before{content:"LIGHTYEAR";position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:clamp(70px,16vw,220px);font-weight:800;font-style:italic;color:rgba(255,255,255,.12);white-space:nowrap;pointer-events:none}
+.h2{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 clamp(24px,4vw,40px);color:#fff;font-size:clamp(28px,5vw,52px);font-weight:800;font-style:italic;text-shadow:0 4px 0 rgba(20,45,120,.35)}
+.h2::before,.h2::after{content:"";width:clamp(40px,10vw,140px);height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff)}
+.h2::after{transform:scaleX(-1)}
+.cards{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.4vw,26px);max-width:1080px;margin:0 auto}
+.card{position:relative;padding:28px 22px 22px;border-radius:26px;text-align:center;background:linear-gradient(#ffffff,#eaf4ff);border:4px solid #fff;
+  box-shadow:0 0 0 2px #8ab9f5,0 10px 0 #3a73d6,0 22px 34px -14px rgba(15,35,100,.6)}
+.card .pin{position:absolute;top:-12px;left:22px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c9,var(--gold) 45%,var(--gold2));box-shadow:0 3px 0 #b5760f}
+.card .ic{width:92px;height:92px;margin:0 auto 12px;border-radius:24px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#9b4a4a,#3b1717);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.card .ic.pu{background:radial-gradient(circle at 50% 40%,#9c74d8,#3b2560)}
+.card .ic.bl{background:radial-gradient(circle at 50% 40%,#7fb6ff,#2a55b0)}
+.card .ic img{width:78px;height:78px;object-fit:contain}
+.card .ic svg{width:54px;height:54px}
+.card h3{margin:0 0 6px;font-size:21px;font-weight:800;color:#2348a8}
+.card p{margin:0;font-size:14px;line-height:1.55;color:#4c5d84}
+.foot{position:relative;text-align:center;margin-top:44px;color:#fff;font-size:13px;opacity:.9}
+
+/* sparkles */
+.spk{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.spk i{position:absolute;bottom:-20px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.95}90%{opacity:.6}100%{transform:translateY(-105vh) rotate(220deg);opacity:0}}
+
+/* when time is up */
+.done{display:none;margin:22px 0;font-size:clamp(20px,3vw,28px);font-weight:800;color:#fff;text-shadow:0 3px 0 var(--navy)}
+.open .clock{display:none}.open .done{display:block}
+
+@media(max-width:760px){
+  .side{top:auto;bottom:12px;transform:none;flex-direction:row;padding:6px 8px;gap:8px}
+  .side .lab{display:none}
+  .side a{width:40px;height:40px}.side a svg{width:22px;height:22px}
+  .hbody{padding-bottom:84px}
+}
+@media(max-width:560px){
+  .clock{gap:6px}.slot{flex:1;width:auto;border-radius:16px}
+  .gbtn{width:100%;justify-content:center;padding:10px 20px}
+  .pill{min-width:0;flex:1;white-space:nowrap;padding:0 12px}
+  .acts{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero .bg,.spk i{animation:none}.spk{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="spk" id="spk" aria-hidden="true"></div>
+
+<section class="hero" id="hero">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="top"><a href="./"><img src="img/logo.png" alt="Lightyear"></a></div>
+
+  <div class="hbody">
+    <h1 class="title" aria-label="อัปเดตใหม่ กำลังจะมา!">
+      <span class="o" aria-hidden="true"><span>อัปเดตใหม่</span><span id="t2o">กำลังจะมา!</span></span>
+      <span class="f" aria-hidden="true"><span>อัปเดตใหม่</span><span id="t2f">กำลังจะมา!</span></span>
+    </h1>
+    <div><span class="ribbon">เปิด <b id="when"></b></span></div>
+
+    <div class="clock" role="timer" aria-live="off">
+      <div class="slot"><i class="pin"></i><b id="d">00</b><small>วัน<em>days</em></small></div>
+      <div class="slot"><i class="pin"></i><b id="h">00</b><small>ชั่วโมง<em>hours</em></small></div>
+      <div class="slot"><i class="pin"></i><b id="m">00</b><small>นาที<em>min</em></small></div>
+      <div class="slot"><i class="pin"></i><b id="s">00</b><small>วินาที<em>sec</em></small></div>
+    </div>
+    <div class="done">🎉 อัปเดตเปิดแล้ว! ไปลองของใหม่กันเลย</div>
+
+    <div class="acts">
+      <a class="gbtn" href="https://discord.gg/w3daKMdvGb" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25 19.74 19.74 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.03 3.06c.46-.63.87-1.3 1.23-1.99a13.1 13.1 0 0 1-1.88-.9l.37-.29c3.93 1.79 8.18 1.79 12.06 0l.37.29c-.6.35-1.22.65-1.87.89.36.7.77 1.36 1.22 1.99a19.84 19.84 0 0 0 6.03-3.06c.5-5.18-.84-9.67-3.55-13.68zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>เข้า Discord รอข่าว</a>
+      <a class="pill" href="#news">ดูของใหม่ ↓</a>
+      <a class="pill" href="./">ไปหน้าจองคิว</a>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C180 6 360 6 540 26s360 34 540 14 270-30 360-20v46H0z" fill="#ffffff" opacity=".35"/><path d="M0 44c200-24 380-20 560 0s380 24 560 4 240-22 320-14v26H0z" fill="#4f8fea"/></svg>
+</section>
+
+<nav class="side" aria-label="เมนู">
+  <span class="lab">Lightyear<br>Guild</span>
+  <a href="./" title="ไปหน้าจองคิว" aria-label="ไปหน้าจองคิว"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3a76dc" d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zM10.6 17.4 7 13.8l1.4-1.4 2.2 2.2 5-5 1.4 1.4z"/></svg></a>
+  <a href="./#items" title="จองไอเทมประมูล" aria-label="จองไอเทมประมูล"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d99a1c" fill-rule="evenodd" d="M12 8.6a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 2.1a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zM9 5.1 10.3 2h3.4L15 5.1l-3 3.3z"/></svg></a>
+  <a href="https://discord.gg/w3daKMdvGb" target="_blank" rel="noopener" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.25 19.74 19.74 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.03 3.06c.46-.63.87-1.3 1.23-1.99a13.1 13.1 0 0 1-1.88-.9l.37-.29c3.93 1.79 8.18 1.79 12.06 0l.37.29c-.6.35-1.22.65-1.87.89.36.7.77 1.36 1.22 1.99a19.84 19.84 0 0 0 6.03-3.06c.5-5.18-.84-9.67-3.55-13.68zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></a>
+</nav>
+
+<section class="news" id="news">
+  <h2 class="h2">มีอะไรใหม่</h2>
+  <div class="cards">
+    <article class="card"><i class="pin"></i>
+      <div class="ic"><img src="https://roworlddb.com/media/images/equip/icon_equip_jewelry_63.webp" alt="" referrerpolicy="no-referrer"></div>
+      <h3>Accessory Lv.100</h3><p>จองเครื่องประดับ Royal ระดับ IV ได้แล้ว ครบทั้ง 14 ชิ้น</p></article>
+    <article class="card"><i class="pin"></i>
+      <div class="ic pu"><img src="https://roworlddb.com/media/images/item/icon_item_gudaiyiwu_box_01.webp" alt="" referrerpolicy="no-referrer"></div>
+      <h3>ไอเทม Ymir</h3><p>คริสตัลอีเมียร์ กล่องอเมทิสต์ และกล่องประกายส้ม เปิดให้จองประมูล</p></article>
+    <article class="card"><i class="pin"></i>
+      <div class="ic bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm11.5 0a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm2.5 6.1 2.6 2.6-1.1 1.1-2.6-2.6z"/></svg></div>
+      <h3>หน้าจองไอเทมโฉมใหม่</h3><p>แบ่งหมวดเป็นแท็บ ค้นหาไอเทมได้ เห็นของที่เลือกครบในที่เดียว</p></article>
+  </div>
+  <div class="foot">Created by Lightyear Guild of Phreeoni Server ✦</div>
+</section>
+
+<script src="update-at.js"></script>
+<script>
+(()=>{
+  const at=new Date(window.UPDATE_AT||Date.now()).getTime(), $=id=>document.getElementById(id), p=n=>String(n).padStart(2,"0");
+  const dt=new Date(at);
+  $("when").textContent=dt.toLocaleDateString("th-TH",{day:"numeric",month:"short",timeZone:"Asia/Bangkok"})+" · "+
+    dt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"})+" น.";
+  function tick(){
+    const ms=at-Date.now();
+    if(ms<=0){document.body.classList.add("open");$("t2o").textContent=$("t2f").textContent="มาแล้ว!";document.title="LIGHTYEAR · อัปเดตใหม่มาแล้ว!";return}
+    const t=Math.floor(ms/1000);
+    $("d").textContent=p(Math.floor(t/86400));$("h").textContent=p(Math.floor(t/3600)%24);$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
+    setTimeout(tick,1000-Date.now()%1000);
+  }
+  tick();
+  const box=$("spk"), n=innerWidth<560?10:22;
+  for(let i=0;i<n;i++){const s=document.createElement("i");const z=6+Math.random()*9;
+    s.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(9+Math.random()*10)+"s;animation-delay:"+(-Math.random()*18)+"s";box.appendChild(s)}
+})();
+</script>
+</body>
+</html>
