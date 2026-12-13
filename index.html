@@ -525,21 +525,29 @@ body.xmas .xfoot{color:#fff;text-shadow:0 2px 0 #b52a2a}
 .chead .ic.bl .ico{width:32px;height:32px;filter:drop-shadow(0 1px 0 rgba(20,45,120,.45))}
 .tabs button .ico{width:22px;height:22px}
 /* blurred guild-war map behind everything, tinted sky blue so cards stay easy to read */
-body::after{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+body::after{content:"";position:fixed;inset:0;z-index:-4;pointer-events:none;
   background:linear-gradient(180deg,rgba(96,156,240,.5),rgba(96,156,240,.42) 50%,rgba(120,174,250,.5)),url(img/main-bg.webp) center/cover no-repeat}
+/* the map comes into focus around the mouse glow */
+#bgclear{position:fixed;inset:0;z-index:-3;pointer-events:none;opacity:0;transition:opacity .5s;--mx:50vw;--my:50vh;
+  background:linear-gradient(180deg,rgba(96,156,240,.42),rgba(96,156,240,.34) 50%,rgba(120,174,250,.42)),url(img/main-bg-sharp.webp) center/cover no-repeat;
+  -webkit-mask-image:radial-gradient(circle 240px at var(--mx) var(--my),#000 0,#000 30%,rgba(0,0,0,.5) 60%,transparent 100%);
+  mask-image:radial-gradient(circle 240px at var(--mx) var(--my),#000 0,#000 30%,rgba(0,0,0,.5) 60%,transparent 100%)}
+#bgclear.on{opacity:1}
+@media(hover:none){#bgclear{display:none}}
 </style>
 </head>
 <body>
-<div id="glow" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div><div id="bgclear" aria-hidden="true"></div>
 <script data-glow>
-(()=>{const g=document.getElementById("glow");let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,run=false;
+(()=>{const g=document.getElementById("glow"),c=document.getElementById("bgclear");let tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,run=false;
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function step(){x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.transform=`translate(${x}px,${y}px)`;
+const clear=()=>{c.style.setProperty("--mx",x+"px");c.style.setProperty("--my",y+"px")};
+function step(){x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.transform=`translate(${x}px,${y}px)`;clear();
 if(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)requestAnimationFrame(step);else run=false}
-addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tx=e.clientX;ty=e.clientY;g.classList.add("on");
-if(still){x=tx;y=ty;g.style.transform=`translate(${x}px,${y}px)`;return}
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;tx=e.clientX;ty=e.clientY;g.classList.add("on");c.classList.add("on");
+if(still){x=tx;y=ty;g.style.transform=`translate(${x}px,${y}px)`;clear();return}
 if(!run){run=true;requestAnimationFrame(step)}});
-document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
+document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList.remove("on")});})();
 </script>
 <div class="wrap">
   <nav class="top">
