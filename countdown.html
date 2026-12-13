@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIGHTYEAR · จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!</title>
+<title>LIGHTYEAR · จะเปิดจองประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!</title>
 <link rel="icon" href="img/logo.png">
-<meta property="og:title" content="LIGHTYEAR · จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
+<meta property="og:title" content="LIGHTYEAR · จะเปิดจองประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
 <meta property="og:image" content="img/countdown-bg.webp">
 <style>
 @font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSansTH_W_Rg.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0E00-0E7F}
@@ -130,9 +130,9 @@ a{color:inherit}
   <div class="top"><a href="./"><img src="img/logo.png" alt="Lightyear"></a></div>
 
   <div class="hbody">
-    <h1 class="title" id="ttl" aria-label="จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
-      <span class="o" aria-hidden="true"><span class="l1">จะเปิดประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
-      <span class="f" aria-hidden="true"><span class="l1">จะเปิดประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
+    <h1 class="title" id="ttl" aria-label="จะเปิดจองประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
+      <span class="o" aria-hidden="true"><span class="l1">จะเปิดจองประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
+      <span class="f" aria-hidden="true"><span class="l1">จะเปิดจองประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
     </h1>
     <div><span class="ribbon">เปิด <b id="when"></b></span></div>
 
@@ -186,7 +186,7 @@ a{color:inherit}
     dt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"})+" น.";
   function tick(){
     const ms=at-Date.now();
-    if(ms<=0){document.body.classList.add("open");document.querySelectorAll(".title .l1").forEach(e=>e.textContent="เปิดประมูลไอเทมรอบใหม่แล้ว!");document.querySelectorAll(".title .l2").forEach(e=>e.textContent="ไปจองกันเลย!");$("ttl").setAttribute("aria-label","เปิดประมูลไอเทมรอบใหม่แล้ว! ไปจองกันเลย!");document.title="LIGHTYEAR · เปิดประมูลไอเทมรอบใหม่แล้ว!";return}
+    if(ms<=0){document.body.classList.add("open");document.querySelectorAll(".title .l1").forEach(e=>e.textContent="เปิดจองประมูลไอเทมรอบใหม่แล้ว!");document.querySelectorAll(".title .l2").forEach(e=>e.textContent="ไปจองกันเลย!");$("ttl").setAttribute("aria-label","เปิดจองประมูลไอเทมรอบใหม่แล้ว! ไปจองกันเลย!");document.title="LIGHTYEAR · เปิดจองประมูลไอเทมรอบใหม่แล้ว!";return}
     const t=Math.floor(ms/1000);
     $("d").textContent=p(Math.floor(t/86400));$("h").textContent=p(Math.floor(t/3600)%24);$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
     setTimeout(tick,1000-Date.now()%1000);
