@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LIGHTYEAR · อัปเดตใหม่กำลังมา!</title>
+<title>LIGHTYEAR · จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!</title>
 <link rel="icon" href="img/logo.png">
-<meta property="og:title" content="LIGHTYEAR · อัปเดตใหม่กำลังมา!">
+<meta property="og:title" content="LIGHTYEAR · จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
 <meta property="og:image" content="img/countdown-bg.webp">
 <style>
 @font-face{font-family:"LINE Seed";src:url(fonts/LINESeedSansTH_W_Rg.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0E00-0E7F}
@@ -33,8 +33,9 @@ a{color:inherit}
 .hbody{position:relative;z-index:3;margin-top:auto;padding:0 16px clamp(70px,9vh,100px);text-align:center}
 
 /* big outlined title, like a game key visual */
-.title{position:relative;display:inline-block;margin:0;font-size:clamp(34px,7.4vw,84px);line-height:1.05;font-weight:800;font-style:italic;letter-spacing:-.01em;transform:skewX(-6deg)}
+.title{position:relative;display:inline-block;margin:0;font-size:clamp(42px,7.4vw,84px);line-height:1.05;font-weight:800;font-style:italic;letter-spacing:-.01em;transform:skewX(-6deg)}
 .title span{display:block}
+.title .l1{font-size:.56em;line-height:1.25}
 .title .o{position:absolute;inset:0;color:transparent;-webkit-text-stroke:clamp(6px,1vw,11px) var(--navy);filter:drop-shadow(0 6px 0 rgba(15,30,80,.45))}
 .title .f{position:relative;background:linear-gradient(#ffffff 30%,#fff3c2 60%,#ffd76a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ribbon{display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;padding:6px 26px;color:#fff;font-weight:700;font-size:clamp(14px,2vw,19px);font-style:italic;
@@ -129,9 +130,9 @@ a{color:inherit}
   <div class="top"><a href="./"><img src="img/logo.png" alt="Lightyear"></a></div>
 
   <div class="hbody">
-    <h1 class="title" aria-label="อัปเดตใหม่ กำลังจะมา!">
-      <span class="o" aria-hidden="true"><span>อัปเดตใหม่</span><span id="t2o">กำลังจะมา!</span></span>
-      <span class="f" aria-hidden="true"><span>อัปเดตใหม่</span><span id="t2f">กำลังจะมา!</span></span>
+    <h1 class="title" id="ttl" aria-label="จะเปิดประมูลไอเทมรอบใหม่ เตรียมตัวไว้ให้ดี!">
+      <span class="o" aria-hidden="true"><span class="l1">จะเปิดประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
+      <span class="f" aria-hidden="true"><span class="l1">จะเปิดประมูลไอเทมรอบใหม่</span><span class="l2">เตรียมตัวไว้ให้ดี!</span></span>
     </h1>
     <div><span class="ribbon">เปิด <b id="when"></b></span></div>
 
@@ -185,7 +186,7 @@ a{color:inherit}
     dt.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Bangkok"})+" น.";
   function tick(){
     const ms=at-Date.now();
-    if(ms<=0){document.body.classList.add("open");$("t2o").textContent=$("t2f").textContent="มาแล้ว!";document.title="LIGHTYEAR · อัปเดตใหม่มาแล้ว!";return}
+    if(ms<=0){document.body.classList.add("open");document.querySelectorAll(".title .l1").forEach(e=>e.textContent="เปิดประมูลไอเทมรอบใหม่แล้ว!");document.querySelectorAll(".title .l2").forEach(e=>e.textContent="ไปจองกันเลย!");$("ttl").setAttribute("aria-label","เปิดประมูลไอเทมรอบใหม่แล้ว! ไปจองกันเลย!");document.title="LIGHTYEAR · เปิดประมูลไอเทมรอบใหม่แล้ว!";return}
     const t=Math.floor(ms/1000);
     $("d").textContent=p(Math.floor(t/86400));$("h").textContent=p(Math.floor(t/3600)%24);$("m").textContent=p(Math.floor(t/60)%60);$("s").textContent=p(t%60);
     setTimeout(tick,1000-Date.now()%1000);
