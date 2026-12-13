@@ -288,6 +288,20 @@ body.xmas .art .xlogo .hlogo{width:100%;animation:none}
 .xhat{position:absolute;image-rendering:pixelated;filter:drop-shadow(2px 0 #22325e) drop-shadow(-2px 0 #22325e) drop-shadow(0 2px #22325e) drop-shadow(0 -2px #22325e)}
 .xlogo .xhat{right:7.5%;top:4%;width:13%;transform:rotate(18deg)}
 .dcbtn .xhat{left:-6px;top:-14px;width:30px;transform:rotate(-22deg);filter:drop-shadow(1px 0 #2b2f7a) drop-shadow(-1px 0 #2b2f7a) drop-shadow(0 1px #2b2f7a) drop-shadow(0 -1px #2b2f7a)}
+body.xmas .xpill{border:0;font-family:inherit;cursor:pointer;transition:transform .15s,filter .15s}
+body.xmas .xpill:hover{transform:translateY(-1px) scale(1.03);filter:brightness(1.06)}
+body.xmas .xpill:active{transform:translateY(2px);box-shadow:0 1px 0 #8f1d1d}
+/* tap the pill: a tree pops up and baubles tumble off it */
+.xtree{position:fixed;z-index:60;pointer-events:none;transform-origin:50% 100%;animation:xtin .55s cubic-bezier(.3,1.6,.5,1) both,xtsway 1.6s .55s ease-in-out infinite alternate}
+.xtree.out{animation:xtout .4s ease-in both}
+.xtree svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(20,45,120,.25))}
+.xtree .st{transform-origin:75px 16px;animation:xstar 1s ease-in-out infinite alternate}
+@keyframes xtin{from{transform:scale(0) translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes xtsway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes xtout{to{transform:scale(.2) translateY(30px);opacity:0}}
+@keyframes xstar{from{transform:scale(.9) rotate(-8deg)}to{transform:scale(1.15) rotate(8deg)}}
+.xball{position:fixed;z-index:61;left:0;top:0;border-radius:50%;pointer-events:none;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.45)}
+.xball::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;border-radius:1px;background:#f2c94c}
 @media(prefers-reduced-motion:reduce){.xlogo,.xlights .b,body.xmas .xpill{animation:none}}
 
 /* update countdown */
@@ -539,7 +553,7 @@ document.addEventListener("mouseleave",()=>g.classList.remove("on"));})();
 
   <header class="hero">
     <div>
-      <span class="xpill" data-i="xm_hi"></span>
+      <button type="button" class="xpill" id="xpill" data-i="xm_hi"></button>
       <span class="badge" data-i="sub"></span>
       <h1 class="serif">Ro The New World<span>Apocalypse</span></h1>
       <div class="ctas">
@@ -1553,6 +1567,37 @@ const UPDATE_AT=new Date(window.UPDATE_AT||0).getTime();
       ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle="rgba(255,255,255,"+f.a+")";ctx.shadowColor="rgba(90,130,200,.55)";ctx.shadowBlur=3;ctx.fill()}
     requestAnimationFrame(tick)}
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+// Christmas pill gimmick: tree pops up, baubles fall, bounce and fade away
+(()=>{
+  const pill=document.getElementById("xpill");if(!pill)return;
+  const COL=["#e8433d","#f2c94c","#3a76dc","#ff8fc2","#9b6cf0","#3fbf7f","#fff"];
+  const TREE='<svg viewBox="0 0 150 180" aria-hidden="true"><rect x="64" y="150" width="22" height="24" rx="3" fill="#8a5a33"/><path d="M75 22 128 92H22z" fill="#2f9e5b"/><path d="M75 52 138 128H12z" fill="#2a8d51"/><path d="M75 86 146 158H4z" fill="#237f48"/><path d="M40 92q35 16 70 0M30 128q45 18 90 0" fill="none" stroke="#f2c94c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/><circle cx="58" cy="70" r="5" fill="#e8433d"/><circle cx="96" cy="104" r="5" fill="#3a76dc"/><circle cx="50" cy="140" r="5" fill="#ff8fc2"/><circle cx="104" cy="146" r="5" fill="#f2c94c"/><g class="st"><path d="M75 4l4 8.5 9.3 1.2-6.8 6.4 1.7 9.2L75 24.9l-8.2 4.4 1.7-9.2-6.8-6.4 9.3-1.2z" fill="#ffd54a" stroke="#e0a21a" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tree=null,timer=0;
+  pill.addEventListener("click",()=>{
+    if(tree)tree.remove();clearTimeout(timer);
+    const r=pill.getBoundingClientRect(),w=Math.min(150,innerWidth*.4),x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;
+    const t=tree=document.createElement("div");t.className="xtree";t.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px";t.innerHTML=TREE;document.body.appendChild(t);
+    timer=setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),420);if(tree===t)tree=null},2800);
+    if(still)return;
+    const n=innerWidth<600?12:18,floor=innerHeight-10;
+    for(let i=0;i<n;i++)setTimeout(()=>drop(x+w*(.2+Math.random()*.6),y+w*(.25+Math.random()*.6),floor),350+i*70);
+  });
+  function drop(x,y,floor){
+    const b=document.createElement("i");b.className="xball";const sz=12+Math.random()*8;let op=1;
+    b.style.cssText="width:"+sz+"px;height:"+sz+"px;background:"+COL[Math.random()*COL.length|0];document.body.appendChild(b);
+    let vx=(Math.random()-.5)*5,vy=-3-Math.random()*4,rot=0,bounces=0,life=0,last=performance.now();
+    const step=now=>{const dt=Math.min(32,now-last)/16;last=now;life+=dt;
+      vy+=.45*dt;x+=vx*dt;y+=vy*dt;rot+=vx*4*dt;
+      if(y>floor-sz&&vy>0){y=floor-sz;vy*=-.45;vx*=.8;bounces++}
+      if(bounces>=2||life>160)op-=.05*dt;
+      b.style.opacity=op;b.style.transform="translate("+x+"px,"+y+"px) rotate("+rot+"deg)";
+      if(op<=0)return b.remove();requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
 })();
 </script>
 </body>
