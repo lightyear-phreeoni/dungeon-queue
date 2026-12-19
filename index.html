@@ -860,7 +860,8 @@ const bossDone=(x,n)=>{const m=meta[x.id];return !!(m&&m.bosses&&m.bosses[n])};
 const pickedOf=x=>BOSSES.filter(n=>x.picks&&x.picks[n]);
 const isDone=x=>{const p=pickedOf(x);return p.length>0&&p.every(n=>bossDone(x,n))};
 const bossesOf=x=>{const o={};pickedOf(x).forEach(n=>{if(bossDone(x,n))o[n]=true});return o};
-function queueList(){
+const queueList=()=>{const l=queueAll();return l.filter(x=>!isDone(x)).concat(l.filter(isDone))};
+function queueAll(){ // every booking in its own place, finished or not, so undoing a finish puts it back
   return bookings.slice().sort((a,b)=>{
     const oa=ordOf(a),ob=ordOf(b);
     if(oa!==ob)return oa<ob?-1:1;
@@ -871,7 +872,7 @@ const metaRef=id=>doc(fs,"queueMeta",id);
 async function moveQ(list,i,dir){
   const j=i+dir;
   if(j<0||j>=list.length)return;
-  const arr=list.slice();const t=arr[i];arr[i]=arr[j];arr[j]=t;
+  const arr=queueAll(),p=arr.indexOf(list[i]),q=arr.indexOf(list[j]);arr[p]=list[j];arr[q]=list[i];
   try{await Promise.all(arr.map((x,k)=>setDoc(metaRef(x.id),{bosses:bossesOf(x),ord:k})))}
   catch(e){setMsg(L().movefail,"err")}
 }
@@ -908,7 +909,7 @@ function renderQueue(){
   list.forEach((x,i)=>{
     const isMine=!!mine&&x.name.toLowerCase()===mine;
     const row=el("div","q"+(isDone(x)?" done":"")+(x===nx?" next":"")+(isMine?" mine":""));
-    row.appendChild(el("span","no",String(i+1)));
+    row.appendChild(el("span","no",isDone(x)?"✓":String(i+1)));
     const info=el("div","info");
     const nm=el("div","name",x.name);
     if(isMine)nm.appendChild(el("span","me",L().you));
@@ -929,8 +930,8 @@ function renderQueue(){
     if(canEdit){
       const act=el("div","act");
       const mk=(txt,title,fn,dis)=>{const b=el("button","x",txt);b.type="button";b.title=title;b.setAttribute("aria-label",title);b.disabled=!!dis;b.onclick=fn;act.appendChild(b)};
-      mk("↑",L().t_up,()=>moveQ(list,i,-1),i===0);
-      mk("↓",L().t_down,()=>moveQ(list,i,1),i===list.length-1);
+      mk("↑",L().t_up,()=>moveQ(list,i,-1),i===0||isDone(x)!==isDone(list[i-1]));
+      mk("↓",L().t_down,()=>moveQ(list,i,1),i===list.length-1||isDone(x)!==isDone(list[i+1]));
       mk(isDone(x)?"↩":"✓",isDone(x)?L().t_noall:L().t_all,()=>toggleDone(x));
       mk("✕",L().delq,()=>removeQ(x));
       row.appendChild(act);
