@@ -38,10 +38,10 @@ window.REWIND=[
 ];
 
 // Names for the end credits, in the order they roll: leader, deputies, วลาด, then everyone by alphabet. Empty list = no credits.
-window.REWIND_NAMES=["Buzzlightyear","M-IY-a","oORirinOo","วลาด","2B1","3REX","3utterfly","7-day","Acec",
+window.REWIND_NAMES=["Buzzlightyear","M-IY-a","oORirinOo","วลาด","E-rik","2B1","3REX","3utterfly","7-day","Acec",
 "AceQueen","Aeloria","ALTar","Aomzazaa2","Aomzazaaa","BabuMu","BeeR_","Blaspheemy",
 "BlueSKY","Boon-","BoyZa90","CAomzaza","Cobayachi","Daisyluv","Dare","DarkSusuka",
-"Denise","Dopamin","E-rik","EverythingNice","FantasticZ","FEDFE","FINALXGPRO","Game80",
+"Denise","Dopamin","EverythingNice","FantasticZ","FEDFE","FINALXGPRO","Game80",
 "GGFS","GhostSuen","Golffyzuza","HakuRai","Halfa","Haritsu","Harv3y","Hatsui",
 "-Hikari-","HodeGarang","Horatio","_I2unToD_","Iสก-L0wRider","Ikkewzzz","JaneNim","Jarvis-",
 "JedR","Jenniferlll","JubirDukun","Judith","-JustRunBro-","KangTempa","Kaopun","KaToon",
