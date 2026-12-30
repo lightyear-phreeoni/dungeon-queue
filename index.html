@@ -286,7 +286,7 @@ button.tag{cursor:pointer}
 body.t-items .how{display:none}
 body.t-items #itemsmain{margin-top:24px}
 
-/* ---------- Christmas season (body.xmas, switched on by date: Dec 1 to Jan 3) ---------- */
+/* ---------- Christmas season (body.xmas, switched on by date: Dec 1 to Dec 26) ---------- */
 .xpill,.xfoot{display:none}
 body.xmas .xpill{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;background:linear-gradient(90deg,#c62f2f,#e0504a);color:#fff;font-size:13px;font-weight:700;padding:5px 14px 5px 10px;border-radius:999px;box-shadow:0 3px 0 #8f1d1d;animation:xpop .6s .2s both}
 body.xmas .hero .badge{display:flex;width:max-content;max-width:100%}
@@ -321,6 +321,96 @@ body.xmas .xpill:active{transform:translateY(2px);box-shadow:0 1px 0 #8f1d1d}
 .xball{position:fixed;z-index:61;left:0;top:0;pointer-events:none;border-radius:2px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.5)}
 .xball::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;background:#f2c94c}
 @media(prefers-reduced-motion:reduce){.xlogo,.xlights .b,body.xmas .xpill{animation:none}}
+
+/* ---------- New Year season (body.ny, switched on by date: Dec 27 to Jan 3, Thai time) ---------- */
+body.ny .xfoot{display:block;text-align:center;font-weight:700;font-size:14px;padding:4px 0 0;color:#ffe79a;text-shadow:0 2px 0 #16265c}
+#nysky{position:absolute;left:0;top:0;width:100%;height:640px;pointer-events:none;z-index:-1}
+#nyshow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.nybox{position:relative;display:flex;gap:10px;width:470px;max-width:100%;margin:26px 0 20px;padding:13px;border:3px solid #a9773f;border-radius:16px;
+  background:radial-gradient(circle at 0 0,#d9a75a 0 9px,#a9773f 9px 11px,transparent 11.5px),radial-gradient(circle at 100% 0,#d9a75a 0 9px,#a9773f 9px 11px,transparent 11.5px),radial-gradient(circle at 0 100%,#d9a75a 0 9px,#a9773f 9px 11px,transparent 11.5px),radial-gradient(circle at 100% 100%,#d9a75a 0 9px,#a9773f 9px 11px,transparent 11.5px),linear-gradient(#fffaf0,#f3e4c6);
+  box-shadow:inset 0 0 0 3px #fffdf6,inset 0 0 0 5px #dcbc85,0 5px 0 #7d5426,0 18px 28px -14px rgba(15,35,100,.6)}
+.nybtn{position:relative;flex:1 1 0;min-width:0;height:98px;padding:0;border:3px solid #ffd977;border-radius:13px;color:#fff;font:inherit;cursor:pointer;text-align:left;background:#16265c;box-shadow:0 0 0 2px #8a5a24,0 6px 0 1px #8a5a24;transition:transform .12s,box-shadow .12s}
+.nybtn.rwgo{flex-grow:1.5}.nybtn[hidden]{display:none}
+.nybtn .bk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.nybtn.rwgo::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(90deg,rgba(18,52,130,.1),rgba(18,52,130,.05) 40%,rgba(18,52,130,.45))}
+.nybtn .jl{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,20,40,.35));transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.nybtn.rwgo .jl{left:-20px;top:-27px;width:100px}.nybtn.nygo .jl{right:-14px;top:-34px;width:72px}
+.nybtn .tx{position:absolute;z-index:1;left:12px;right:10px;bottom:7px;line-height:1.25;font-weight:800;-webkit-text-stroke:5px #16265c;paint-order:stroke fill;stroke-linejoin:round}
+.nybtn .tx b{display:block;font-size:21px}.nybtn .tx small{display:block;font-size:14px;color:#ffe08a}
+.nybtn:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #8a5a24,0 8px 0 1px #8a5a24}.nybtn:active{transform:translateY(4px);box-shadow:0 0 0 2px #8a5a24,0 2px 0 1px #8a5a24}
+.nybtn:hover .jl{transform:translateY(-4px) scale(1.07,.97) rotate(-4deg)}.nybtn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.nyhi{position:fixed;z-index:61;left:0;right:0;top:36%;padding:0 16px;text-align:center;pointer-events:none;animation:nyhi 6s ease both}
+.nyhi b{display:block;font-size:clamp(34px,6vw,64px);line-height:1.25;font-weight:800;font-style:italic;color:#ffd977;-webkit-text-stroke:6px #16265c;paint-order:stroke fill;text-shadow:0 6px 0 #16265c}
+.nyhi span{display:inline-block;margin-top:8px;padding:5px 18px;border-radius:999px;background:#16265c;color:#fff;font-size:clamp(15px,3.6vw,19px);font-weight:700}
+@keyframes nyhi{0%{opacity:0;transform:translateY(18px)}8%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media(max-width:560px){.nybox{width:100%;padding:11px;gap:9px}.nybtn{height:92px}.nybtn .tx{left:9px;right:4px}.nybtn .tx b{font-size:17px}.nybtn .tx small{font-size:12.5px}.nybtn.rwgo .jl{left:-14px;width:86px}.nybtn.nygo .jl{right:-8px;width:62px;top:-30px}}
+@media(prefers-reduced-motion:reduce){.nyhi{animation:none}.nybtn,.nybtn .jl{transition:none}}
+
+/* memory rewind: slow framed pictures over a sunny meadow */
+#rwin{border:0;padding:0;background:none;overflow:visible;margin:auto;width:min(600px,94vw,105vh);max-width:none;max-height:none;text-align:center;font-family:"Mali","LINE Seed",system-ui,sans-serif}
+#rwin::backdrop{background:rgba(20,30,70,.6);backdrop-filter:blur(3px)}
+#rwin[open]{animation:pkin .3s ease-out}
+.rwin{position:relative;display:block;width:100%;aspect-ratio:1018/740;padding:0;border:0;border-radius:24px;background:none;color:#fff;font:inherit;cursor:pointer;container-type:inline-size;filter:drop-shadow(0 16px 20px rgba(10,20,60,.45));animation:rwfl 4s ease-in-out infinite alternate;--r:-1.2deg}
+.rwin:focus-visible{outline:4px solid #ffd977;outline-offset:4px}
+.rwin .in{position:absolute;inset:11.4% 8.9% 12.8% 6.4%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;background:#5aa9ee}
+.rwin .in>*{position:relative}.rwin .in .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.rwin .lg{width:42cqw;height:auto}
+.rwin b{font-size:6.6cqw;line-height:1.35;font-weight:700;-webkit-text-stroke:1.5cqw #1f4f9e;paint-order:stroke fill}
+.rwin .go{padding:1.4cqw 5cqw;border-radius:99px;background:linear-gradient(#ffe59a,#ffc53d);color:#5a3a10;font-size:max(15px,4cqw);font-weight:700;box-shadow:0 .8cqw 0 #c98a1b}
+.rwin:hover .go{filter:brightness(1.06)}.rwin:active .go{transform:translateY(2px)}
+.rwin .fr{position:absolute;inset:0;width:100%;height:100%}
+.rwin .cp{position:absolute;inset:87.5% 19% 2.5% 18%;display:grid;place-items:center;color:#6b4a3a;font-size:max(10px,3.2cqw);font-weight:700;line-height:1.2}
+#rwin .rwno{min-height:44px;margin-top:12px;padding:6px 20px;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}#rwin .rwno:hover{background:rgba(255,255,255,.28)}#rwin .rwno:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#rwin[open],.rwin{animation:none}}
+#rw{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;outline:0;overflow:hidden;color:#fff;font-family:"Mali","LINE Seed",system-ui,sans-serif;background:linear-gradient(#1c69d4,#8fd0fb 60%,#8ed05c 74%,#4ea24a)}
+#rw::backdrop{background:#3f9bee}
+#rw .rwbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:88% 100%;transform-origin:80% 60%;animation:rwcl 60s ease-in-out infinite alternate}
+#rw>.st{position:absolute;top:-20px;width:11px;height:8px;border-radius:80% 20% 80% 20%;opacity:.9;animation:rwpt 15s linear infinite}
+.rwlogo{display:block;width:min(430px,74vw);height:auto;margin:0 auto 10px;filter:drop-shadow(0 8px 12px rgba(20,60,120,.35))}.rwt.end .rwlogo{width:min(250px,48vw);margin-bottom:4px}
+#rwsky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rwbar{position:absolute;left:16px;right:72px;top:26px;display:flex;gap:5px}.rwbar i{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.5);overflow:hidden}.rwbar i::before{content:"";display:block;height:100%;border-radius:4px;background:#ffc62e;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.rwbar i.now::before{animation:rwp var(--t) linear both}
+#rw button.c{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#2a62b8;box-shadow:0 3px 0 rgba(30,80,150,.35);cursor:pointer}#rw button.c:hover{background:#fff}#rw button:focus-visible{outline:3px solid #16265c;outline-offset:2px}
+#rw button.c svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rw button.sv{display:flex;align-items:center;gap:7px;width:auto;padding:0 18px 0 14px;border-radius:99px;background:#ffe08a;color:#5a3a10;font:inherit;font-size:15px;font-weight:700}#rw button.sv:hover{background:#ffeab0}#rw button.sv:disabled{opacity:.7}
+#rwx{position:absolute;right:14px;top:6px}.rwctl{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:14px}
+.rwc{position:absolute;inset:60px 0 84px;display:grid;place-items:center;pointer-events:none}
+.rwg{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 34px;max-width:99vw;--w:min(900px,92vw);--h:80vh}
+.rwg.n2{--w:46vw;--h:72vh}.rwg.n3{flex-wrap:nowrap;gap:12px;--w:32vw;--h:62vh}.rwg.n2 .rwf:nth-child(odd),.rwg.n3 .rwf:nth-child(odd){top:-2.5vh}.rwg.n2 .rwf:nth-child(even),.rwg.n3 .rwf:nth-child(even){top:2.5vh}
+@media(max-aspect-ratio:3/2){.rwg.n3{flex-wrap:wrap;gap:8px 20px;--w:45vw;--h:39vh}.rwg.n3 .rwf:nth-child(n){top:0}}
+@media(max-aspect-ratio:4/5){.rwg.n2,.rwg.n3{flex-flow:column nowrap;gap:12px}.rwg.n2{--w:92vw;--h:37vh}.rwg.n3{gap:4px;--w:82vw;--h:26vh}.rwg.n2 .rwf:nth-child(n),.rwg.n3 .rwf:nth-child(n){top:0}.rwg.n3 .rwf:nth-child(odd){--x:-3vw}.rwg.n3 .rwf:nth-child(even){--x:3vw}}
+.rwf{position:relative;flex:none;margin:0;width:min(var(--w),calc(var(--h)*var(--a)));aspect-ratio:var(--a);container-type:inline-size;filter:drop-shadow(0 14px 16px rgba(10,30,80,.35));--r:-3deg;--x:0px;animation:rwin 1.8s var(--dl,0s) cubic-bezier(.2,.7,.2,1) both,rwfl 7s calc(var(--dl,0s) + 1.8s) ease-in-out infinite alternate}
+.rwg.out .rwf,.rwt.out{animation:rwout 1.6s ease-in both}
+.rwf .ph{position:absolute;overflow:hidden;background:#dfe6f5}.rwf .ph img{display:block;width:100%;height:100%;object-fit:cover;animation:rwkb 13s linear both}.rwf .fr{position:absolute;inset:0;width:100%;height:100%}
+/* z: shown whole first, then moves in on one spot */
+.rwf .ph img.zm{transform:scale(var(--z));animation:rwzm 3.4s calc(var(--dl,0s) + 2.2s) cubic-bezier(.5,0,.2,1) both}@keyframes rwzm{from{transform:none}}@media(prefers-reduced-motion:reduce){.rwf .ph img.zm{animation:none}}
+.rwf figcaption{position:absolute;text-wrap:balance;display:grid;place-items:center;text-align:center;font-size:clamp(9px,3.5cqw,24px);font-weight:700;line-height:1.3;color:#6b4a3a}
+.rwt{grid-area:1/1;padding:0 24px;text-align:center;animation:rwin 1.8s ease both}.rwt b,.rwt small,.rwt p{-webkit-text-stroke:7px #2458ad;paint-order:stroke fill;stroke-linejoin:round}.rwt small{display:block;font-size:clamp(17px,2.8vw,23px);font-weight:700;color:#ffe27a}.rwt b{display:block;margin:4px 0;font-size:clamp(36px,7vw,68px);line-height:1.35;font-weight:700;-webkit-text-stroke-width:11px;text-shadow:0 5px 0 #1b4488}.rwt p{max-width:34em;margin:0 auto;font-size:clamp(17px,2.8vw,22px);font-weight:600}
+.rwt button{pointer-events:auto;margin-top:20px;min-height:46px;padding:8px 24px;border:0;border-radius:999px;background:linear-gradient(#fff4cc,#ffd977 55%,#f5bd45);box-shadow:0 4px 0 #c98a17;color:#5a3500;font:inherit;font-weight:700;cursor:pointer}
+.rwm{position:absolute;width:clamp(84px,15vw,190px);padding:5px 5px 14px;background:#fffdf7;border-radius:5px;opacity:0;box-shadow:0 10px 20px -8px rgba(0,0,0,.6);animation:rwmi 1.4s ease forwards}.rwm img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:3px}
+/* the song: sound only, the player itself is not shown */
+.rwyt{position:absolute;left:0;bottom:0;width:356px;height:200px;opacity:0;pointer-events:none}.rwyt iframe{display:block;width:100%;height:100%;border:0}
+#rw button.mu.off{color:#8a97b5}#rw button.mu .x{display:none}#rw button.mu.off .x{display:inline}
+@media(max-width:700px){#rw.song .rwctl{gap:9px}}
+/* end credits: every name rolls up once */
+.rwbar{z-index:1}
+.rwcr{position:absolute;inset:-60px 0 -84px;background:rgba(14,28,78,.66);animation:rwfd 1.4s both}
+.rwcr .vw{position:absolute;inset:60px 0 84px;overflow:hidden;container-type:size;-webkit-mask:linear-gradient(transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.rwcr.out{animation:rwfo 1.4s both}@keyframes rwfd{from{opacity:0}}@keyframes rwfo{to{opacity:0}}
+.rwcr .rl{position:absolute;top:100%;left:0;right:0;padding:0 16px;text-align:center;animation:rwrl var(--T) linear both}@keyframes rwrl{to{transform:translateY(calc(-100% - 100cqh))}}
+.rwcr p{margin:0 0 36px;font-size:clamp(16px,2vw,24px);font-weight:600;text-shadow:0 2px 6px rgba(8,16,50,.6)}
+.rwcr h3{margin:18px 0 4px;font-size:clamp(24px,4vw,40px);font-weight:700;color:#ffd977}
+.rwcr ul{list-style:none;margin:0 auto;padding:0;max-width:1050px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}
+.rwcr li{font-size:clamp(15px,1.7vw,24px);line-height:1.5;font-weight:600;overflow-wrap:anywhere;text-shadow:0 2px 6px rgba(8,16,50,.6)}
+@media(max-width:700px){.rwcr ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 12px}}
+@media(prefers-reduced-motion:reduce){.rwcr,.rwcr.out{animation:none}.rwcr .vw{overflow:auto;pointer-events:auto}.rwcr .rl{position:static;padding:50px 16px;animation:none}}
+#rw.stop *,#rw.stop *::before{animation-play-state:paused!important}
+@keyframes rwcl{from{transform:scale(1)}to{transform:scale(1.05)}}@keyframes rwpt{from{transform:translate(0,0) rotate(0) scale(var(--s))}to{transform:translate(var(--d),106vh) rotate(540deg) scale(var(--s))}}@keyframes rwp{from{transform:scaleX(0)}to{transform:none}}@keyframes rwkb{from{transform:none}to{transform:scale(1.09)}}
+@keyframes rwin{from{opacity:0;transform:translate(var(--x,0),60px) rotate(calc(var(--r,0deg)*3)) scale(.9)}to{opacity:1;transform:translate(var(--x,0),0) rotate(var(--r,0deg))}}
+@keyframes rwfl{from{transform:translate(var(--x,0),0) rotate(var(--r,0deg))}to{transform:translate(var(--x,0),-10px) rotate(calc(var(--r,0deg)*.4))}}
+@keyframes rwout{from{opacity:1;transform:translate(var(--x,0),0) rotate(var(--r,0deg))}to{opacity:0;transform:translate(var(--x,0),-70px) rotate(calc(var(--r,0deg)*-1)) scale(.92)}}
+@keyframes rwmi{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.rwf,.rwt,.rwg.out .rwf,.rwt.out,.rwf .ph img,#rw .rwbg{animation:none}#rw>.st{display:none}.rwg.out,.rwt.out{opacity:0}}
 
 /* update countdown */
 .cdbox{display:none;position:relative;overflow:hidden;margin:28px 0 0;padding:18px 22px;border-radius:20px;color:#fff;
@@ -824,6 +914,220 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
   </dialog>
 </div>
 
+<script src="rewind.js"></script>
+<script>
+// New Year decorations: on from Dec 27 to Jan 3 (Thai time), every year, then off by themselves.
+// Preview any time: ?ny=1 on, ?ny=0 off, ?ny=soon midnight in 15 seconds, ?ny=after already the new year, ?ny=first the rewind invitation even if already watched.
+// Runs before the main script, which picks up window.NY_TEXT for the wall and the footer.
+(()=>{
+  const q=new URLSearchParams(location.search).get("ny"), th=new Date(Date.now()+7*36e5), m=th.getUTCMonth(), day=th.getUTCDate();
+  if(q==="0"||!(q||(m===11&&day>=27)||(m===0&&day<=3)))return;
+  const year=th.getUTCFullYear()+(m===0?0:1);
+  const AT=q==="soon"?Date.now()+15e3:q==="after"?Date.now()-1e3:Date.UTC(year,0,1)-7*36e5; // 00:00 in Thailand
+  const TX=window.NY_TEXT={
+    th:{ny_t2:"สวัสดีปีใหม่ "+year,ny_go:"จุดพลุ",ny_go2:"ฉลองปี "+year,rw_b1:"ย้อนความทรงจำ",rw_b2:"ปี "+(year-1),rw_go:"📸 ย้อนความทรงจำปี "+(year-1),rw_open:"▶ กดดูเลย",rw_later:"ไว้ดูทีหลัง",rw_a2:"ความทรงจำปี "+(year-1),rw_a3:"หนึ่งปีที่เราได้เดินทางไปด้วยกัน",rw_cr:"Lightyear Members",rw_cr2:"ดาวทุกดวงที่ทำให้กิลด์นี้สว่างไสว",rw_z1:"ขอบคุณที่อยู่ด้วยกันมาทั้งปี",rw_z2:"แล้วไปต่อกันในปี "+year,rw_z3:"ขอบคุณทุกคนที่ทำให้ Lightyear เป็นบ้านหลังนี้ 💛",rw_again:"ดูอีกครั้ง",rw_prev:"รูปก่อนหน้า",rw_next:"รูปถัดไป",rw_pause:"หยุดชั่วคราว",rw_play:"เล่นต่อ",rw_song:"เปิด/ปิดเพลง",rw_save:"เซฟรูป",rw_saved:"เซฟแล้ว",rw_x:"ปิด",ny_hi:"ปีใหม่นี้ขอให้ตีบวกติด ของดรอปรัวๆ!",
+      th_t:"ขอบคุณและอวยพรปีใหม่ 💛",th_p:"เขียนขอบคุณคนที่ช่วยแบก หรืออวยพรปีใหม่ให้เพื่อนในกิลด์ แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้",th_msg:"คำขอบคุณ หรือคำอวยพรปีใหม่",th_go:"ส่งข้อความ",th_empty:"ยังไม่มีข้อความ มาเป็นคนแรกกันเถอะ",xm_foot:"🎆 สวัสดีปีใหม่ "+year+" จากกิลด์ Lightyear ✨"},
+    en:{ny_t2:"Happy New Year "+year,ny_go:"Fireworks",ny_go2:"Cheers to "+year,rw_b1:"Memory rewind",rw_b2:"Our "+(year-1),rw_go:"📸 Rewind our "+(year-1),rw_open:"▶ Watch now",rw_later:"Maybe later",rw_a2:"Our "+(year-1),rw_a3:"One year, travelled together",rw_cr:"Lightyear Members",rw_cr2:"Every star that makes this guild shine",rw_z1:"Thank you for a whole year together",rw_z2:"On to "+year,rw_z3:"Thank you all for making Lightyear a home 💛",rw_again:"Watch again",rw_prev:"Previous",rw_next:"Next",rw_pause:"Pause",rw_play:"Play",rw_song:"Music on/off",rw_save:"Save picture",rw_saved:"Saved",rw_x:"Close",ny_hi:"May every upgrade land and every drop be rare!",
+      th_t:"Thanks and New Year wishes 💛",th_p:"Thank whoever carried you, or send the guild a New Year wish. Your note drops down and piles up here.",th_msg:"Your thank-you or New Year wish",th_go:"Send",th_empty:"No notes yet. Be the first!",xm_foot:"🎆 Happy New Year "+year+" from Lightyear Guild ✨"}};
+  const t=k=>TX[document.documentElement.lang==="en"?"en":"th"][k], still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  document.body.classList.add("ny");
+
+  // the panel on the page: rewind and fireworks
+  const box=document.createElement("div");box.className="nybox";
+  box.innerHTML='<button type="button" class="nybtn nygo"><canvas class="bk" aria-hidden="true"></canvas><img class="jl" src="img/jelly-party.webp" alt=""><span class="tx"><b data-i="ny_go"></b><small data-i="ny_go2"></small></span></button>';
+  const pill=document.getElementById("xpill");pill.parentNode.insertBefore(box,pill);
+  const wait=()=>{const ms=AT-Date.now();if(ms>0)setTimeout(wait,Math.min(ms,3e4));else if(ms>-6e4)party(14e3,true)}; // a phone that slept through midnight skips the late show
+  if(AT>Date.now())setTimeout(wait,0);
+
+  // drawn fireworks: every bloom is a few rings of rounded petals, sizes given as a share of its radius
+  // n petals from a to b, w wide, c colour of the palette, o turned by a share of a step, d ms later; s: small sparks set around at a; sub: small blooms set around
+  const TAU=Math.PI*2, rnd=(a,b)=>a+Math.random()*(b-a), bag=l=>{let b=[];return()=>{if(!b.length)b=l.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);return b.pop()}}, KIND=[
+    [{n:18,a:.24,b:.54,w:.036,c:0},{n:18,a:.3,b:.92,w:.03,c:1,o:.5,d:40},{n:18,a:.74,b:1,w:.048,c:2,d:90}],
+    [{n:16,a:.16,b:.62,w:.028,c:0},{n:16,a:.2,b:.98,w:.042,c:1,o:.5,d:40}],
+    [{n:24,a:.24,b:.55,w:.03,c:1},{n:24,a:.4,b:.84,w:.036,c:2,o:.5,d:50},{s:14,a:.98,b:.055,w:.013,c:1,d:130}],
+    [{n:8,a:.12,b:.5,w:.06,c:1},{n:16,a:.18,b:.8,w:.02,c:0,o:.5,d:50},{s:9,a:.9,b:.13,w:.02,c:2,d:130}],
+    [{n:14,a:.06,b:.3,w:.024,c:1},{sub:6,a:.62,b:.28,w:.024,c:0,d:70},{n:12,a:.84,b:1.04,w:.028,c:2,o:.5,d:130}],
+    [{n:20,a:.2,b:.66,w:.022,c:2},{n:20,a:.36,b:1,w:.028,c:0,o:.5,d:60}],
+    [{n:9,a:.14,b:1,w:.05,c:1},{n:9,a:.2,b:.6,w:.045,c:2,o:.5,d:30}],
+    [{n:28,a:.62,b:1,w:.026,c:2},{n:10,a:.08,b:.42,w:.04,c:0,d:40}]
+  ], PAL=[["#c98aff","#fff3fa","#ffd95e"],["#4f7dff","#bfe2ff","#7cc0ff"],["#ff8a72","#ffe3dc","#ff5a45"],["#59d9a4","#ffffff","#ffe27a"],["#ffa62e","#fff08a","#ff7a3c"],["#ff8fc6","#fff0f8","#a78bff"],["#3fc7b4","#e6fff6","#7a9bff"],["#ffd95e","#fffbe6","#ff8fc6"]];
+  const kind=bag(KIND.map((_,i)=>i)),pal=bag(PAL); // shuffled, so shapes and colours all get their turn
+  const out=v=>1-Math.pow(1-v,4), cl=v=>v<0?0:v>1?1:v;
+  function petals(c,x,y,n,a,b,w,turn){ // thin at the centre, round at the tip
+    for(let i=0;i<n;i++){const g=turn+i/n*TAU,cs=Math.cos(g),sn=Math.sin(g),h=w*.28;
+      c.moveTo(x+cs*a-sn*h,y+sn*a+cs*h);c.lineTo(x+cs*b-sn*w,y+sn*b+cs*w);c.arc(x+cs*b,y+sn*b,w,g+Math.PI/2,g-Math.PI/2,true);c.lineTo(x+cs*a+sn*h,y+sn*a-cs*h);c.closePath()}}
+  function bloom(c,f,t){ // t ms since it opened: bursts out fast, slows, then thins, sinks and fades
+    const R=f.r,k=cl((t/f.life-.3)/.7),y=f.y+k*k*R*.35;
+    c.globalAlpha=1-k*k*k;
+    for(const q of KIND[f.k]){const p=out(cl((t-(q.d||0))/420))*(1+.06*k);if(p<=0)continue;
+      c.fillStyle=f.p[q.c];c.beginPath();
+      if(q.n){const b=q.b*p,a=q.a*p+(b-q.a*p)*k*.85;petals(c,f.x,y,q.n,a*R,b*R,q.w*R*(1-k*.7),f.g+(q.o||0)*TAU/q.n)}
+      else{const m=q.s||q.sub,s=q.b*R*p;for(let i=0;i<m;i++){const g=f.g+(i+.5)/m*TAU;petals(c,f.x+Math.cos(g)*q.a*R*p,y+Math.sin(g)*q.a*R*p,q.s?6:12,s*(.2+.6*k),s,q.w*R*(1-k*.7),g)}}
+      c.stroke();c.fill()}
+    c.globalAlpha=1}
+  function sky(id,where){ // draws only while something is in the air
+    const cv=document.createElement("canvas");cv.id=id;cv.setAttribute("aria-hidden","true");(where||document.body).appendChild(cv);
+    const c=cv.getContext("2d"),d=Math.min(devicePixelRatio||1,1.5);let W=0,H=0,fs=[],past=[],raf=0,last=0,slow=16;
+    const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);c.strokeStyle="rgba(22,38,92,.38)";c.lineWidth=2;c.lineJoin="round"};
+    size();addEventListener("resize",size);
+    const draw=now=>{c.clearRect(0,0,W,H);
+      fs=fs.filter(f=>{const t=now-f.at;
+        if(t<0){const u=cl(1+t/f.up);if(u>0){const e=1-(1-u)*(1-u),y=H+(f.y-H)*e,x=f.x+f.dx*(1-e);c.globalAlpha=.9;c.fillStyle=f.p[1];c.beginPath();petals(c,x,y,1,-(1-e)*H*.16-6,0,2,Math.atan2(f.y-H,-f.dx||.01));c.stroke();c.fill();c.globalAlpha=1}return true}
+        if(t>f.life)return false;bloom(c,f,t);return true})};
+    const step=now=>{slow=slow*.9+Math.min(100,now-last)*.1;last=now;draw(now);raf=fs.length?requestAnimationFrame(step):0};
+    return{busy:()=>fs.length,
+      launch(big){if(fs.length>=(slow>34||W<600?4:7))return; // fewer at once on a small or slow device
+        let x=0,y=0,far=-1;for(let i=0;i<6;i++){const a=rnd(.06,.94)*W,b=rnd(.08,big?.62:.6)*H,m=Math.min(1e4,...past.map(q=>Math.hypot(q[0]-a,q[1]-b)));if(m>far){far=m;x=a;y=b}}
+        past.push([x,y]);if(past.length>4)past.shift();
+        const up=rnd(380,650);fs.push({k:kind(),p:pal(),x,y,dx:rnd(-60,60),up,life:rnd(1150,1750),g:Math.random()*TAU,at:performance.now()+up,r:big?Math.max(46,Math.min(H,W*.75)*(.07+.16*Math.pow(Math.random(),1.4))):Math.min(80,W*.13)*rnd(.5,1)});
+        if(!raf&&!still){last=performance.now();raf=requestAnimationFrame(step)}},
+      photo(){fs.forEach(f=>f.at=0);draw(400)},
+      drop(){removeEventListener("resize",size);cancelAnimationFrame(raf);cv.remove()}};
+  }
+  // the show: in front of the page but never in the way, clicks go through it
+  let show=null,until=0;
+  function party(ms,greet){
+    if(greet){const h=document.createElement("div");h.className="nyhi";h.setAttribute("role","status");h.append(document.createElement("b"),document.createElement("span"));h.firstChild.textContent=t("ny_t2");h.lastChild.textContent=t("ny_hi");document.body.appendChild(h);setTimeout(()=>h.remove(),6000)}
+    until=Math.max(until,performance.now()+ms);if(show)return;
+    const s=show=sky("nyshow"),end=()=>{s.drop();show=null};
+    if(still){for(let i=0;i<4;i++)s.launch(true);s.photo();setTimeout(end,2500);return}
+    const next=()=>{if(performance.now()<until){if(!document.hidden){s.launch(true);if(Math.random()<.3)s.launch(true)}setTimeout(next,rnd(110,620))}else if(s.busy()&&!document.hidden)setTimeout(next,300);else end()};next();
+  }
+  box.querySelector(".nygo").onclick=()=>party(4500);
+  { // a small night sky with the same fireworks on the button
+    const cv=box.querySelector("canvas"),c=cv.getContext("2d");cv.width=440;cv.height=220;const g=c.createLinearGradient(0,0,0,220);g.addColorStop(0,"#1a1f5e");g.addColorStop(1,"#5a3f9e");c.fillStyle=g;c.fillRect(0,0,440,220);
+    c.fillStyle="#fff";for(let i=0;i<26;i++){c.globalAlpha=rnd(.3,.9);c.beginPath();c.arc(rnd(0,440),rnd(0,220),rnd(.8,2),0,TAU);c.fill()}
+    c.strokeStyle="rgba(22,38,92,.38)";c.lineWidth=2;[[100,56,50,0],[245,120,58,3],[365,150,50,2]].forEach(([x,y,r,k],i)=>bloom(c,{x,y,r,k,p:PAL[i%PAL.length],g:0,life:1500},420))}
+  // memory rewind: pictures listed in rewind.js, loaded only when it is opened
+  box.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
+  const SL=(Array.isArray(window.REWIND)?window.REWIND:[]).map(s=>[].concat(s)).filter(s=>s.length),PH=SL.flat(),NM=Array.isArray(window.REWIND_NAMES)?window.REWIND_NAMES:[]; // SL: slides, each one or more pictures
+  const mali=()=>{if(document.getElementById("rwfont"))return;const l=document.createElement("link");l.id="rwfont";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap";document.head.appendChild(l)}; // the site's own font stands in until it arrives
+  if(PH.length){
+    const b=document.createElement("button");b.type="button";b.className="nybtn rwgo";b.innerHTML='<img class="bk" src="img/rewind-btn.webp" alt=""><img class="jl" src="img/jelly-wings.webp" alt=""><span class="tx"><b data-i="rw_b1"></b><small data-i="rw_b2"></small></span>';b.onclick=()=>rewind();box.prepend(b);
+    // until this browser has watched it once, the page opens with an invitation; the booking menu waits for window.RW_FIRST
+    let seen=false,board=false;try{seen=localStorage.getItem("rwseen")===String(year);board=sessionStorage.getItem("seenBoard")==="1"}catch(e){}
+    if((!seen||q==="first")&&!location.hash&&!board&&typeof HTMLDialogElement==="function"){
+      b.hidden=true;mali();
+      window.RW_FIRST=new Promise(done=>{
+        const d=document.createElement("dialog");d.id="rwin";
+        d.innerHTML='<button type="button" class="rwin" autofocus><span class="in"><img class="bg" src="img/rewind-bg.webp" alt=""><img class="lg" src="img/logo.png" alt="Lightyear"><b data-i="rw_a2"></b><span class="go" data-i="rw_open"></span></span><img class="fr" src="img/rewind/frame4.webp" alt=""><span class="cp" data-i="rw_a3"></span></button><button type="button" class="rwno" data-i="rw_later"></button>';
+        d.querySelectorAll("[data-i]").forEach(n=>n.textContent=t(n.dataset.i));
+        const end=()=>{b.hidden=false;done()};let go=false;
+        d.querySelector(".rwin").onclick=()=>{go=true;rewind(end);d.close()};
+        d.querySelector(".rwno").onclick=()=>d.close();
+        d.onclose=()=>{d.remove();if(!go)end()}; // not now: ask again on the next visit
+        document.body.appendChild(d);d.showModal()})}
+  }
+  function rewind(done){
+    const E=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}, ic=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';
+    // picture frames: the file, its shape, then where the photo and the caption sit (inset, in % of the frame)
+    const FR=[["frame4",1018/740,"11.4% 8.9% 12.8% 6.4%","87.5% 20% 2.5% 18%"],["frame1",1058/792,"14.2% 12.7% 22.8% 11.8%","77.5% 32% 7% 32.5%"],["frame2",1056/746,"8.7% 9.5% 19.1% 9.9%","81% 19% 4.5% 19%"],["frame3",980/746,"13.5% 9% 15.4% 9%","85% 25% 3% 23%"]];
+    for(const f of FR)new Image().src="img/rewind/"+f[0]+".webp";
+    const lng=document.documentElement.lang==="en"?"en":"th",d=E("dialog");d.id="rw";d.setAttribute("aria-label",t("rw_go"));
+    const bg=E("img","rwbg");bg.src="img/rewind-bg.webp";bg.alt="";d.append(bg);
+    for(let i=0;i<14;i++){const s=E("i","st");s.style.cssText="left:"+rnd(-5,95)+"%;--s:"+rnd(.6,1.3)+";--d:"+rnd(-60,160)+"px;background:"+["#ffc4d8","#fff","#ffe08a"][i%3]+";animation-duration:"+rnd(11,20)+"s;animation-delay:-"+rnd(0,20)+"s";d.appendChild(s)}
+    mali();
+    document.body.appendChild(d);d.showModal();
+    const logo=()=>{const m=E("img","rwlogo");m.src="img/logo.png";m.alt="Lightyear";return m};
+    const fw=still?null:sky("rwsky",d), bar=E("div","rwbar"), st=E("div","rwc"), ctl=E("div","rwctl"), CR=NM.length?SL.length+1:-1, N=SL.length+2+(NM.length?1:0); // CR: the credits, just before the thank-you page
+    for(let i=0;i<N;i++)bar.appendChild(E("i"));
+    const btn=(p,k,f,par)=>{const b=E("button","c");b.type="button";b.innerHTML=ic(p);b.setAttribute("aria-label",t(k));b.title=t(k);b.onclick=f;par.appendChild(b);return b};
+    d.append(bar,st,ctl);
+    btn("M15 5l-7 7 7 7","rw_prev",()=>go(at-1),ctl);const pb=btn("M8 5v14M16 5v14","rw_pause",()=>pause(!paused),ctl);btn("M9 5l7 7-7 7","rw_next",()=>go(at+1),ctl);
+    const DL="M12 4v11M7 10.5l5 5 5-5M5 20h14",sv=btn(DL,"rw_save",save,ctl);sv.classList.add("sv");sv.append(E("span",0,t("rw_save")));
+    btn("M6 6l12 12M18 6L6 18","rw_x",()=>d.close(),d).id="rwx";
+    // background song from YouTube (id in rewind.js): starts with the show, softly, and goes with it
+    let song=null;const SONG=window.REWIND_SONG;let at=-1,seq=0,paused=false,cur=null,boom=0;
+    const pre=i=>Promise.all((SL[i]||[]).map(p=>{if(!p.img){p.img=new Image();p.img.src=p.src;p.ok=p.img.decode().then(()=>p,()=>null)}return p.ok})).then(a=>a.filter(Boolean));
+    function pause(v){paused=v;if(!v&&song)song.back();d.classList.toggle("stop",v);pb.innerHTML=ic(v?"M8 5l11 7-11 7z":"M8 5v14M16 5v14");const k=t(v?"rw_play":"rw_pause");pb.setAttribute("aria-label",k);pb.title=k}
+    async function go(i){
+      if(i<0||i>=N)return;const me=++seq,back=i<at;at=i;pre(i);let pics=[];
+      if(i>0&&i<N-1&&i!==CR){pics=await pre(i-1);if(!pics.length){if(me===seq)go(back?i-1:i+1);return}} // pictures that will not load are left out
+      if(me!==seq||!d.open)return;
+      if(paused)pause(false);clearTimeout(boom);
+      if(cur){const o=cur;o.classList.add("out");setTimeout(()=>o.remove(),still?0:1600)}
+      const T=i===0?4200:i===CR?6000+NM.length*220:i===N-1?14000:3500+2500*pics.length;
+      if(i===0){cur=E("div","rwt");cur.append(logo(),E("b",0,t("rw_a2")),E("p",0,t("rw_a3")))}
+      else if(i===CR){cur=E("div","rwcr");cur.style.setProperty("--T",T+"ms");const v=E("div","vw"),r=E("div","rl"),u=E("ul");NM.forEach(n=>u.append(E("li",0,n)));r.append(logo(),E("h3",0,t("rw_cr")),E("p",0,t("rw_cr2")),u);v.append(r);cur.append(v)}
+      else if(i===N-1){cur=E("div","rwt end");
+        const few=PH.filter(p=>p.img&&p.img.naturalWidth);while(few.length>10)few.splice(Math.random()*few.length|0,1); // at most ten, so they do not pile up
+        few.forEach((p,k)=>{const m=E("div","rwm"),n=few.length,top=k<n/2,c=Math.ceil(n/2),q=top?k:k-c,im=new Image();im.src=p.src;im.alt="";m.append(im);m.style.cssText="left:calc("+((q+.5)/(top?c:n-c)*100)+"% - clamp(42px,7.5vw,95px));"+(top?"top:"+rnd(0,7)+"%":"bottom:"+rnd(0,7)+"%")+";rotate:"+rnd(-9,9)+"deg;animation-delay:"+k*.22+"s";cur.appendChild(m)});
+        const w=E("div");w.style.cssText="position:relative;z-index:1";const r=E("button",0,t("rw_again"));r.type="button";r.onclick=()=>go(0);w.append(logo(),E("small",0,t("rw_z1")),E("b",0,t("rw_z2")),E("p",0,t("rw_z3")),r);cur.append(w);cur.style.cssText="position:absolute;inset:0;display:grid;place-items:center;align-content:center;padding:0 24px";
+        if(fw){const until=performance.now()+9e3,f=()=>{if(!d.open||at!==N-1||performance.now()>until)return;if(!paused)fw.launch(false);boom=setTimeout(f,rnd(500,1300))};boom=setTimeout(f,1500)}}
+      else{const n=pics.length;cur=E("div","rwg n"+Math.min(n,3));
+        pics.forEach((p,j)=>{const F=FR[(p.f??PH.indexOf(p))%FR.length],f=E("figure","rwf"),w=E("div","ph"),im=new Image(),fr=E("img","fr");im.src=p.src;im.alt=p[lng]||"";w.style.inset=F[2];if(p.z){im.className="zm";im.style.cssText="--z:"+p.z[2]+";transform-origin:"+p.z[0]+"% "+p.z[1]+"%"}w.append(im);fr.src="img/rewind/"+F[0]+".webp";fr.alt="";f.append(w,fr);
+          if(p[lng]){const c=E("figcaption",0,p[lng]);c.style.inset=F[3];f.append(c)}
+          f.style.cssText="--a:"+F[1]+";--r:"+(j%2?1:-1)*rnd(1,2.6)+"deg;--dl:"+j*1.3+"s";cur.append(f)})}
+      st.appendChild(cur);
+      [...bar.children].forEach((b,k)=>{b.className="";b.style.setProperty("--p",k<i?1:0)});const b=bar.children[i];b.style.setProperty("--t",T+"ms");void b.offsetWidth;b.className="now";
+      b.onanimationend=()=>{b.onanimationend=null;if(me===seq&&i<N-1)go(i+1);else if(me===seq){b.className="";b.style.setProperty("--p",1)}};
+    }
+    if(SONG){
+      const bx=E("div","rwyt"),y=E("iframe"),mu=E("button","c mu off"),say=(func,...args)=>y.contentWindow&&y.contentWindow.postMessage(JSON.stringify({event:"command",func,args}),"https://www.youtube-nocookie.com");let on=false,want=true,ready=false,hi=0;
+      mu.type="button";mu.title=t("rw_song");mu.setAttribute("aria-label",t("rw_song"));mu.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/><path class="x" d="M3 3l18 18"/></svg>';
+      mu.onclick=()=>{want=!on;say(want?"playVideo":"pauseVideo")};ctl.insertBefore(mu,sv);
+      const hear=e=>{if(e.source!==y.contentWindow||e.origin!=="https://www.youtube-nocookie.com")return;let m;try{m=JSON.parse(e.data)}catch(_){return}
+        clearInterval(hi);if(!ready||m.event==="onReady"){ready=true;say("setVolume",30);if(want)say("playVideo")}
+        const s=m.event==="onStateChange"?m.info:m.info&&m.info.playerState;if(typeof s==="number"){on=s===1||s===3;mu.classList.toggle("off",!on);mu.setAttribute("aria-pressed",on)}};
+      addEventListener("message",hear);
+      y.onload=()=>{let n=0;clearInterval(hi);const hello=()=>{if(++n>20||!y.contentWindow)return clearInterval(hi);y.contentWindow.postMessage(JSON.stringify({event:"listening",id:"rw"}),"https://www.youtube-nocookie.com")};hello();hi=setInterval(hello,400)};
+      y.title="YouTube";y.tabIndex=-1;bx.setAttribute("aria-hidden","true");y.allow="autoplay; encrypted-media";y.referrerPolicy="strict-origin-when-cross-origin";
+      y.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(SONG)+"?autoplay=1&playsinline=1&rel=0&loop=1&playlist="+encodeURIComponent(SONG)+"&enablejsapi=1&origin="+encodeURIComponent(location.origin);
+      bx.append(y);d.append(bx);d.classList.add("song");
+      song={hush:()=>say("pauseVideo"),back:()=>{if(want)say("playVideo")},end:()=>{clearInterval(hi);removeEventListener("message",hear)}};
+    }
+    // the scene on screen as a picture: drawn again on a canvas in its settled state, without the buttons
+    async function save(){
+      if(!cur||sv.disabled)return;sv.disabled=true;const me=cur,nr=at+1;
+      try{
+        const W=d.clientWidth,H=d.clientHeight,K=2160/Math.max(W,H),cv=E("canvas"),c=cv.getContext("2d"),fam=getComputedStyle(d).fontFamily;cv.width=Math.round(W*K);cv.height=Math.round(H*K);c.scale(K,K);c.imageSmoothingQuality="high";
+        await Promise.all([bg,...me.querySelectorAll("img")].map(i=>i.decode().catch(()=>0)));
+        const cover=(im,x,y,w,h,px=.5,py=.5)=>{const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),a=w/s,b=h/s;if(im.naturalWidth)c.drawImage(im,(im.naturalWidth-a)*px,(im.naturalHeight-b)*py,a,b,x,y,w,h)};
+        const at0=e=>{let x=0,y=0;for(let p=e;p&&p!==d;p=p.offsetParent){x+=p.offsetLeft;y+=p.offsetTop}return{x,y,w:e.offsetWidth,h:e.offsetHeight}};
+        const turned=(b,deg,dx,f)=>{c.save();c.translate(b.x+b.w/2+dx,b.y+b.h/2);c.rotate(deg*Math.PI/180);c.translate(-b.w/2,-b.h/2);f();c.restore()};
+        const words=s=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter(lng,{granularity:"word"}).segment(s)].map(q=>q.segment):s.split(/(?<= )/);
+        const wrap=(s,max)=>{const l=[""];for(const q of words(s)){if(l[l.length-1]&&c.measureText((l[l.length-1]+q).trim()).width>max)l.push("");l[l.length-1]+=q}return l.map(q=>q.trim())};
+        const text=(s,x,y,max,px,wt,fill,line=1.35,edge=0,drop=0)=>{c.font=wt+" "+px+"px "+fam;c.textAlign="center";c.lineJoin="round";
+          let l=wrap(s,max),m=max;const n=l.length;while(n>1&&m>max*.5){const q=wrap(s,m-=max*.03);if(q.length>n)break;l=q} // lines of even length
+          l.forEach((q,i)=>{const yy=y+(i-(l.length-1)/2)*px*line+px*.34;if(edge){c.lineWidth=edge;if(drop){c.strokeStyle=c.fillStyle="#1b4488";c.strokeText(q,x,yy+drop);c.fillText(q,x,yy+drop)}c.strokeStyle="#2458ad";c.strokeText(q,x,yy)}c.fillStyle=fill;c.fillText(q,x,yy)})};
+        const shade=(b,y,col)=>{c.shadowBlur=b*K;c.shadowOffsetY=y*K;c.shadowColor=col},clear=()=>{c.shadowColor="transparent"};
+        cover(bg,0,0,W,H,.88,1);
+        const lg=me.querySelector(".rwlogo");
+        if(me.matches(".rwcr")){ // all the names at once instead of the part that is passing by
+          c.fillStyle="rgba(14,28,78,.66)";c.fillRect(0,0,W,H);
+          const u=Math.min(H/900,W/560),cols=W>H*1.3?6:W>H*.8?5:3,rows=Math.ceil(NM.length/cols),lw=250*u,lh=lw*lg.naturalHeight/lg.naturalWidth,top=24*u+lh+100*u,rh=(H-top-24*u)/rows,cw=(W*.94)/cols;
+          c.drawImage(lg,(W-lw)/2,24*u,lw,lh);text(t("rw_cr"),W/2,24*u+lh+30*u,W*.9,34*u,700,"#ffd977");text(t("rw_cr2"),W/2,24*u+lh+66*u,W*.9,19*u,600,"#fff");
+          NM.forEach((n,i)=>{let px=Math.min(rh*.66,cw/9);c.font="600 "+px+"px "+fam;px*=Math.min(1,cw*.92/c.measureText(n).width);c.font="600 "+px+"px "+fam;c.textAlign="center";c.fillStyle="#fff";c.fillText(n,W*.03+cw*(i%cols+.5),top+rh*(Math.floor(i/cols)+.5)+px*.34)});
+        }else if(me.matches(".rwg"))for(const f of me.querySelectorAll(".rwf")){
+          const cs=getComputedStyle(f),b=at0(f),X=cs.getPropertyValue("--x").trim(),ph=f.querySelector(".ph"),im=ph.querySelector("img"),fr=f.querySelector(".fr"),cp=f.querySelector("figcaption");
+          turned(b,parseFloat(cs.getPropertyValue("--r"))||0,parseFloat(X)*(X.endsWith("vw")?W/100:1)||0,()=>{
+            shade(18,14,"rgba(10,30,80,.4)");c.drawImage(fr,0,0,b.w,b.h);clear();
+            const px=ph.offsetLeft,py=ph.offsetTop,pw=ph.offsetWidth,h=ph.offsetHeight;
+            c.save();c.beginPath();c.rect(px,py,pw,h);c.clip();
+            if(im.className==="zm"){const[ox,oy]=im.style.transformOrigin.split(" ").map(v=>parseFloat(v)/100),z=+im.style.getPropertyValue("--z");c.translate(px+pw*ox,py+h*oy);c.scale(z,z);c.translate(-px-pw*ox,-py-h*oy)}
+            cover(im,px,py,pw,h);c.restore();c.drawImage(fr,0,0,b.w,b.h);
+            if(cp)text(cp.textContent,cp.offsetLeft+cp.offsetWidth/2,cp.offsetTop+cp.offsetHeight/2,cp.offsetWidth,parseFloat(getComputedStyle(cp).fontSize),700,"#6b4a3a",1.3)})
+        }else{
+          for(const m of me.querySelectorAll(".rwm")){const b=at0(m),im=m.firstChild;turned(b,parseFloat(m.style.rotate)||0,0,()=>{shade(16,8,"rgba(0,0,0,.4)");c.fillStyle="#fffdf7";c.beginPath();if(c.roundRect)c.roundRect(0,0,b.w,b.h,5);else c.rect(0,0,b.w,b.h);c.fill();clear();cover(im,im.offsetLeft,im.offsetTop,im.offsetWidth,im.offsetHeight)})}
+          const b=at0(lg);shade(12,8,"rgba(20,60,120,.35)");c.drawImage(lg,b.x,b.y,b.w,b.h);clear();
+          for(const e of me.querySelectorAll("small,b,p")){const q=at0(e),s=getComputedStyle(e),px=parseFloat(s.fontSize),big=e.tagName==="B";text(e.textContent,q.x+q.w/2,q.y+q.h/2,q.w*1.05+2,px,s.fontWeight,s.color,parseFloat(s.lineHeight)/px||1.5,big?11:7,big?5:0)}
+        }
+        const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.93)),name="lightyear-"+(year-1)+"-"+nr+".jpg",file=new File([blob],name,{type:"image/jpeg"});let done=false;
+        if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})) // phones: their own sheet, which can put it in the photo album
+          try{await navigator.share({files:[file]});done=true}catch(e){if(e.name==="AbortError"){sv.disabled=false;return}}
+        if(!done){const a=E("a");a.href=URL.createObjectURL(blob);a.download=name;d.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+        sv.lastChild.textContent=t("rw_saved");setTimeout(()=>sv.lastChild.textContent=t("rw_save"),2200);
+      }catch(e){console.warn("save picture",e)}
+      sv.disabled=false}
+    d.onkeydown=e=>{if(e.key==="ArrowRight")go(at+1);else if(e.key==="ArrowLeft")go(at-1);else if(e.key===" "&&e.target===d){e.preventDefault();pause(!paused)}};
+    const vis=()=>{if(document.hidden){if(!paused)pause(true);if(song)song.hush()}};document.addEventListener("visibilitychange",vis);
+    d.onclose=()=>{seq++;if(song)song.end();clearTimeout(boom);document.removeEventListener("visibilitychange",vis);if(fw)fw.drop();d.remove();try{localStorage.setItem("rwseen",String(year))}catch(e){}if(done)done()};
+    d.tabIndex=-1;d.focus();go(0);
+  }
+  // now and then a small one behind the heading
+  if(!still){const back=sky("nysky"),idle=()=>{if(!document.hidden&&!show&&scrollY<420&&!document.querySelector("dialog[open]"))back.launch(false);setTimeout(idle,rnd(1800,5200))};setTimeout(idle,1500)}
+})();
+</script>
 <script type="module">
 import { FIREBASE_CONFIG } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -836,6 +1140,7 @@ const BN={'อนูบิส':'Anubis'};
 const STR={
 th:{clr_ok:'ฉันแน่ใจ ต้องการลบจริงๆ',clr_no:'ยกเลิก',clr_go:'ลบ {n} รายการ',clr_wait:'ในนี้มีคิวที่ยังไม่เสร็จ {n} คิว',nav_board:'จัดทัพกิลด์',gb_tag:'ฟังก์ชันพิเศษ',gb_p:'ดูทัพวอร์ ปาร์ตี้ และตำแหน่งของคุณ',gb_go:'เข้าหน้าจัดทัพ',sub:'จองคิวลงดันเจี้ยน · อัปเดตสด',nav_how:'วิธีจอง',nav_book:'จองคิว',nav_queue:'คิวทั้งหมด',hero_p:'จองคิวบอสกับกิลด์ได้ในไม่กี่วินาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน ทุกคนเห็นคิวเดียวกันแบบเรียลไทม์',f1:'จองเสร็จใน 30 วิ',f2:'คิวอัปเดตสด',f3:'ไม่ต้องล็อกอิน',cta_book:'จองคิวเลย',cta_queue:'ดูคิว',say:'พร้อมลุยดันแล้ว!',next:'คิวถัดไป',nonext:'ยังว่างอยู่',waiting:'รออยู่ {n} คิว',how_t:'จองยังไง?',how_p:'3 ขั้นตอน ไม่ถึงนาที',s1t:'ใส่ชื่อในเกม',s1p:'ชื่อตัวละครที่ใช้ลงดัน',s2t:'เลือกบอสและความยาก',s2p:'ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”',s3t:'กดจองคิว',s3p:'เห็นลำดับคิวของคุณทันที',site:'lightyear.reserve',h_book:'จองคิว',p_book:'กรอก 2 ขั้นตอน แล้วกดจองได้เลย',ign:'ชื่อในเกม',ignph:'พิมพ์ชื่อตัวละครของคุณ',bosslbl:'เลือกบอสและระดับความยาก',bosshint:'(ตัวไหนไม่ลง ปล่อยเป็น “ไม่ลง”)',go:'จองคิว',sel:'เลือกแล้ว <b>{n}</b>/{t} บอส',sel0:'ยังไม่ได้เลือกบอส',dl:'ดาวน์โหลดรายการจอง (Excel)',normal:'ทั่วไป',hard:'ยาก',nightmare:'ฝันร้าย',hell:'นรก',hell_t:'ข้อกำหนดโหมดนรก',anu_t:'⚠️ คำเตือน อนูบิส · ฝันร้าย',anu_p:'ถ้าจะลงอนูบิสระดับฝันร้าย คุณต้องมีทะลวงแนวรบมากกว่า 640 และกระบวนรับมากกว่า 560 ติ๊กเพื่อยืนยันว่าค่าของคุณถึงเกณฑ์',e_anu:'กรุณาติ๊กยืนยันคำเตือนอนูบิส · ฝันร้ายก่อนจอง',hell_p:'เลือก {w} ไว้ กรอกค่าสเตตัสของคุณก่อนจอง',atkl:'พลังโจมตี (จำเป็น)',atkh:'เลือก ATK หรือ MATK ตามอาชีพ แล้วกรอกค่า',e_atkk:'กรุณาเลือก ATK หรือ MATK',e_atkv:'กรุณากรอกค่า {k} เป็นตัวเลขเต็ม 1 ถึง 9,999,999',agg:'ทะลวงแนวรบ',def:'กระบวนรับ',need:'ต้องมากกว่า {n}',needge:'ต้อง {n} ขึ้นไป',e_hellstat:'กรุณากรอกค่าทะลวงแนวรบและกระบวนรับ',e_hellreq:'ค่าไม่ถึงเกณฑ์: ทะลวงแนวรบ{a} และกระบวนรับ{d}',setall:'ตั้งทุกตัวเป็น:',skip:'ไม่ลง',noone:'ยังไม่มีคนจอง เป็นคนแรกได้เลย',delq:'ลบคิวนี้',delc:'ลบคิวของ ',delfail:'ลบไม่สำเร็จ',e_nodb:'ระบบจองยังไม่พร้อมใช้งาน ลองเปิดหน้านี้ใหม่อีกครั้ง',e_noname:'กรุณาพิมพ์ชื่อในเกม',e_nopick:'กรุณาเลือกบอสอย่างน้อย 1 ตัว',e_dup:'ชื่อนี้อยู่ในคิวแล้ว',saving:'กำลังบันทึก…',ok1:'จองสำเร็จ! คุณอยู่คิวที่ ',fail:'จองไม่สำเร็จ ลองใหม่อีกครั้ง',c_q:'คิวที่',c_name:'ชื่อในเกม',slow:'ยังโหลดรายการจองไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',loadfail:'โหลดรายการจองไม่สำเร็จ',qtitle:'คิวทั้งหมด',qcount:'รอ {a} · สำเร็จ {b}',you:'คุณ',staff:'ทีมงาน',adm:'โหมดผู้อนุมัติ: จัดการคิวได้ กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',t_all:'มาร์กสำเร็จทุกตัว',t_noall:'ยกเลิกสำเร็จทั้งหมด',doneTag:'สำเร็จแล้ว',t_up:'เลื่อนขึ้น',t_down:'เลื่อนลง',t_done:'มาร์กว่าสำเร็จแล้ว',t_undo:'ยกเลิกสถานะสำเร็จ',movefail:'บันทึกการเปลี่ยนแปลงไม่สำเร็จ',login:'เข้าสู่ระบบทีมงาน',logout:'ออกจากระบบ',lb_title:'เข้าสู่ระบบทีมงาน',lb_ph:'รหัสผู้ช่วย',lb_go:'เข้าสู่ระบบ',lb_or:'หรือ ถ้าเป็นเจ้าของเว็บ',lb_google:'ล็อกอินด้วย Google',lb_empty:'กรุณาใส่รหัส',lb_wrong:'รหัสไม่ถูกต้อง',helperName:'ผู้ช่วย',admh:'โหมดผู้ช่วย: จัดการคิวได้ทั้งหมด กดที่ป้ายบอสเพื่อมาร์กสำเร็จรายตัว',savecode:'บันทึกรหัส',code_ph:'ตั้งรหัสผู้ช่วยใหม่ (อย่างน้อย 6 ตัว)',curcode:'รหัสผู้ช่วยตอนนี้: ',nocode:'ยังไม่ได้ตั้งรหัสผู้ช่วย ผู้ช่วยยังเข้าไม่ได้',code_short:'รหัสต้องยาวอย่างน้อย 6 ตัวอักษร',code_confirm:'เปลี่ยนรหัสผู้ช่วย?\nผู้ช่วยที่ใช้รหัสเดิมจะหมดสิทธิ์ทันที',code_saved:'บันทึกรหัสผู้ช่วยแล้ว',code_fail:'บันทึกรหัสไม่สำเร็จ',notadmin:'บัญชีนี้ไม่ใช่ผู้อนุมัติ',loginfail:'เข้าสู่ระบบไม่สำเร็จ',nocfg:'ยังไม่ได้ใส่ค่าตั้งค่า Firebase ในไฟล์ firebase-config.js',clrdone:'ล้างคิวที่สำเร็จแล้ว',clrall:'ล้างคิวทั้งหมด',c_done:'ลบคิวที่สำเร็จแล้ว {n} คิว?\nลบแล้วกู้คืนไม่ได้',c_all:'ลบคิวทั้งหมด {n} คิว?\nลบแล้วกู้คืนไม่ได้',nothing:'ไม่มีคิวให้ลบ',cleared:'ลบแล้ว {n} คิว',clrfail:'ลบไม่สำเร็จ ลองใหม่อีกครั้ง',tab_q:'จองคิวดันเจี้ยน',adm_i:'โหมดทีมงาน: กดที่ชื่อไอเทมเพื่อมาร์กว่าได้แล้ว และแก้รายการไอเทมได้ใต้ฟอร์มจอง',tab_i:'จองไอเทมประมูล',pk_x:'ปิด',sub_i:'จองไอเทมประมูลกิลด์ · อัปเดตสด',nav_ibook:'จองไอเทม',nav_ilist:'รายการจอง',cta_ibook:'จองไอเทมเลย',h_ibook:'จองไอเทมประมูล',p_ibook:'ติ๊กไอเทมที่อยากได้ แล้วกดจองได้เลย',ilbl:'เลือกไอเทมที่อยากได้',ihint:'(เลือกได้หลายชิ้น)',iother:'ไอเทมอื่น หรือหมายเหตุ',opt:'(ไม่บังคับ)',iother_ph:'พิมพ์ชื่อไอเทม หรือข้อความถึงทีมงานตรงนี้',io_t:'ไม่เจอไอเทมที่อยากได้ใช่มั้ย?',dc:'เข้าดิสคอร์ดกิลด์',xm_hi:'🎄 Merry Christmas! สุขสันต์วันคริสต์มาส',cd_tag:'COMING SOON',cd_t:'อัปเดตใหม่กำลังจะมา! 🎁',cd_p:'Lv.100 · ไอเทม Ymir · หน้าจองไอเทมโฉมใหม่',cd_d:'วัน',cd_h:'ชั่วโมง',cd_m:'นาที',cd_s:'วินาที',xm_foot:'🎅 Merry Christmas & Happy New Year จากกิลด์ Lightyear ✨',io_p:'พิมพ์ชื่อไอเทมเองได้เลย หรือฝากข้อความถึงทีมงานก็ได้',igo:'จองไอเทม',isel:'เลือกแล้ว <b>{n}</b> ชิ้น',isel0:'ยังไม่ได้เลือกไอเทม',e_inopick:'กรุณาติ๊กไอเทมอย่างน้อย 1 ชิ้น หรือพิมพ์ไอเทมที่อยากได้',e_idup:'ชื่อนี้จองไอเทมไว้แล้ว ถ้าจะแก้ ให้ทีมงานลบรายการเดิมก่อน',iok:'จองไอเทมสำเร็จ!',ititle:'รายการจองไอเทม',icount:'{a} คน · {b} รายการ',v_people:'ตามคน',v_items:'ตามไอเทม',inone:'ยังไม่มีคนจองไอเทม',others:'ไอเทมอื่น / หมายเหตุ',t_got:'มาร์กว่าได้ไอเทมแล้ว',t_ungot:'ยกเลิกว่าได้ไอเทมแล้ว',got:'ได้ครบแล้ว',c_item:'ไอเทม',c_got:'ได้แล้ว',c_want:'จอง',delib:'ลบรายการจองของ ',ie_t:'จัดการรายการไอเทม (ทีมงาน)',ie_p:'เพิ่มหรือลบไอเทมที่เปิดให้จอง ทุกคนจะเห็นรายการใหม่ทันที',ie_name:'ชื่อไอเทมใหม่',ie_img:'ลิงก์รูป (ไม่บังคับ)',ie_add:'เพิ่ม',ie_reset:'คืนค่ารายการเริ่มต้น',ie_del:'เอาไอเทมนี้ออก',ie_dup:'มีไอเทมชื่อนี้อยู่แล้ว',ie_rc:'คืนรายการไอเทมเป็นค่าเริ่มต้น (Royal Lv.90 + Lv.100 อย่างละ 14 ชิ้น + การ์ด MVP สีม่วง 8 ใบ + ไอเทม Ymir 3 ชิ้น)?',g_acc:'อุปกรณ์ Accessory · Lv.90',g_acc100:'อุปกรณ์ Accessory · Lv.100',gs_acc:'Lv.90',gs_acc100:'Lv.100',gs_card:'การ์ด MVP',gs_emp:'อีเมียร์',gs_relic:'Relic',g_relic:'Relic (พิมพ์ออปชั่นเอง)',rl_ph:'พิมพ์ออปชั่น เช่น DEX+10',rl_hint:'ต้องพิมพ์ออปชั่น',e_relic:'พิมพ์ออปชั่นของ {n} ก่อนนะ (เช่น DEX+10)',g_emp:'ไอเทมอีเมียร์ (Ymir)',gs_other:'อื่นๆ',isrch:'ค้นหาไอเทม…',isrch0:'ไม่พบไอเทมที่ค้นหา',itray:'ที่เลือกไว้:',g_card:'การ์ด MVP · สีม่วง',g_other:'ไอเทมอื่นๆ',ie_dc:'เอา {n} ออกจากรายการ?\nรายการจองเดิมที่เลือกไอเทมนี้ยังอยู่',ie_fail:'บันทึกรายการไอเทมไม่สำเร็จ',th_t:'ขอบคุณที่รักกัน 💛',th_p:'เขียนขอบคุณคนที่ช่วยแบกดัน แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้',th_msg:'ข้อความขอบคุณ',th_from:'จาก (ไม่บังคับ)',th_go:'ส่งคำขอบคุณ',em_btn:'ใส่อีโมจิ',th_thanks:'ขอบคุณ {n}',th_empty:'ยังไม่มีคำขอบคุณ มาเป็นคนแรกกันเถอะ',e_thmsg:'กรุณาพิมพ์ข้อความขอบคุณ',e_thwait:'ส่งถี่ไปนิด รออีก {n} วินาทีนะ',th_ok:'ส่งแล้ว! ดูข้อความหล่นลงมาเลย',th_del:'ลบคำขอบคุณนี้?',c_iall:'ลบรายการจองไอเทมทั้งหมด {n} รายการ?\nลบแล้วกู้คืนไม่ได้'},
 en:{clr_ok:'I am sure I want to delete these',clr_no:'Cancel',clr_go:'Delete {n}',clr_wait:'{n} of these are still waiting',nav_board:'Guild board',gb_tag:'Special feature',gb_p:'War lineups, parties and your spot',gb_go:'Open the board',sub:'Dungeon queue · live',nav_how:'How it works',nav_book:'Book',nav_queue:'Queue',hero_p:'Book your boss runs with the guild in seconds. No sign-up, no login, and everyone sees the same live queue.',f1:'Book in 30 sec',f2:'Live queue',f3:'No login needed',cta_book:'Book now',cta_queue:'See queue',say:'Ready for the dungeon!',next:'NEXT UP',nonext:'Queue is open',waiting:'{n} waiting',how_t:'How it works',how_p:'3 steps, under a minute',s1t:'Enter your name',s1p:'Your character name in game',s2t:'Pick bosses & difficulty',s2p:'Leave “Skip” on bosses you won’t run',s3t:'Book your slot',s3p:'See your place in the queue right away',site:'lightyear.reserve',h_book:'Book a slot',p_book:'Two quick steps, then book',ign:'In-game name',ignph:'Type your character name',bosslbl:'Pick bosses and difficulty',bosshint:'(leave “Skip” on bosses you won’t run)',go:'Book slot',sel:'<b>{n}</b>/{t} bosses picked',sel0:'No boss picked yet',dl:'Download bookings (Excel)',normal:'Normal',hard:'Hard',nightmare:'Nightmare',hell:'Hell',hell_t:'Hell mode requirement',anu_t:'⚠️ Anubis · Nightmare warning',anu_p:'To run Anubis on Nightmare you need Aggressive above 640 and Defensive above 560. Tick to confirm your stats meet this.',e_anu:'Please tick the Anubis · Nightmare warning before booking',hell_p:'You picked {w}. Enter your stats before booking',atkl:'Attack power (required)',atkh:'Pick ATK or MATK for your class, then enter the value',e_atkk:'Please choose ATK or MATK',e_atkv:'Please enter your {k} as a whole number from 1 to 9,999,999',agg:'Aggressive',def:'Defensive',need:'Must be above {n}',needge:'Must be {n} or more',e_hellstat:'Please enter your Aggressive and Defensive values',e_hellreq:'Stats too low: Aggressive {a}, Defensive {d}',setall:'Set all to:',skip:'Skip',noone:'No bookings yet. Be the first!',delq:'Remove this booking',delc:'Remove booking of ',delfail:'Could not remove',e_nodb:'Booking is not ready yet. Please reload this page.',e_noname:'Please enter your in-game name',e_nopick:'Please pick at least one boss',e_dup:'This name is already in the queue',saving:'Saving…',ok1:'Booked! You are in slot #',fail:'Booking failed. Please try again.',c_q:'Slot',c_name:'In-game name',slow:'Bookings are not loading. Check your connection and try again.',loadfail:'Could not load bookings',qtitle:'Queue',qcount:'{a} waiting · {b} done',you:'You',staff:'Staff',adm:'Approver mode: manage the queue. Tap a boss tag to mark it done',t_all:'Mark all done',t_noall:'Undo all done',doneTag:'Done',t_up:'Move up',t_down:'Move down',t_done:'Mark as done',t_undo:'Undo done',movefail:'Could not save the change',login:'Staff sign-in',logout:'Sign out',lb_title:'Staff sign-in',lb_ph:'Helper code',lb_go:'Sign in',lb_or:'or, if you own this site',lb_google:'Sign in with Google',lb_empty:'Please enter the code',lb_wrong:'Wrong code',helperName:'Helper',admh:'Helper mode: manage the whole queue. Tap a boss tag to mark it done',savecode:'Save code',code_ph:'New helper code (at least 6 characters)',curcode:'Current helper code: ',nocode:'No helper code set yet. Helpers cannot sign in.',code_short:'The code must be at least 6 characters',code_confirm:'Change the helper code?\nHelpers using the old code lose access right away.',code_saved:'Helper code saved',code_fail:'Could not save the code',notadmin:'This account is not an approver',loginfail:'Sign-in failed',nocfg:'Firebase settings are missing in firebase-config.js',clrdone:'Clear finished',clrall:'Clear all',c_done:'Remove {n} finished bookings?\nThis cannot be undone.',c_all:'Remove all {n} bookings?\nThis cannot be undone.',nothing:'Nothing to remove',cleared:'Removed {n} bookings',clrfail:'Could not remove. Please try again.',tab_q:'Dungeon queue',adm_i:'Staff mode: tap an item to mark it received, and edit the item list below the form',tab_i:'Auction items',pk_x:'Close',sub_i:'Guild auction items · live',nav_ibook:'Reserve items',nav_ilist:'Reservations',cta_ibook:'Reserve items',h_ibook:'Reserve auction items',p_ibook:'Tick the items you want, then reserve',ilbl:'Pick the items you want',ihint:'(pick as many as you like)',iother:'Other items or a note',opt:'(optional)',iother_ph:'Type an item name or a note for the staff here',io_t:'Can’t find the item you want?',dc:'Join our Discord',xm_hi:'🎄 Merry Christmas from Lightyear!',cd_tag:'COMING SOON',cd_t:'A new update is on its way! 🎁',cd_p:'Lv.100 · Ymir items · a fresh item booking page',cd_d:'days',cd_h:'hours',cd_m:'min',cd_s:'sec',xm_foot:'🎅 Merry Christmas & Happy New Year from Lightyear Guild ✨',io_p:'Type the item name yourself, or leave a note for the staff',igo:'Reserve items',isel:'<b>{n}</b> items picked',isel0:'No item picked yet',e_inopick:'Please tick at least one item, or type the item you want',e_idup:'This name already has a reservation. Ask the staff to remove it first to change it.',iok:'Items reserved!',ititle:'Item reservations',icount:'{a} people · {b} reservations',v_people:'By person',v_items:'By item',inone:'No item reservations yet',others:'Other items / notes',t_got:'Mark item as received',t_ungot:'Undo received',got:'All received',c_item:'Item',c_got:'Received',c_want:'Reserved',delib:'Remove reservation of ',ie_t:'Manage the item list (staff)',ie_p:'Add or remove items open for reservation. Everyone sees the new list right away.',ie_name:'New item name',ie_img:'Image link (optional)',ie_add:'Add',ie_reset:'Reset to default list',ie_del:'Remove this item',ie_dup:'An item with this name already exists',ie_rc:'Reset the item list to the default (14 Royal Lv.90 + 14 Lv.100 items, 8 purple MVP cards, 3 Ymir items)?',g_acc:'Accessories · Lv.90',g_acc100:'Accessories · Lv.100',gs_acc:'Lv.90',gs_acc100:'Lv.100',gs_card:'MVP cards',gs_emp:'Ymir',gs_relic:'Relic',g_relic:'Relic (type the option)',rl_ph:'Type the option, e.g. DEX+10',rl_hint:'Option required',e_relic:'Type the option for {n} first (e.g. DEX+10)',g_emp:'Ymir items',gs_other:'Other',isrch:'Search items…',isrch0:'No items found',itray:'Picked:',g_card:'MVP cards · purple',g_other:'Other items',ie_dc:'Remove {n} from the list?\nExisting reservations for it stay.',ie_fail:'Could not save the item list',th_t:'Thanks for the love 💛',th_p:'Write a thank-you to whoever carried you through the dungeon. Your note drops down and piles up here.',th_msg:'Your thank-you note',th_from:'From (optional)',th_go:'Send thanks',em_btn:'Add emoji',th_thanks:'Thanks {n}',th_empty:'No thank-you notes yet. Be the first!',e_thmsg:'Please write a thank-you note',e_thwait:'Slow down a little. Try again in {n} sec',th_ok:'Sent! Watch it drop',th_del:'Remove this note?',c_iall:'Remove all {n} item reservations?\nThis cannot be undone.'}};
+if(window.NY_TEXT)for(const k of ['th','en'])Object.assign(STR[k],window.NY_TEXT[k]); // New Year wording, only in season
 let lang='th';
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='th')lang=s}catch(e){}
 const L=()=>STR[lang];
@@ -1586,7 +1891,8 @@ $("pki").onclick=()=>pickTab("i");
 $("pkx").onclick=()=>pk.close();
 pk.addEventListener("click",e=>{if(e.target===pk)pk.close()});
 const seenBoard=()=>{try{return sessionStorage.getItem("seenBoard")==="1"}catch(e){return false}};
-if(!location.hash&&!seenBoard()&&typeof pk.showModal==="function")pk.showModal();
+const openPick=()=>{if(!location.hash&&!seenBoard()&&typeof pk.showModal==="function"&&!pk.open)pk.showModal()};
+if(window.RW_FIRST)window.RW_FIRST.then(openPick);else openPick(); // in New Year season the memory rewind may go first
 addEventListener("pageshow",e=>{if(e.persisted&&pk.open&&seenBoard())pk.close()}); // browser Back can bring the page back with it still open
 
 function applyLang(){
@@ -1659,10 +1965,10 @@ const UPDATE_AT=new Date(window.UPDATE_AT||0).getTime();
   tick()})();
 </script>
 <script>
-// Christmas decorations: on from Dec 1 to Jan 3 only. Preview any time with ?xmas=1, hide with ?xmas=0.
+// Christmas decorations: on from Dec 1 to Dec 26 only. Preview any time with ?xmas=1, hide with ?xmas=0.
 (()=>{
   const q=new URLSearchParams(location.search).get("xmas"), d=new Date(), m=d.getMonth(), day=d.getDate();
-  const on=q==="1"||(q!=="0"&&(m===11||(m===0&&day<=3)));
+  const on=q==="1"||(q!=="0"&&m===11&&day<=26);
   if(!on)return;
   document.body.classList.add("xmas");
   const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
