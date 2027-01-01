@@ -322,7 +322,7 @@ body.xmas .xpill:active{transform:translateY(2px);box-shadow:0 1px 0 #8f1d1d}
 .xball::before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:4px;margin-left:-3px;background:#f2c94c}
 @media(prefers-reduced-motion:reduce){.xlogo,.xlights .b,body.xmas .xpill{animation:none}}
 
-/* ---------- New Year season (body.ny, switched on by date: Dec 27 to Jan 3, Thai time) ---------- */
+/* ---------- New Year season (body.ny, switched on by date: Dec 27 to Jan 10, Thai time) ---------- */
 body.ny .xfoot{display:block;text-align:center;font-weight:700;font-size:14px;padding:4px 0 0;color:#ffe79a;text-shadow:0 2px 0 #16265c}
 #nysky{position:absolute;left:0;top:0;width:100%;height:640px;pointer-events:none;z-index:-1}
 #nyshow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
@@ -918,12 +918,12 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
 
 <script src="rewind.js"></script>
 <script>
-// New Year decorations: on from Dec 27 to Jan 3 (Thai time), every year, then off by themselves.
+// New Year decorations: on from Dec 27 to Jan 10 (Thai time), every year, then off by themselves.
 // Preview any time: ?ny=1 on, ?ny=0 off, ?ny=soon midnight in 15 seconds, ?ny=after already the new year, ?ny=first the rewind invitation even if already watched.
 // Runs before the main script, which picks up window.NY_TEXT for the wall and the footer.
 (()=>{
   const q=new URLSearchParams(location.search).get("ny"), th=new Date(Date.now()+7*36e5), m=th.getUTCMonth(), day=th.getUTCDate();
-  if(q==="0"||!(q||(m===11&&day>=27)||(m===0&&day<=3)))return;
+  if(q==="0"||!(q||(m===11&&day>=27)||(m===0&&day<=10)))return;
   const year=th.getUTCFullYear()+(m===0?0:1);
   const AT=q==="soon"?Date.now()+15e3:q==="after"?Date.now()-1e3:Date.UTC(year,0,1)-7*36e5; // 00:00 in Thailand
   const TX=window.NY_TEXT={
