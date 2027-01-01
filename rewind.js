@@ -60,3 +60,6 @@ window.REWIND_NAMES=["Buzzlightyear","M-IY-a","oORirinOo","วลาด","E-rik"
 
 // Song that plays softly during the rewind: the id of a YouTube video that allows embedding. "" = no music.
 window.REWIND_SONG="BqijsweJzFQ"; // Ragnarok Prontera Theme
+
+// The whole show as a film for Instagram (silent, 9:16), offered on the last page. Empty = no button.
+window.REWIND_CLIP="img/rewind/lightyear-rewind-2026.mp4";

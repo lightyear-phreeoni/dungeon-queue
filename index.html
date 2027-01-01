@@ -387,6 +387,8 @@ body.ny .xfoot{display:block;text-align:center;font-weight:700;font-size:14px;pa
 .rwf figcaption{position:absolute;text-wrap:balance;display:grid;place-items:center;text-align:center;font-size:clamp(9px,3.5cqw,24px);font-weight:700;line-height:1.3;color:#6b4a3a}
 .rwt{grid-area:1/1;padding:0 24px;text-align:center;animation:rwin 1.8s ease both}.rwt b,.rwt small,.rwt p{-webkit-text-stroke:7px #2458ad;paint-order:stroke fill;stroke-linejoin:round}.rwt small{display:block;font-size:clamp(17px,2.8vw,23px);font-weight:700;color:#ffe27a}.rwt b{display:block;margin:4px 0;font-size:clamp(36px,7vw,68px);line-height:1.35;font-weight:700;-webkit-text-stroke-width:11px;text-shadow:0 5px 0 #1b4488}.rwt p{max-width:34em;margin:0 auto;font-size:clamp(17px,2.8vw,22px);font-weight:600}
 .rwt button{pointer-events:auto;margin-top:20px;min-height:46px;padding:8px 24px;border:0;border-radius:999px;background:linear-gradient(#fff4cc,#ffd977 55%,#f5bd45);box-shadow:0 4px 0 #c98a17;color:#5a3500;font:inherit;font-weight:700;cursor:pointer}
+.rwt button.rwclip{display:inline-flex;align-items:center;gap:8px;margin-left:10px;background:linear-gradient(#fff,#e6f0ff);box-shadow:0 4px 0 #7fa6df;color:#1f4fa3}.rwt button.rwclip svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rwt button:disabled{cursor:default;opacity:.85}
+@media(max-width:480px){.rwt button.rwclip{margin:12px 0 0}}
 .rwm{position:absolute;width:clamp(84px,15vw,190px);padding:5px 5px 14px;background:#fffdf7;border-radius:5px;opacity:0;box-shadow:0 10px 20px -8px rgba(0,0,0,.6);animation:rwmi 1.4s ease forwards}.rwm img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:3px}
 /* the song: sound only, the player itself is not shown */
 .rwyt{position:absolute;left:0;bottom:0;width:356px;height:200px;opacity:0;pointer-events:none}.rwyt iframe{display:block;width:100%;height:100%;border:0}
@@ -925,9 +927,9 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
   const year=th.getUTCFullYear()+(m===0?0:1);
   const AT=q==="soon"?Date.now()+15e3:q==="after"?Date.now()-1e3:Date.UTC(year,0,1)-7*36e5; // 00:00 in Thailand
   const TX=window.NY_TEXT={
-    th:{ny_t2:"สวัสดีปีใหม่ "+year,ny_go:"จุดพลุ",ny_go2:"ฉลองปี "+year,rw_b1:"ย้อนความทรงจำ",rw_b2:"ปี "+(year-1),rw_go:"📸 ย้อนความทรงจำปี "+(year-1),rw_open:"▶ กดดูเลย",rw_later:"ไว้ดูทีหลัง",rw_a2:"ความทรงจำปี "+(year-1),rw_a3:"หนึ่งปีที่เราได้เดินทางไปด้วยกัน",rw_cr:"Lightyear Members",rw_cr2:"ดาวทุกดวงที่ทำให้กิลด์นี้สว่างไสว",rw_z1:"ขอบคุณที่อยู่ด้วยกันมาทั้งปี",rw_z2:"แล้วไปต่อกันในปี "+year,rw_z3:"ขอบคุณทุกคนที่ทำให้ Lightyear เป็นบ้านหลังนี้ 💛",rw_again:"ดูอีกครั้ง",rw_prev:"รูปก่อนหน้า",rw_next:"รูปถัดไป",rw_pause:"หยุดชั่วคราว",rw_play:"เล่นต่อ",rw_song:"เปิด/ปิดเพลง",rw_save:"เซฟรูป",rw_saved:"เซฟแล้ว",rw_x:"ปิด",ny_hi:"ปีใหม่นี้ขอให้ตีบวกติด ของดรอปรัวๆ!",
+    th:{ny_t2:"สวัสดีปีใหม่ "+year,ny_go:"จุดพลุ",ny_go2:"ฉลองปี "+year,rw_b1:"ย้อนความทรงจำ",rw_b2:"ปี "+(year-1),rw_go:"📸 ย้อนความทรงจำปี "+(year-1),rw_open:"▶ กดดูเลย",rw_later:"ไว้ดูทีหลัง",rw_a2:"ความทรงจำปี "+(year-1),rw_a3:"หนึ่งปีที่เราได้เดินทางไปด้วยกัน",rw_cr:"Lightyear Members",rw_cr2:"ดาวทุกดวงที่ทำให้กิลด์นี้สว่างไสว",rw_z1:"ขอบคุณที่อยู่ด้วยกันมาทั้งปี",rw_z2:"แล้วไปต่อกันในปี "+year,rw_z3:"ขอบคุณทุกคนที่ทำให้ Lightyear เป็นบ้านหลังนี้ 💛",rw_again:"ดูอีกครั้ง",rw_prev:"รูปก่อนหน้า",rw_next:"รูปถัดไป",rw_pause:"หยุดชั่วคราว",rw_play:"เล่นต่อ",rw_song:"เปิด/ปิดเพลง",rw_save:"เซฟรูป",rw_saved:"เซฟแล้ว",rw_clip:"โหลดคลิปลง IG",rw_clip1:"กำลังโหลด",rw_clip2:"พร้อมแล้ว กดบันทึกคลิป",rw_clipx:"โหลดไม่สำเร็จ ลองอีกครั้ง",rw_x:"ปิด",ny_hi:"ปีใหม่นี้ขอให้ตีบวกติด ของดรอปรัวๆ!",
       th_t:"ขอบคุณและอวยพรปีใหม่ 💛",th_p:"เขียนขอบคุณคนที่ช่วยแบก หรืออวยพรปีใหม่ให้เพื่อนในกิลด์ แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้",th_msg:"คำขอบคุณ หรือคำอวยพรปีใหม่",th_go:"ส่งข้อความ",th_empty:"ยังไม่มีข้อความ มาเป็นคนแรกกันเถอะ",xm_foot:"🎆 สวัสดีปีใหม่ "+year+" จากกิลด์ Lightyear ✨"},
-    en:{ny_t2:"Happy New Year "+year,ny_go:"Fireworks",ny_go2:"Cheers to "+year,rw_b1:"Memory rewind",rw_b2:"Our "+(year-1),rw_go:"📸 Rewind our "+(year-1),rw_open:"▶ Watch now",rw_later:"Maybe later",rw_a2:"Our "+(year-1),rw_a3:"One year, travelled together",rw_cr:"Lightyear Members",rw_cr2:"Every star that makes this guild shine",rw_z1:"Thank you for a whole year together",rw_z2:"On to "+year,rw_z3:"Thank you all for making Lightyear a home 💛",rw_again:"Watch again",rw_prev:"Previous",rw_next:"Next",rw_pause:"Pause",rw_play:"Play",rw_song:"Music on/off",rw_save:"Save picture",rw_saved:"Saved",rw_x:"Close",ny_hi:"May every upgrade land and every drop be rare!",
+    en:{ny_t2:"Happy New Year "+year,ny_go:"Fireworks",ny_go2:"Cheers to "+year,rw_b1:"Memory rewind",rw_b2:"Our "+(year-1),rw_go:"📸 Rewind our "+(year-1),rw_open:"▶ Watch now",rw_later:"Maybe later",rw_a2:"Our "+(year-1),rw_a3:"One year, travelled together",rw_cr:"Lightyear Members",rw_cr2:"Every star that makes this guild shine",rw_z1:"Thank you for a whole year together",rw_z2:"On to "+year,rw_z3:"Thank you all for making Lightyear a home 💛",rw_again:"Watch again",rw_prev:"Previous",rw_next:"Next",rw_pause:"Pause",rw_play:"Play",rw_song:"Music on/off",rw_save:"Save picture",rw_saved:"Saved",rw_clip:"Get the clip for IG",rw_clip1:"Loading",rw_clip2:"Ready, tap to save",rw_clipx:"Could not load, try again",rw_x:"Close",ny_hi:"May every upgrade land and every drop be rare!",
       th_t:"Thanks and New Year wishes 💛",th_p:"Thank whoever carried you, or send the guild a New Year wish. Your note drops down and piles up here.",th_msg:"Your thank-you or New Year wish",th_go:"Send",th_empty:"No notes yet. Be the first!",xm_foot:"🎆 Happy New Year "+year+" from Lightyear Guild ✨"}};
   const t=k=>TX[document.documentElement.lang==="en"?"en":"th"][k], still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.body.classList.add("ny");
@@ -1037,7 +1039,7 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
     const DL="M12 4v11M7 10.5l5 5 5-5M5 20h14",sv=btn(DL,"rw_save",save,ctl);sv.classList.add("sv");sv.append(E("span",0,t("rw_save")));
     btn("M6 6l12 12M18 6L6 18","rw_x",()=>d.close(),d).id="rwx";
     // background song from YouTube (id in rewind.js): starts with the show, softly, and goes with it
-    let song=null;const SONG=window.REWIND_SONG;let at=-1,seq=0,paused=false,cur=null,boom=0;
+    let clip=null,song=null;const SONG=window.REWIND_SONG;let at=-1,seq=0,paused=false,cur=null,boom=0;
     const pre=i=>Promise.all((SL[i]||[]).map(p=>{if(!p.img){p.img=new Image();p.img.src=p.src;p.ok=p.img.decode().then(()=>p,()=>null)}return p.ok})).then(a=>a.filter(Boolean));
     function pause(v){paused=v;if(!v&&song)song.back();d.classList.toggle("stop",v);pb.innerHTML=ic(v?"M8 5l11 7-11 7z":"M8 5v14M16 5v14");const k=t(v?"rw_play":"rw_pause");pb.setAttribute("aria-label",k);pb.title=k}
     async function go(i){
@@ -1052,7 +1054,7 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
       else if(i===N-1){cur=E("div","rwt end");
         const few=PH.filter(p=>p.img&&p.img.naturalWidth);while(few.length>10)few.splice(Math.random()*few.length|0,1); // at most ten, so they do not pile up
         few.forEach((p,k)=>{const m=E("div","rwm"),n=few.length,top=k<n/2,c=Math.ceil(n/2),q=top?k:k-c,im=new Image();im.src=p.src;im.alt="";m.append(im);m.style.cssText="left:calc("+((q+.5)/(top?c:n-c)*100)+"% - clamp(42px,7.5vw,95px));"+(top?"top:"+rnd(0,7)+"%":"bottom:"+rnd(0,7)+"%")+";rotate:"+rnd(-9,9)+"deg;animation-delay:"+k*.22+"s";cur.appendChild(m)});
-        const w=E("div");w.style.cssText="position:relative;z-index:1";const r=E("button",0,t("rw_again"));r.type="button";r.onclick=()=>go(0);w.append(logo(),E("small",0,t("rw_z1")),E("b",0,t("rw_z2")),E("p",0,t("rw_z3")),r);cur.append(w);cur.style.cssText="position:absolute;inset:0;display:grid;place-items:center;align-content:center;padding:0 24px";
+        const w=E("div");w.style.cssText="position:relative;z-index:1";const r=E("button",0,t("rw_again"));r.type="button";r.onclick=()=>go(0);w.append(logo(),E("small",0,t("rw_z1")),E("b",0,t("rw_z2")),E("p",0,t("rw_z3")),r);if(window.REWIND_CLIP)w.append(clipBtn());cur.append(w);cur.style.cssText="position:absolute;inset:0;display:grid;place-items:center;align-content:center;padding:0 24px";
         if(fw){const until=performance.now()+9e3,f=()=>{if(!d.open||at!==N-1||performance.now()>until)return;if(!paused)fw.launch(false);boom=setTimeout(f,rnd(500,1300))};boom=setTimeout(f,1500)}}
       else{const n=pics.length;cur=E("div","rwg n"+Math.min(n,3));
         pics.forEach((p,j)=>{const F=FR[(p.f??PH.indexOf(p))%FR.length],f=E("figure","rwf"),w=E("div","ph"),im=new Image(),fr=E("img","fr");im.src=p.src;im.alt=p[lng]||"";w.style.inset=F[2];if(p.z){im.className="zm";im.style.cssText="--z:"+p.z[2]+";transform-origin:"+p.z[0]+"% "+p.z[1]+"%"}w.append(im);fr.src="img/rewind/"+F[0]+".webp";fr.alt="";f.append(w,fr);
@@ -1076,6 +1078,21 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
       bx.append(y);d.append(bx);d.classList.add("song");
       song={hush:()=>say("pauseVideo"),back:()=>{if(want)say("playVideo")},end:()=>{clearInterval(hi);removeEventListener("message",hear)}};
     }
+    // the whole show as a ready-made film (REWIND_CLIP in rewind.js), fetched only when asked for
+    function clipBtn(){
+      const b=E("button","rwclip"),l=E("span",0,t(clip?"rw_clip2":"rw_clip"));b.type="button";b.innerHTML=ic(DL);b.append(l);
+      const name=window.REWIND_CLIP.split("/").pop(),phone=matchMedia("(pointer:coarse)").matches&&!!navigator.canShare;
+      const give=()=>{const a=E("a");a.href=window.REWIND_CLIP;a.download=name;d.append(a);a.click();a.remove()};
+      b.onclick=async()=>{
+        if(!phone)return give();
+        if(clip){try{await navigator.share({files:[clip]})}catch(e){if(e.name!=="AbortError")give()}return}
+        b.disabled=true;if(!paused)pause(true); // stay on this page while it loads
+        try{const r=await fetch(window.REWIND_CLIP);if(!r.ok)throw Error(r.status);const all=+r.headers.get("content-length"),rd=r.body.getReader(),parts=[];let n=0;
+          for(;;){const q=await rd.read();if(q.done)break;parts.push(q.value);n+=q.value.length;if(all)l.textContent=t("rw_clip1")+" "+Math.min(100,Math.round(n/all*100))+"%"}
+          const f=new File(parts,name,{type:"video/mp4"});if(navigator.canShare({files:[f]})){clip=f;l.textContent=t("rw_clip2")}else{give();l.textContent=t("rw_clip")} // phones open the share sheet only on a fresh tap
+        }catch(e){console.warn("clip",e);l.textContent=t("rw_clipx")}
+        b.disabled=false};
+      return b}
     // the scene on screen as a picture: drawn again on a canvas in its settled state, without the buttons
     async function save(){
       if(!cur||sv.disabled)return;sv.disabled=true;const me=cur,nr=at+1;
