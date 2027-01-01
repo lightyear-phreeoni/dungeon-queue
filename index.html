@@ -373,6 +373,8 @@ body.ny .xfoot{display:block;text-align:center;font-weight:700;font-size:14px;pa
 #rw button.c{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.88);color:#2a62b8;box-shadow:0 3px 0 rgba(30,80,150,.35);cursor:pointer}#rw button.c:hover{background:#fff}#rw button:focus-visible{outline:3px solid #16265c;outline-offset:2px}
 #rw button.c svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #rw button.sv{display:flex;align-items:center;gap:7px;width:auto;padding:0 18px 0 14px;border-radius:99px;background:#ffe08a;color:#5a3a10;font:inherit;font-size:15px;font-weight:700}#rw button.sv:hover{background:#ffeab0}#rw button.sv:disabled{opacity:.7}
+#rw button.vd{background:#fff;color:#1f4fa3;font-variant-numeric:tabular-nums}#rw button.vd:hover{background:#e6f0ff}#rw:has(.rwt.end:not(.out)) .vd{display:none}
+@media(max-width:700px){#rw button.vd{position:fixed;left:12px;top:42px;height:38px;padding:0 15px 0 11px;font-size:14px}}
 #rwx{position:absolute;right:14px;top:6px}.rwctl{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:14px}
 .rwc{position:absolute;inset:60px 0 84px;display:grid;place-items:center;pointer-events:none}
 .rwg{grid-area:1/1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px 34px;max-width:99vw;--w:min(900px,92vw);--h:80vh}
@@ -916,7 +918,7 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
   </dialog>
 </div>
 
-<script src="rewind.js"></script>
+<script src="rewind.js?v=3"></script>
 <script>
 // New Year decorations: on from Dec 27 to Jan 10 (Thai time), every year, then off by themselves.
 // Preview any time: ?ny=1 on, ?ny=0 off, ?ny=soon midnight in 15 seconds, ?ny=after already the new year, ?ny=first the rewind invitation even if already watched.
@@ -927,9 +929,9 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
   const year=th.getUTCFullYear()+(m===0?0:1);
   const AT=q==="soon"?Date.now()+15e3:q==="after"?Date.now()-1e3:Date.UTC(year,0,1)-7*36e5; // 00:00 in Thailand
   const TX=window.NY_TEXT={
-    th:{ny_t2:"สวัสดีปีใหม่ "+year,ny_go:"จุดพลุ",ny_go2:"ฉลองปี "+year,rw_b1:"ย้อนความทรงจำ",rw_b2:"ปี "+(year-1),rw_go:"📸 ย้อนความทรงจำปี "+(year-1),rw_open:"▶ กดดูเลย",rw_later:"ไว้ดูทีหลัง",rw_a2:"ความทรงจำปี "+(year-1),rw_a3:"หนึ่งปีที่เราได้เดินทางไปด้วยกัน",rw_cr:"Lightyear Members",rw_cr2:"ดาวทุกดวงที่ทำให้กิลด์นี้สว่างไสว",rw_z1:"ขอบคุณที่อยู่ด้วยกันมาทั้งปี",rw_z2:"แล้วไปต่อกันในปี "+year,rw_z3:"ขอบคุณทุกคนที่ทำให้ Lightyear เป็นบ้านหลังนี้ 💛",rw_again:"ดูอีกครั้ง",rw_prev:"รูปก่อนหน้า",rw_next:"รูปถัดไป",rw_pause:"หยุดชั่วคราว",rw_play:"เล่นต่อ",rw_song:"เปิด/ปิดเพลง",rw_save:"เซฟรูป",rw_saved:"เซฟแล้ว",rw_clip:"โหลดคลิปลง IG",rw_clip1:"กำลังโหลด",rw_clip2:"พร้อมแล้ว กดบันทึกคลิป",rw_clipx:"โหลดไม่สำเร็จ ลองอีกครั้ง",rw_x:"ปิด",ny_hi:"ปีใหม่นี้ขอให้ตีบวกติด ของดรอปรัวๆ!",
+    th:{ny_t2:"สวัสดีปีใหม่ "+year,ny_go:"จุดพลุ",ny_go2:"ฉลองปี "+year,rw_b1:"ย้อนความทรงจำ",rw_b2:"ปี "+(year-1),rw_go:"📸 ย้อนความทรงจำปี "+(year-1),rw_open:"▶ กดดูเลย",rw_later:"ไว้ดูทีหลัง",rw_a2:"ความทรงจำปี "+(year-1),rw_a3:"หนึ่งปีที่เราได้เดินทางไปด้วยกัน",rw_cr:"Lightyear Members",rw_cr2:"ดาวทุกดวงที่ทำให้กิลด์นี้สว่างไสว",rw_z1:"ขอบคุณที่อยู่ด้วยกันมาทั้งปี",rw_z2:"แล้วไปต่อกันในปี "+year,rw_z3:"ขอบคุณทุกคนที่ทำให้ Lightyear เป็นบ้านหลังนี้ 💛",rw_again:"ดูอีกครั้ง",rw_prev:"รูปก่อนหน้า",rw_next:"รูปถัดไป",rw_pause:"หยุดชั่วคราว",rw_play:"เล่นต่อ",rw_song:"เปิด/ปิดเพลง",rw_save:"เซฟรูป",rw_saved:"เซฟแล้ว",rw_clip:"เซฟวิดีโอ",rw_clip1:"กำลังโหลด",rw_clip2:"พร้อมแล้ว กดบันทึก",rw_clipx:"โหลดไม่สำเร็จ ลองอีกครั้ง",rw_x:"ปิด",ny_hi:"ปีใหม่นี้ขอให้ตีบวกติด ของดรอปรัวๆ!",
       th_t:"ขอบคุณและอวยพรปีใหม่ 💛",th_p:"เขียนขอบคุณคนที่ช่วยแบก หรืออวยพรปีใหม่ให้เพื่อนในกิลด์ แล้วข้อความจะหล่นลงมากองรวมกันตรงนี้",th_msg:"คำขอบคุณ หรือคำอวยพรปีใหม่",th_go:"ส่งข้อความ",th_empty:"ยังไม่มีข้อความ มาเป็นคนแรกกันเถอะ",xm_foot:"🎆 สวัสดีปีใหม่ "+year+" จากกิลด์ Lightyear ✨"},
-    en:{ny_t2:"Happy New Year "+year,ny_go:"Fireworks",ny_go2:"Cheers to "+year,rw_b1:"Memory rewind",rw_b2:"Our "+(year-1),rw_go:"📸 Rewind our "+(year-1),rw_open:"▶ Watch now",rw_later:"Maybe later",rw_a2:"Our "+(year-1),rw_a3:"One year, travelled together",rw_cr:"Lightyear Members",rw_cr2:"Every star that makes this guild shine",rw_z1:"Thank you for a whole year together",rw_z2:"On to "+year,rw_z3:"Thank you all for making Lightyear a home 💛",rw_again:"Watch again",rw_prev:"Previous",rw_next:"Next",rw_pause:"Pause",rw_play:"Play",rw_song:"Music on/off",rw_save:"Save picture",rw_saved:"Saved",rw_clip:"Get the clip for IG",rw_clip1:"Loading",rw_clip2:"Ready, tap to save",rw_clipx:"Could not load, try again",rw_x:"Close",ny_hi:"May every upgrade land and every drop be rare!",
+    en:{ny_t2:"Happy New Year "+year,ny_go:"Fireworks",ny_go2:"Cheers to "+year,rw_b1:"Memory rewind",rw_b2:"Our "+(year-1),rw_go:"📸 Rewind our "+(year-1),rw_open:"▶ Watch now",rw_later:"Maybe later",rw_a2:"Our "+(year-1),rw_a3:"One year, travelled together",rw_cr:"Lightyear Members",rw_cr2:"Every star that makes this guild shine",rw_z1:"Thank you for a whole year together",rw_z2:"On to "+year,rw_z3:"Thank you all for making Lightyear a home 💛",rw_again:"Watch again",rw_prev:"Previous",rw_next:"Next",rw_pause:"Pause",rw_play:"Play",rw_song:"Music on/off",rw_save:"Save picture",rw_saved:"Saved",rw_clip:"Save video",rw_clip1:"Loading",rw_clip2:"Ready, tap to save",rw_clipx:"Could not load, try again",rw_x:"Close",ny_hi:"May every upgrade land and every drop be rare!",
       th_t:"Thanks and New Year wishes 💛",th_p:"Thank whoever carried you, or send the guild a New Year wish. Your note drops down and piles up here.",th_msg:"Your thank-you or New Year wish",th_go:"Send",th_empty:"No notes yet. Be the first!",xm_foot:"🎆 Happy New Year "+year+" from Lightyear Guild ✨"}};
   const t=k=>TX[document.documentElement.lang==="en"?"en":"th"][k], still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.body.classList.add("ny");
@@ -1036,10 +1038,11 @@ document.addEventListener("mouseleave",()=>{g.classList.remove("on");c.classList
     const btn=(p,k,f,par)=>{const b=E("button","c");b.type="button";b.innerHTML=ic(p);b.setAttribute("aria-label",t(k));b.title=t(k);b.onclick=f;par.appendChild(b);return b};
     d.append(bar,st,ctl);
     btn("M15 5l-7 7 7 7","rw_prev",()=>go(at-1),ctl);const pb=btn("M8 5v14M16 5v14","rw_pause",()=>pause(!paused),ctl);btn("M9 5l7 7-7 7","rw_next",()=>go(at+1),ctl);
-    const DL="M12 4v11M7 10.5l5 5 5-5M5 20h14",sv=btn(DL,"rw_save",save,ctl);sv.classList.add("sv");sv.append(E("span",0,t("rw_save")));
+    let clip=null;const DL="M12 4v11M7 10.5l5 5 5-5M5 20h14",sv=btn(DL,"rw_save",save,ctl);sv.classList.add("sv");sv.append(E("span",0,t("rw_save")));
+    if(window.REWIND_CLIP){const v=clipBtn();v.classList.add("c","sv","vd");ctl.append(v)}
     btn("M6 6l12 12M18 6L6 18","rw_x",()=>d.close(),d).id="rwx";
     // background song from YouTube (id in rewind.js): starts with the show, softly, and goes with it
-    let clip=null,song=null;const SONG=window.REWIND_SONG;let at=-1,seq=0,paused=false,cur=null,boom=0;
+    let song=null;const SONG=window.REWIND_SONG;let at=-1,seq=0,paused=false,cur=null,boom=0;
     const pre=i=>Promise.all((SL[i]||[]).map(p=>{if(!p.img){p.img=new Image();p.img.src=p.src;p.ok=p.img.decode().then(()=>p,()=>null)}return p.ok})).then(a=>a.filter(Boolean));
     function pause(v){paused=v;if(!v&&song)song.back();d.classList.toggle("stop",v);pb.innerHTML=ic(v?"M8 5l11 7-11 7z":"M8 5v14M16 5v14");const k=t(v?"rw_play":"rw_pause");pb.setAttribute("aria-label",k);pb.title=k}
     async function go(i){
